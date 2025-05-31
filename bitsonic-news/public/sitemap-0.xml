@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-<url><loc>https://bitsonic.com/contact</loc><lastmod>2025-05-25T13:08:31.408Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://bitsonic.com/about</loc><lastmod>2025-05-25T13:08:31.409Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://bitsonic.com/terms</loc><lastmod>2025-05-25T13:08:31.409Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://bitsonic.com/privacy</loc><lastmod>2025-05-25T13:08:31.409Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://bitsonic.com</loc><lastmod>2025-05-25T13:08:31.409Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://bitsonic.com/article/비트코인-시세-분석-1-20250525-ezxhHDV</loc><lastmod>2025-05-25T13:08:31.409Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://bitsonic.com/article/비트코인-시세-분석-10-20250525-UJEUikP</loc><lastmod>2025-05-25T13:08:31.409Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://bitsonic.com/article/비트코인-시세-분석-2-20250525-XncTz-t</loc><lastmod>2025-05-25T13:08:31.409Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://bitsonic.com/article/비트코인-시세-분석-3-20250525-7C68i4D</loc><lastmod>2025-05-25T13:08:31.409Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://bitsonic.com/article/비트코인-시세-분석-4-20250525-aoJhRml</loc><lastmod>2025-05-25T13:08:31.409Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://bitsonic.com/article/비트코인-시세-분석-5-20250525-N0dpLvS</loc><lastmod>2025-05-25T13:08:31.409Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://bitsonic.com/article/비트코인-시세-분석-6-20250525-cCTLY2p</loc><lastmod>2025-05-25T13:08:31.409Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://bitsonic.com/article/비트코인-시세-분석-7-20250525-P6hkvQY</loc><lastmod>2025-05-25T13:08:31.409Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://bitsonic.com/article/비트코인-시세-분석-8-20250525-SHWpuhg</loc><lastmod>2025-05-25T13:08:31.409Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>https://bitsonic.com/article/비트코인-시세-분석-9-20250525-er_femQ</loc><lastmod>2025-05-25T13:08:31.409Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://bitsonic.com/contact</loc><lastmod>2025-05-31T08:33:02.094Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://bitsonic.com/terms</loc><lastmod>2025-05-31T08:33:02.095Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://bitsonic.com/about</loc><lastmod>2025-05-31T08:33:02.095Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://bitsonic.com</loc><lastmod>2025-05-31T08:33:02.095Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://bitsonic.com/privacy</loc><lastmod>2025-05-31T08:33:02.095Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://bitsonic.com/article/비트코인-시세-분석-1-20250531-FfzT8T6</loc><lastmod>2025-05-31T08:33:02.095Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://bitsonic.com/article/비트코인-시세-분석-10-20250531-LbFVgVu</loc><lastmod>2025-05-31T08:33:02.095Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://bitsonic.com/article/비트코인-시세-분석-2-20250531-k_uUSCj</loc><lastmod>2025-05-31T08:33:02.095Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://bitsonic.com/article/비트코인-시세-분석-3-20250531-gjBh47Q</loc><lastmod>2025-05-31T08:33:02.095Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://bitsonic.com/article/비트코인-시세-분석-4-20250531-RA-P8JQ</loc><lastmod>2025-05-31T08:33:02.095Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://bitsonic.com/article/비트코인-시세-분석-5-20250531-rYYxSjt</loc><lastmod>2025-05-31T08:33:02.095Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://bitsonic.com/article/비트코인-시세-분석-6-20250531-gGP-v4E</loc><lastmod>2025-05-31T08:33:02.095Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://bitsonic.com/article/비트코인-시세-분석-7-20250531-yOClLH4</loc><lastmod>2025-05-31T08:33:02.095Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://bitsonic.com/article/비트코인-시세-분석-8-20250531-d0sGqSP</loc><lastmod>2025-05-31T08:33:02.095Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://bitsonic.com/article/비트코인-시세-분석-9-20250531-jSh2n4J</loc><lastmod>2025-05-31T08:33:02.095Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
 </urlset>
