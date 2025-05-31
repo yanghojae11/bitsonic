@@ -1,12 +1,11 @@
-// tailwind.config.js
 module.exports = {
   content: [
-    "./app/**/*.{js,ts,jsx,tsx}",         // ✅ 이거 필수
-    "./components/**/*.{js,ts,jsx,tsx}",  // ✅ 이거 필수
-    "./pages/**/*.{js,ts,jsx,tsx}",       // (선택)
+    "./src/app/**/*.{js,ts,jsx,tsx}",
+    "./src/components/**/*.{js,ts,jsx,tsx}",
+    "./src/pages/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {},
   },
   plugins: [require("@tailwindcss/typography")],
-}
+};
