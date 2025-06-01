@@ -1,133 +1,134 @@
-import { notFound } from 'next/navigation';
-import { mockArticles } from '@/lib/mockArticles';
+import { supabase } from '../../lib/supabaseClient'; // Supabase 클라이언트 경로 확인
+import { useRouter } from 'next/router';
 import Link from 'next/link';
-import type { Metadata } from 'next';
-import { Twitter } from 'lucide-react';
-import CopyLinkButton from '@/components/CopyLinkButton';
 import Image from 'next/image';
+import type { GetServerSideProps, InferGetServerSidePropsType, NextPage } from 'next';
+import Head from 'next/head'; // Head 컴포넌트 임포트 (메타데이터용)
 
-// ── 타입 ──────────────────────────────────────────────
-type PageProps = {
-  params: Promise<{ slug: string }>; // Next 15 = Promise
-};
-
-// ── (선택) 정적 경로 빌드 ─────────────────────────────
-export async function generateStaticParams() {
-  return mockArticles.map((a) => ({ slug: a.slug }));
+// Article 데이터 타입 정의 (실제 테이블 컬럼에 맞게 조정)
+interface Article {
+  id: string; // 또는 number, uuid 등 실제 타입에 맞게
+  created_at: string;
+  title: string;
+  body: string | null;
+  slug: string;
+  image_url: string | null;
+  source: string | null;
+  original_url: string | null;
+  crawled_at: string | null;
+  // 필요한 다른 컬럼들...
 }
 
-// ── SEO 메타데이터 ───────────────────────────────────
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const article = mockArticles.find((a) => a.slug === slug);
+// getServerSideProps에서 반환할 props 타입 정의
+type ArticlePageProps = {
+  article: Article;
+};
 
-  if (!article) {
-    return {
-      title: '기사 없음 | Bitsonic',
-      description: '해당 기사를 찾을 수 없습니다.',
-    };
+// 서버 사이드에서 데이터 가져오기
+export const getServerSideProps: GetServerSideProps<ArticlePageProps, { slug: string }> = async (context) => {
+  const slug = context.params?.slug;
+
+  if (!slug) {
+    return { notFound: true };
+  }
+
+  // 'articles' 테이블에서 slug가 일치하는 기사 데이터 가져오기
+  const { data: article, error } = await supabase
+    .from('articles')
+    .select('*') // 필요한 모든 컬럼 가져오기
+    .eq('slug', slug)
+    .single(); // 단일 행 가져오기
+
+  if (error || !article) {
+    console.error(`Error fetching article (slug: ${slug}):`, error?.message);
+    return { notFound: true }; // 기사가 없으면 404 페이지 표시
   }
 
   return {
-    title: `${article.title} | Bitsonic`,
-    description: article.summary ?? article.title,
-    openGraph: {
-      title: article.title,
-      description: article.summary ?? article.title,
-      url: `https://bitsonic.com/article/${article.slug}`,
-      images: [article.image],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: article.title,
-      description: article.summary ?? article.title,
-      images: [article.image],
+    props: {
+      article: article as Article, // Supabase에서 반환된 타입을 Article로 단언
     },
   };
-}
+};
 
-// ── 페이지 본문 ───────────────────────────────────────
-export default async function ArticlePage({ params }: PageProps) {
-  const { slug } = await params;
-  const article = mockArticles.find((a) => a.slug === slug);
-  if (!article) return notFound();
+// 페이지 컴포넌트
+const ArticlePage: NextPage<InferGetServerSidePropsType<typeof getServerSideProps>> = ({ article }) => {
+  const router = useRouter();
 
-  const shareUrl = `https://bitsonic.com/article/${article.slug}`;
+  // 데이터 로딩 중 처리 (getServerSideProps는 서버에서 데이터를 가져오므로, isFallback은 보통 SSG에서 사용)
+  if (router.isFallback) {
+    return <div>기사를 불러오는 중입니다...</div>;
+  }
+
+  // article 객체가 없을 경우 (notFound:true로 인해 이 부분은 실행되지 않지만, 방어 코드)
+  if (!article) {
+    return <div>기사를 찾을 수 없습니다.</div>;
+  }
+
+  // 본문 내용을 HTML로 렌더링하기 위해 줄바꿈 문자를 <br />로 변경
+  const processedBody = article.body?.replace(/\n/g, '<br />') || '';
 
   return (
-    <main className="max-w-3xl mx-auto px-4 py-10 prose prose-lg">
-      {/* 헤더 */}
-      <header className="mb-6">
-        <h1 className="!mb-2">{article.title}</h1>
+    <>
+      <Head>
+        <title>{`${article.title} | 나의 뉴스 사이트`}</title>
+        <meta name="description" content={article.body?.substring(0, 150) || article.title} />
+        {/* Open Graph 메타 태그 (SEO 및 소셜 공유용) */}
+        <meta property="og:title" content={article.title} />
+        <meta property="og:description" content={article.body?.substring(0, 150) || article.title} />
+        {article.image_url && <meta property="og:image" content={article.image_url} />}
+        <meta property="og:url" content={`https://<나의웹사이트주소>/article/${article.slug}`} />
+        <meta property="og:type" content="article" />
+        {/* 기타 필요한 메타 태그 추가 */}
+      </Head>
 
-        <div className="flex flex-wrap items-center text-sm text-gray-500 gap-2">
-          <time dateTime={article.date}>{article.date}</time>
-          <span>·</span>
-          <span className="font-semibold text-gray-700">{article.reporter} 기자</span>
-
-          <span className="ml-auto flex gap-3">
-            <Link
-              href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}`}
-              target="_blank"
-              aria-label="Share on X"
-            >
-              <Twitter className="w-5 h-5 hover:text-blue-500" />
-            </Link>
-            <CopyLinkButton url={shareUrl} />
-          </span>
-        </div>
-      </header>
-
-      {/* 대표 이미지 */}
-      <figure className="-mx-4 md:mx-0">
-        <Image
-          src={article.image}
-          alt={article.title}
-          width={1200}
-          height={630}
-          className="w-full rounded-md object-cover"
-          priority /* LCP 최적화 */
-        />
-        <figcaption className="text-center text-xs text-gray-400 mt-1">
-          자료: Unsplash
-        </figcaption>
-      </figure>
-
-      {/* 본문 */}
-      <article className="mt-8">{article.content}</article>
-
-      {/* CTA */}
-      <hr className="my-10" />
-      <section className="space-y-4">
-        <h2 className="text-xl font-bold">다음 읽을 거리</h2>
-
-        <Link
-          href={`/article/${mockArticles[0].slug}`}
-          className="block p-4 border rounded hover:bg-gray-50"
-        >
-          {mockArticles[0].title}
-        </Link>
-
-        <div className="p-6 bg-emerald-50 rounded">
-          <p className="font-semibold">주간 뉴스레터 구독하고 트렌드 놓치지 마세요!</p>
-          <form className="mt-2 flex gap-2">
-            <input
-              type="email"
-              placeholder="your@email.com"
-              className="flex-1 p-2 border rounded"
-              required
+      <div style={{ maxWidth: '800px', margin: '0 auto', padding: '20px' }}>
+        <h1>{article.title}</h1> {/* Supabase에서 가져온 제목 */}
+        
+        {article.image_url && (
+          <div style={{ margin: '20px 0' }}>
+            <Image
+              src={article.image_url}
+              alt={article.title}
+              width={1200} // 원본 이미지 비율 또는 디자인에 맞게 조정
+              height={630} // 예시 비율 (1.91:1), 실제 이미지 비율에 맞게 조정
+              layout="responsive" // 또는 "intrinsic", "fixed", "fill" 등 상황에 맞게
+              objectFit="cover" // 또는 "contain" 등
+              priority // LCP(Largest Contentful Paint) 최적화를 위해 중요한 이미지는 priority 설정
+              className="w-full rounded-md" // Tailwind CSS 예시, 실제 스타일에 맞게
             />
-            <button type="submit" className="px-4 py-2 bg-emerald-600 text-white rounded">
-              구독
-            </button>
-          </form>
+            {/* <figcaption className="text-center text-xs text-gray-400 mt-1">이미지 출처: {article.source}</figcaption> */}
+          </div>
+        )}
+        
+        <p style={{ fontSize: '0.9em', color: '#555', marginTop: '10px' }}>
+          <strong>출처:</strong> {article.source || '정보 없음'}
+          <br />
+          <strong>원본 URL:</strong>{' '}
+          {article.original_url ? (
+            <a href={article.original_url} target="_blank" rel="noopener noreferrer" style={{ color: '#007bff', textDecoration: 'underline' }}>
+              {article.original_url}
+            </a>
+          ) : (
+            '정보 없음'
+          )}
+          <br />
+          <strong>수집일:</strong> {article.crawled_at ? new Date(article.crawled_at).toLocaleString() : '정보 없음'}
+        </p>
+        
+        <hr style={{ margin: '20px 0' }} />
+        
+        {/* Supabase에서 가져온 본문 */}
+        <article className="prose lg:prose-xl mt-8" dangerouslySetInnerHTML={{ __html: processedBody }} />
+        
+        <div style={{ marginTop: '40px' }}>
+          <Link href="/">
+            <a style={{ color: '#007bff', textDecoration: 'underline' }}>&larr; 목록으로 돌아가기</a>
+          </Link>
         </div>
-      </section>
-
-      {/* 푸터 */}
-      <footer className="mt-12 text-xs text-gray-400">
-        © 2025 Bitsonic. 무단 전재 및 재배포 금지.
-      </footer>
-    </main>
+      </div>
+    </>
   );
-}
+};
+
+export default ArticlePage;
