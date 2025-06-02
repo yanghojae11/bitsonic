@@ -8,9 +8,19 @@ if (error || !articles) { console.error("[Supabase Fetch Error]", error); return
 
 return { slides: articles.slice(0, 5), ranking: articles.slice(5, 10), feed: articles.slice(10, 20), cards: articles.slice(20, 30), trends: [], }; }
 
-export default async function HomePage() { const { slides, ranking, feed, cards, trends } = await fetchNewsData();
+export default async function HomePage() {
+  const { feed } = await fetchNewsData();
 
-return ( <div className="bg-[#f6f8fa] min-h-screen w-full"> <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-8 py-8 px-2"> <div className="flex-1 flex flex-col gap-8"> <MainPickSlider slides={slides} /> <SectionCardList cards={cards} /> <RealTimeFeed feed={feed} /> </div> <aside className="w-full lg:w-[320px] flex-shrink-0 flex flex-col gap-8"> <RankingNews ranking={ranking} /> <KeywordTrends trends={trends} /> <EditorProfile /> </aside> </div> </div> ); }
+  return (
+    <div className="p-10">
+      <h1 className="text-xl font-bold mb-4">🧪 Supabase 테스트 출력</h1>
+      <pre className="bg-gray-100 text-sm p-4 rounded overflow-x-auto">
+        {JSON.stringify(feed, null, 2)}
+      </pre>
+    </div>
+  );
+}
+
 
 // ✅ [2] app/article/[slug]/page.tsx — 상세 페이지에서 Supabase로 기사 1개 불러오기 (image_url 조건 처리 포함) import { createClient } from '@supabase/supabase-js'; import Image from 'next/image';
 
