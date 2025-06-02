@@ -91,7 +91,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
           />
         </div>
       )}
-      <div dangerouslySetInnerHTML={{ __html: article.content || '' }} />
+      <div dangerouslySetInnerHTML={{ __html: article.body || '' }} />
     </article>
   );
 }
