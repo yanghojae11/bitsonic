@@ -69,8 +69,6 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-import { type Metadata, type ResolvingMetadata } from 'next';
-
 export default async function ArticlePage({
   params,
 }: {
