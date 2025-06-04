@@ -7,7 +7,6 @@ import type { Metadata } from 'next';
 import ArticleAuthorBox from '@/components/ArticleAuthorBox';
 import ArticleReactionsClient from '@/components/ArticleReactionsClient';
 import CommentsSectionClient from '@/components/CommentsSectionClient';
-import SectionCardList from '@/components/SectionCardList';
 
 interface Article {
   id: string;
