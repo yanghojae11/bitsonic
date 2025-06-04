@@ -73,8 +73,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 // ✔ 상세 페이지
+// ✔ 함수 선언부를 이렇게 바꾸세요
 export default async function ArticlePage({ params }: { params: { slug: string } }) {
-  const { slug } = params;
   const { data: article } = await supabase
     .from('articles')
     .select('*')
