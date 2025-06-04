@@ -69,11 +69,13 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default async function ArticlePage({
-  params,
-}: {
-  params: { slug: string };
-}) {
+type PageProps = {
+  params: {
+    slug: string;
+  };
+};
+
+export default async function ArticlePage({ params }: PageProps) {
   const { slug } = params;
   const { data: article } = await supabase
     .from('articles')
