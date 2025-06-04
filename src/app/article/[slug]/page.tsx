@@ -109,12 +109,18 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     .order('created_at', { ascending: false })
     .limit(7);
 
+  // 변경된 부분: ranking 변수에 초기값 설정 (null일 경우 빈 배열 할당)
+  const articlesRanking = ranking || [];
+
   // 3. 실시간 피드 가져오기 (사이드바용)
   const { data: feed } = await supabase
     .from('articles')
     .select('slug, title, image_url, source')
     .order('created_at', { ascending: false })
     .range(8, 14);
+
+  // 변경된 부분: feed 변수에도 초기값 설정 (null일 경우 빈 배열 할당)
+  const articlesFeed = feed || [];
 
   // 4. 저자 프로필 가져오기 (article.author_id가 있을 경우)
   let authorProfile: Author | null = null;
@@ -191,11 +197,12 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
         {/* --- 사이드바 영역 --- */}
         <aside className="space-y-8">
-          {ranking?.length > 0 && (
+          {/* 변경된 부분: articlesRanking 사용 */}
+          {articlesRanking.length > 0 && (
             <div className="bg-white p-5 rounded-xl shadow-sm">
               <h2 className="text-lg font-bold mb-4 border-b pb-2">📊 랭킹 뉴스</h2>
               <ul className="space-y-4">
-                {ranking.map((item) => (
+                {articlesRanking.map((item) => ( // 변경된 부분
                   <li key={item.slug} className="flex items-start gap-3">
                     <div className="w-14 h-10 flex-shrink-0 overflow-hidden rounded-md relative">
                       <Image
@@ -203,7 +210,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                         alt={item.title}
                         fill
                         className="object-cover rounded-md"
-                        sizes="56px" // 작은 이미지의 최적화
+                        sizes="56px"
                       />
                     </div>
                     <Link href={`/article/${item.slug}`} className="text-sm text-gray-800 hover:underline line-clamp-2">
@@ -215,11 +222,12 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             </div>
           )}
 
-          {feed?.length > 0 && (
+          {/* 변경된 부분: articlesFeed 사용 */}
+          {articlesFeed.length > 0 && (
             <div className="bg-white p-5 rounded-xl shadow-sm">
               <h2 className="text-lg font-bold mb-4 border-b pb-2">🔥 실시간 피드</h2>
               <ul className="space-y-4">
-                {feed.map((item) => (
+                {articlesFeed.map((item) => ( // 변경된 부분
                   <li key={item.slug} className="flex items-start gap-3">
                     <div className="w-14 h-10 flex-shrink-0 overflow-hidden rounded-md relative">
                       <Image
@@ -227,7 +235,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                         alt={item.title}
                         fill
                         className="object-cover rounded-md"
-                        sizes="56px" // 작은 이미지의 최적화
+                        sizes="56px"
                       />
                     </div>
                     <Link href={`/article/${item.slug}`} className="text-sm text-gray-800 hover:underline line-clamp-2">
