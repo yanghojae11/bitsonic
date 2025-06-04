@@ -70,22 +70,20 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     },
   };
 }
-  interface Props {
-      params: { slug: string };
-      }
 
-      export default async function ArticlePage({ params }: Props) {
-        const { slug } = params;
-          const { data: article } = await supabase
-              .from('articles')
-                  .select('*')
-                      .eq('slug', slug)
-                          .maybeSingle<Article>();
+interface Props {
+  params: { slug: string };
+}
 
-                            if (!article) notFound();
+export default async function ArticlePage({ params }: Props) {
+  const { slug } = params;
+  const { data: article } = await supabase
+    .from('articles')
+    .select('*')
+    .eq('slug', slug)
+    .maybeSingle<Article>();
 
-                              // 이하 동일...
-  }
+  if (!article) notFound();
 
   const { data: ranking } = await supabase
     .from('articles')
@@ -199,3 +197,5 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     </main>
   );
 }
+
+
