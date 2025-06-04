@@ -36,11 +36,13 @@ interface Author {
   website_url: string | null;
 }
 
+// ✔ 정적 페이지 경로 설정
 export async function generateStaticParams() {
   const { data } = await supabase.from('articles').select('slug');
   return (data || []).map((item) => ({ slug: item.slug }));
 }
 
+// ✔ 메타데이터 설정
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const { slug } = params;
   const { data: article } = await supabase
@@ -56,12 +58,13 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     };
   }
 
+  const description = article.body?.substring(0, 150) || article.title;
   return {
     title: `${article.title} | 나의 뉴스 사이트`,
-    description: article.body?.substring(0, 150) || article.title,
+    description,
     openGraph: {
       title: article.title,
-      description: article.body?.substring(0, 150) || article.title,
+      description,
       images: article.image_url ? [{ url: article.image_url }] : [],
       url: `https://bitsonic.co.kr/article/${slug}`,
       type: 'article',
@@ -69,13 +72,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-type PageProps = {
-  params: {
-    slug: string;
-  };
-};
-
-export default async function ArticlePage({ params }: PageProps) {
+// ✔ 상세 페이지
+export default async function ArticlePage({ params }: { params: { slug: string } }) {
   const { slug } = params;
   const { data: article } = await supabase
     .from('articles')
