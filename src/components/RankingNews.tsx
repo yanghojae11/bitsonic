@@ -1,9 +1,11 @@
-import Image from 'next/image';
+'use client';
+
+import Link from 'next/link';
 
 type RankingItem = {
   title: string;
   rank: number;
-  thumbnail: string;
+  thumbnail: string | null;
   url: string;
 };
 
@@ -15,35 +17,51 @@ export default function RankingNews({ ranking }: RankingNewsProps) {
   if (!ranking?.length) return null;
 
   return (
-    <section className="bg-white rounded-xl shadow-sm p-4">
-      <h3 className="text-base font-bold mb-3 text-gray-700">🔥 랭킹 뉴스</h3>
+    <section className="bg-white rounded-xl shadow-sm p-5">
+      <h3 className="text-lg font-bold text-gray-900 pb-3 border-b border-gray-200">
+        📈 랭킹 뉴스
+      </h3>
 
-      <ol className="space-y-2">
-        {ranking.map((item, idx) => (
-          <li key={idx} className="flex items-start gap-3">
-            <span className="text-lg font-bold text-gray-400 min-w-[18px] text-right">
-              {idx + 1}
+      <ol className="mt-4 space-y-3">
+        {ranking.map((item) => (
+          <li
+            key={item.url}
+            className="flex items-center gap-3 group hover:bg-gray-50 px-2 py-2 rounded-md transition"
+          >
+            {/* 랭킹 숫자 */}
+            <span
+              className={`text-lg font-bold min-w-[24px] text-center ${
+                item.rank <= 3 ? 'text-primary' : 'text-gray-400'
+              }`}
+            >
+              {item.rank}
             </span>
 
             {/* 썸네일 */}
-            <div className="w-14 h-10 relative flex-shrink-0">
-              <Image
-                src={item.thumbnail}
-                alt={item.title}
-                fill                               /* 부모 div 채우기 */
-                sizes="56px"                       /* 고정 크기 */
-                className="object-cover rounded-md"
-              />
+            <div className="w-16 h-12 rounded-md overflow-hidden flex-shrink-0 bg-gray-100">
+              {item.thumbnail ? (
+                <img
+                  src={item.thumbnail}
+                  alt={item.title}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-xs text-gray-400">
+                  N/A
+                </div>
+              )}
             </div>
 
             {/* 제목 */}
-            <a
-              href={item.url}
-              className="flex-1 text-xs text-gray-800 hover:text-blue-600 leading-tight font-medium truncate"
-              title={item.title}
-            >
-              {item.title}
-            </a>
+            <div className="flex-1 min-w-0">
+              <Link
+                href={item.url}
+                className="block text-sm font-medium text-gray-800 truncate group-hover:text-primary group-hover:underline"
+                title={item.title}
+              >
+                {item.title}
+              </Link>
+            </div>
           </li>
         ))}
       </ol>

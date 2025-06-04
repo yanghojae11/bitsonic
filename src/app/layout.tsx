@@ -1,76 +1,37 @@
-// app/layout.tsx
+// src/app/layout.tsx
+
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+import './globals.css';
+import Navbar from '@/components/Navbar'; // Navbar 컴포넌트 임포트
+import Footer from '@/components/Footer'; // Footer 컴포넌트 임포트
+import { AuthProvider } from '@/contexts/AuthContext'; // AuthProvider 임포트
 
-import '@/app/globals.css';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+const inter = Inter({ subsets: ['latin'] });
 
-// ── Google Font ─────────────────────────────────────────────
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',            // Tailwind에서 var(--font-inter) 사용 가능
-  display: 'swap',
-});
-
-// ── 사이트 전체 메타데이터 ─────────────────────────────────
 export const metadata: Metadata = {
-  title: {
-    default: 'Bitsonic | 실시간 암호화폐 뉴스',
-    template: '%s | Bitsonic',
-  },
-  description: '전 세계 최신 가상자산 뉴스를 실시간으로 제공합니다.',
-  metadataBase: new URL('https://bitsonic.com'),
-  openGraph: {
-    title: 'Bitsonic',
-    description: '전 세계 최신 가상자산 뉴스를 실시간으로 제공합니다.',
-    url: 'https://bitsonic.com',
-    siteName: 'Bitsonic',
-    locale: 'ko_KR',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Bitsonic',
-    description: '실시간 암호화폐 뉴스 포털',
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  // ```
-  // (선택) favicon 지정:
-  // icons: { icon: '/favicon.ico' },
-  // ```
+  title: '나의 뉴스 사이트',
+  description: '최신 뉴스와 분석을 제공합니다.',
 };
 
-// ── 루트 레이아웃 ───────────────────────────────────────────
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="ko" className={`${inter.variable}`}>
-      <head>
-        {/* 뷰포트 메타 태그 (Next 13+에서도 head에 직접 선언 가능) */}
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-      </head>
-
-      <body className="min-h-screen bg-[#f9fafb] text-gray-800 flex flex-col">
-        <Navbar />
-
-        <main className="flex-1 w-full max-w-5xl mx-auto px-6 py-10">
-          {children}
-        </main>
-
-        <Footer />
-
-        {/* (선택) 웹 분석 스크립트 자리 */}
-        {/* <script src="https://.../analytics.js" defer /> */}
+    <html lang="ko">
+      <body className={inter.className}>
+        {/* AuthProvider로 전체 애플리케이션을 래핑하여 인증 컨텍스트를 제공합니다. */}
+        <AuthProvider>
+          <div className="flex flex-col min-h-screen">
+            <Navbar /> {/* 상단 내비게이션 바 */}
+            <main className="flex-grow">
+              {children} {/* 페이지 콘텐츠가 렌더링되는 부분 */}
+            </main>
+            <Footer /> {/* 하단 푸터 */}
+          </div>
+        </AuthProvider>
       </body>
     </html>
   );

@@ -1,64 +1,65 @@
+import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
-type Card = {
+interface CardItem {
   title: string;
   summary: string;
   image: string;
   url: string;
   tag?: string;
-};
+}
 
-type SectionCardListProps = {
-  cards: Card[];
-};
+interface SectionCardListProps {
+  cards: CardItem[];
+}
 
-export default function SectionCardList({ cards }: SectionCardListProps) {
-  if (!cards?.length) return null;
+const SectionCardList: React.FC<SectionCardListProps> = ({ cards }) => {
+  if (!cards || cards.length === 0) {
+    return (
+      <div className="bg-white p-6 rounded-xl shadow-sm text-center text-gray-500">
+        표시할 기사가 없습니다.
+      </div>
+    );
+  }
 
   return (
-    <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-      {cards.map((card, idx) => (
-        <a
-          key={idx}
-          href={card.url}
-          className="group bg-white rounded-xl shadow-sm p-4 flex flex-col gap-3 hover:shadow-md transition"
-        >
-          {/* ── 썸네일 + 태그 ───────────────────────────── */}
-          <div className="flex items-center gap-3">
-            {/* 썸네일 */}
-            <div className="w-20 h-14 relative flex-shrink-0">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {cards.map((card, index) => (
+        <Link key={card.url || index} href={card.url} className="block group">
+          <div className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+            
+            {/* 이미지 */}
+            <div className="relative w-full aspect-[16/9]">
               <Image
                 src={card.image}
                 alt={card.title}
                 fill
-                sizes="80px"
-                className="object-cover rounded-md"
+                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               />
             </div>
 
-            {/* 태그 */}
-            {card.tag && (
-              <span
-                className={`text-xs px-2 py-0.5 rounded-full font-semibold ${
-                  card.tag === 'ONLY'
-                    ? 'bg-indigo-100 text-indigo-600'
-                    : card.tag === 'PICK'
-                    ? 'bg-pink-100 text-pink-600'
-                    : 'bg-gray-200 text-gray-600'
-                }`}
-              >
-                {card.tag}
-              </span>
-            )}
-          </div>
+            {/* 텍스트 영역 */}
+            <div className="p-4">
+              {card.tag && (
+                <span className="inline-block bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full mb-2">
+                  {card.tag}
+                </span>
+              )}
+              <h3 className="text-base font-semibold text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-2 mb-1.5">
+                {card.title}
+              </h3>
+              <p className="text-sm text-gray-600 line-clamp-3">
+                {card.summary}
+              </p>
+            </div>
 
-          {/* ── 제목 & 요약 ───────────────────────────── */}
-          <h4 className="text-sm font-bold text-gray-900 mb-1 group-hover:text-blue-600 line-clamp-2">
-            {card.title}
-          </h4>
-          <p className="text-xs text-gray-600 line-clamp-2">{card.summary}</p>
-        </a>
+          </div>
+        </Link>
       ))}
-    </section>
+    </div>
   );
-}
+};
+
+export default SectionCardList;

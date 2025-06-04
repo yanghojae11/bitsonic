@@ -1,12 +1,15 @@
 'use client';
 
-import Image from 'next/image';                            // ✅ Image 불러오기
 import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay, Pagination, Navigation } from 'swiper/modules';
 import 'swiper/css';
+import 'swiper/css/pagination';
+import 'swiper/css/navigation';
+import Link from 'next/link';
 
 type Slide = {
   title: string;
-  image: string;   // 썸네일 URL
+  image_url: string | null;
   tag: string;
   time: string;
   summary: string;
@@ -21,51 +24,71 @@ export default function MainPickSlider({ slides }: MainPickSliderProps) {
   if (!slides?.length) return null;
 
   return (
-    <section className="bg-white rounded-2xl shadow-sm overflow-hidden">
-      <Swiper slidesPerView={1} spaceBetween={0} loop className="w-full">
-        {slides.map((slide, idx) => (
-          <SwiperSlide key={idx}>
-            <div className="flex flex-col md:flex-row">
-              {/* ── 썸네일 이미지 ─────────────────────────────── */}
-              <div className="md:w-1/2 w-full h-[180px] md:h-[240px] relative">
-                <Image
-                  src={slide.image}
+    <section className="w-full flex justify-center">
+      <div className="w-full max-w-screen-xl px-4">
+        <Swiper
+          modules={[Autoplay, Pagination, Navigation]}
+          slidesPerView={1}
+          loop
+          spaceBetween={0}
+          autoplay={{ delay: 5000, disableOnInteraction: false }}
+          pagination={{ clickable: true }}
+          navigation={true}
+          className="aspect-[21/9] rounded-xl overflow-hidden shadow-md"
+        >
+          {slides.map((slide, idx) => (
+            <SwiperSlide key={idx} className="relative">
+              {/* 배경 이미지 */}
+              {slide.image_url ? (
+                <img
+                  src={slide.image_url}
                   alt={slide.title}
-                  fill                                            /* 부모 div 꽉 채우기 */
-                  sizes="(min-width: 768px) 50vw, 100vw"          /* 반응형 */
-                  className="object-cover"
-                  priority={idx === 0}                           /* 첫 슬라이드 LCP 최적화 */
+                  className="w-full h-full object-cover absolute inset-0"
                 />
-              </div>
-
-              {/* ── 텍스트 영역 ─────────────────────────────── */}
-              <div className="flex-1 flex flex-col justify-between p-4 md:p-6">
-                <div className="flex gap-2 items-center mb-2">
-                  <span className="text-xs bg-blue-500 text-white px-2 py-1 rounded-full font-semibold">
-                    {slide.tag}
-                  </span>
-                  <span className="text-xs text-gray-400">{slide.time}</span>
+              ) : (
+                <div className="absolute inset-0 bg-gray-700 flex items-center justify-center text-white">
+                  이미지 없음
                 </div>
+              )}
 
-                <h2 className="text-lg md:text-xl font-bold leading-snug mb-2">
-                  {slide.title}
-                </h2>
+              {/* 상단 → 하단 그라데이션 */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent z-0" />
 
-                <p className="text-sm text-gray-600 mb-3 line-clamp-2">
-                  {slide.summary}
-                </p>
+              {/* 텍스트 콘텐츠 (반투명 박스 포함) */}
+              <div className="absolute bottom-0 left-0 right-0 z-10 px-6 py-6 md:px-10 md:py-8">
+                <div className="bg-white/60 backdrop-blur-sm rounded-lg p-4 md:p-6 text-black">
+                  <div className="mb-2">
+                    <span className="text-xs bg-blue-600 text-white px-3 py-1 rounded-full font-semibold shadow-md">
+                      {slide.tag}
+                    </span>
+                  </div>
 
-                <a
-                  href={slide.url}
-                  className="text-blue-600 hover:underline text-xs font-medium"
-                >
-                  기사 전체 보기 →
-                </a>
+                  <h2 className="text-xl md:text-2xl lg:text-3xl font-bold leading-snug drop-shadow-md mb-2">
+                    <Link href={slide.url} className="hover:underline">
+                      {slide.title}
+                    </Link>
+                  </h2>
+
+                  <p className="hidden md:block text-sm text-gray-200 drop-shadow-sm line-clamp-2 mb-2">
+                    {slide.summary}
+                  </p>
+
+                  <div className="text-xs text-gray-300">
+                    <span>{slide.time}</span>
+                    <Link
+                      href={slide.url}
+                      className="ml-4 font-medium text-gray-100 hover:text-white hover:underline"
+                    >
+                      자세히 보기 →
+                    </Link>
+                  </div>
+                </div>
               </div>
-            </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
     </section>
   );
 }
+

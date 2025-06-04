@@ -1,12 +1,40 @@
+/* globals.css */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   * {
-    @apply border-gray-200 outline-gray-400/50;
+    /* border-gray-200 은 너무 일반적이므로, 필요시 컴포넌트 레벨에서 적용 */
+    /* outline-gray-400/50 도 마찬가지 */
+    /* @apply border-gray-200; */ 
   }
+
+  /* layout.tsx에서 body 스타일을 직접 제어하므로, 여기서는 최소한의 설정만 남기거나 
+     프로젝트 전체의 기본 링크 스타일 등을 정의할 수 있습니다. */
   body {
-    @apply bg-white text-black;
+    /* layout.tsx에서 bg-slate-50, text-gray-800, antialiased를 적용했으므로 중복 제거 */
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold text-gray-900; /* 제목류 기본 스타일 */
+  }
+
+  a {
+    @apply text-primary hover:text-primary-hover transition-colors duration-150; /* 링크 기본 스타일 (위에서 정의한 primary 색상 사용) */
+  }
+
+  /* (선택) 좀 더 부드러운 스크롤 효과 */
+  /* html {
+    @apply scroll-smooth;
+  } */
+}
+
+/* (선택) 필요한 경우 @layer components 또는 @layer utilities 에 공통 컴포넌트 스타일 추가 */
+/* 예시:
+@layer components {
+  .custom-button {
+    @apply px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary-hover;
   }
 }
+*/

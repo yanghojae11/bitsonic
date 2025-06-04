@@ -1,30 +1,57 @@
-type TrendItem = {
+import React from 'react';
+import Link from 'next/link';
+
+interface TrendItem {
   name: string;
   count: number;
-};
+  url?: string;
+  change?: string;
+}
 
-type KeywordTrendsProps = {
+interface KeywordTrendsProps {
   trends: TrendItem[];
-};
+}
 
-export default function KeywordTrends({ trends }: KeywordTrendsProps) {
-  if (!trends || trends.length === 0) return null;
+const KeywordTrends: React.FC<KeywordTrendsProps> = ({ trends }) => {
+  if (!trends || trends.length === 0) {
+    return (
+      <div className="bg-white p-6 rounded-xl shadow-sm text-center text-gray-500">
+        인기 키워드가 없습니다.
+      </div>
+    );
+  }
 
   return (
-    <section className="bg-white rounded-xl shadow-sm p-4">
-      <h3 className="text-base font-bold mb-3 text-gray-700">🌐 실시간 키워드</h3>
-      <div className="flex flex-wrap gap-2">
-        {trends.map((item: TrendItem, idx: number) => (
-          <a
-            key={idx}
-            href="#"
-            className="inline-flex items-center px-2.5 py-1 rounded-full bg-gray-100 text-xs font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition"
+    <section className="bg-white rounded-xl shadow-sm p-5">
+      <h3 className="text-lg font-bold text-gray-900 pb-3 border-b border-gray-200 mb-4">
+        🔎 인기 키워드
+      </h3>
+
+      <div className="flex flex-wrap gap-2.5">
+        {trends.map((item, idx) => (
+          <Link
+            key={item.url || item.name || idx}
+            href={item.url || `/search?keyword=${encodeURIComponent(item.name)}`}
+            className="inline-flex items-center px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 text-sm font-medium hover:bg-blue-100 transition-colors"
           >
-            {item.name}
-            <span className="ml-2 text-[10px] text-gray-400">{item.count}</span>
-          </a>
+            <span>{item.name}</span>
+            {item.change && (
+              <span
+                className={`ml-2 text-xs font-semibold ${
+                  item.change.startsWith('+') ? 'text-green-600' : 'text-red-600'
+                }`}
+              >
+                {item.change}
+              </span>
+            )}
+            {/* 수치 출력 원할 시 아래 주석 해제
+            <span className="ml-2 text-xs text-gray-500">({item.count})</span>
+            */}
+          </Link>
         ))}
       </div>
     </section>
   );
-}
+};
+
+export default KeywordTrends;

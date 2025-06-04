@@ -1,64 +1,75 @@
+import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
-type FeedItem = {
+interface FeedItem {
+  slug: string;
   title: string;
-  timestamp: string;
-  summary: string;
-  tag?: string;
-  url: string;
-  thumbnail: string;
-  time: string;
-};
+  created_at: string;
+  image_url: string | null;
+  source: string | null;
+}
 
-type RealTimeFeedProps = {
+interface RealTimeFeedProps {
   feed: FeedItem[];
-};
+}
 
-export default function RealTimeFeed({ feed }: RealTimeFeedProps) {
-  if (!feed?.length) return null;
+const RealTimeFeed: React.FC<RealTimeFeedProps> = ({ feed }) => {
+  if (!feed || feed.length === 0) {
+    return (
+      <div className="bg-white p-6 rounded-xl shadow-sm text-center text-gray-500">
+        실시간 피드 기사가 없습니다.
+      </div>
+    );
+  }
 
   return (
-    <section className="bg-white rounded-xl shadow-sm p-4">
-      <h3 className="text-base font-bold mb-4 text-gray-700">🕒 실시간 뉴스 피드</h3>
+    <section className="space-y-4">
+      {feed
+        .filter((item) => !!item.slug)
+        .map((item) => (
+          <Link
+            key={`${item.slug}-${item.created_at}`}
+            href={`/article/${item.slug}`}
+            className="block group"
+          >
+            <div className="flex items-start gap-4 p-3 rounded-lg hover:bg-gray-50 transition">
+              {/* 썸네일 */}
+              {item.image_url && (
+                <div className="w-24 h-20 flex-shrink-0 relative rounded-md overflow-hidden bg-gray-100">
+                  <Image
+                    src={item.image_url}
+                    alt={item.title}
+                    fill
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+              )}
 
-      <ul className="space-y-4">
-        {feed.map((item, idx) => (
-          <li key={idx} className="flex items-start gap-4">
-            {/* 썸네일 */}
-            <div className="w-20 h-14 relative flex-shrink-0">
-              <Image
-                src={item.thumbnail}
-                alt={item.title}
-                fill
-                sizes="80px"
-                className="object-cover rounded-md"
-              />
-            </div>
-
-            {/* 본문 */}
-            <div className="flex-1">
-              <div className="flex items-center gap-2 mb-1">
-                <a
-                  href={item.url}
-                  className="font-semibold text-gray-900 hover:text-blue-600 line-clamp-2"
-                >
+              {/* 텍스트 */}
+              <div className="flex flex-col justify-center flex-grow">
+                <h3 className="text-sm md:text-base font-semibold text-gray-800 group-hover:text-blue-600 transition-colors line-clamp-2">
                   {item.title}
-                </a>
-                {item.tag && (
-                  <span className="ml-1 text-xs px-2 py-0.5 bg-blue-500 text-white rounded-full font-bold">
-                    {item.tag}
-                  </span>
-                )}
-              </div>
+                </h3>
 
-              <p className="text-xs text-gray-600 mb-1 line-clamp-2">
-                {item.summary}
-              </p>
-              <span className="text-[11px] text-gray-400">{item.time}</span>
+                <p className="text-xs text-gray-500 mt-1">
+                  {item.source && <span className="font-medium">{item.source}</span>}
+                  {item.source && item.created_at && <span className="mx-1">·</span>}
+                  {item.created_at && (
+                    <span>
+                      {new Date(item.created_at).toLocaleDateString('ko-KR', {
+                        month: 'short',
+                        day: 'numeric',
+                      })}
+                    </span>
+                  )}
+                </p>
+              </div>
             </div>
-          </li>
+          </Link>
         ))}
-      </ul>
     </section>
   );
-}
+};
+
+export default RealTimeFeed;
