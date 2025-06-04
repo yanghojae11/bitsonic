@@ -36,13 +36,11 @@ interface Author {
   website_url: string | null;
 }
 
-// ✔ 정적 페이지 경로 설정
 export async function generateStaticParams() {
   const { data } = await supabase.from('articles').select('slug');
   return (data || []).map((item) => ({ slug: item.slug }));
 }
 
-// ✔ 메타데이터 설정
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const { slug } = params;
   const { data: article } = await supabase
@@ -59,6 +57,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   }
 
   const description = article.body?.substring(0, 150) || article.title;
+
   return {
     title: `${article.title} | 나의 뉴스 사이트`,
     description,
@@ -72,9 +71,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-// ✔ 상세 페이지
-// ✔ 함수 선언부를 이렇게 바꾸세요
 export default async function ArticlePage({ params }: { params: { slug: string } }) {
+  const { slug } = params;
+
   const { data: article } = await supabase
     .from('articles')
     .select('*')
@@ -107,6 +106,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
 
   const reactionTypes: Array<keyof ReactionCounts> = ['likes', 'sads', 'angrys', 'surpriseds', 'uneasys'];
   const initialReactions: ReactionCounts = { likes: 0, sads: 0, angrys: 0, surpriseds: 0, uneasys: 0 };
+
   for (const type of reactionTypes) {
     const { count } = await supabase
       .from('reactions')
