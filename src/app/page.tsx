@@ -42,6 +42,9 @@ interface FeedItem {
   tag: string | null; // source를 tag로 사용
   url: string;
   image_url: string | null; // 이제 FeedItem의 image_url은 string | null 입니다.
+  slug: string; // RealTimeFeed가 요구하는 slug 필드 추가
+  created_at: string; // RealTimeFeed가 요구하는 created_at 필드 추가 (timestamp와 중복될 수 있으나 필요)
+  source: string | null; // RealTimeFeed가 요구하는 source 필드 추가
 }
 
 interface CardItem {
@@ -151,6 +154,9 @@ export default async function Home() {
     tag: article.source || '일반',
     url: `/article/${article.slug}`,
     image_url: getImageUrlForDisplay(article.image_url), // <<< 여기서 헬퍼 함수를 적용하여 타입을 일치시킵니다.
+    slug: article.slug, // RealTimeFeed를 위해 slug 추가
+    created_at: article.created_at, // RealTimeFeed를 위해 created_at 추가
+    source: article.source, // RealTimeFeed를 위해 source 추가
   }));
 
 
