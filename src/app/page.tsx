@@ -57,6 +57,13 @@ interface CardItem {
   source: string | null;
 }
 
+// KeywordTrends 컴포넌트가 예상하는 TrendItem 인터페이스 추가
+interface TrendItem {
+  name: string; // 'keyword' 대신 'name'을 사용하도록 변경
+  score: number;
+}
+
+
 // 이미지 URL을 단일 문자열로 처리하는 헬퍼 함수
 // string, string[], null 어떤 형태가 오더라도 단일 string 또는 null을 반환
 const getImageUrlForDisplay = (image_url: string | string[] | null): string | null => {
@@ -215,12 +222,12 @@ export default async function Home() {
               <h2 className="text-lg font-bold mb-4">🔍 인기 키워드</h2>
               <KeywordTrends
                 trends={[
-                  { keyword: '비트코인', score: 95 },
-                  { keyword: '이더리움', score: 88 },
-                  { keyword: '솔라나', score: 72 },
-                  { keyword: 'NFT', score: 65 },
-                  { keyword: '디파이', score: 58 },
-                  { keyword: '웹 3.0', score: 50 },
+                  { name: '비트코인', score: 95 }, // 'keyword'를 'name'으로 변경
+                  { name: '이더리움', score: 88 }, // 'keyword'를 'name'으로 변경
+                  { name: '솔라나', score: 72 }, // 'keyword'를 'name'으로 변경
+                  { name: 'NFT', score: 65 }, // 'keyword'를 'name'으로 변경
+                  { name: '디파이', score: 58 }, // 'keyword'를 'name'으로 변경
+                  { name: '웹 3.0', score: 50 }, // 'keyword'를 'name'으로 변경
                 ]}
               />
             </div>
