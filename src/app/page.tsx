@@ -171,7 +171,7 @@ export default async function Home() {
     const { data, error } = await supabase
       .from('articles')
       .select('slug, title, image_url, source, body, category') // category 필드 추가
-      .eq('category', '경제 경향') // 또는 .eq('source', '특정 경제 언론사 이름')
+      .eq('category', '경제 동향') // 또는 .eq('source', '특정 경제 언론사 이름')
       .order('created_at', { ascending: false })
       .limit(5); // 5개 기사만 가져오기
 
@@ -300,7 +300,7 @@ export default async function Home() {
             {/* 네이버 경제동향 카드 뉴스 섹션 */}
             <div className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
               <h2 className="text-2xl font-extrabold mb-6 text-gray-900 flex items-center">
-                <span role="img" aria-label="newspaper emoji" className="mr-2 text-xl">📰</span> 네이버 경제동향 뉴스
+                <span role="img" aria-label="newspaper emoji" className="mr-2 text-xl">📰</span> 경제상식
               </h2>
               {naverCards.length > 0 ? (
                 <SectionCardList cards={naverCards} />
