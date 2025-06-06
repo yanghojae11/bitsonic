@@ -1,4 +1,4 @@
-// src/app/page.tsx (개선된 완성판)
+// src/app/page.tsx (최종 완성판 - 경제 경향 섹션 포함 및 CardItem tag 필드 일관성 확보)
 
 import { supabase } from "@/lib/supabaseClient";
 import MainPickSlider from "@/components/MainPickSlider";
@@ -16,32 +16,33 @@ interface Article {
   image_url: string | string[] | null; // Supabase에서 string 또는 string[]이 올 수 있음을 반영
   source: string | null;
   body: string | null; // 본문 내용
+  category: string | null; // category 필드 추가 (데이터베이스에 있다면 사용)
 }
 
 // MainPickSlider 컴포넌트의 props 타입
 interface SlideItem {
   title: string;
-  image_url: string; // 이미지 URL은 단일 문자열
+  image_url: string;
   tag: string;
-  time: string; // 로케일 날짜 문자열
+  time: string;
   summary: string;
-  url: string; // 상세 페이지 URL
+  url: string;
 }
 
 // RankingNews 컴포넌트의 props 타입
 interface RankingItem {
   title: string;
   rank: number;
-  thumbnail: string; // 썸네일 URL은 단일 문자열
+  thumbnail: string;
   url: string;
 }
 
 // RealTimeFeed 컴포넌트의 props 타입
 interface FeedItem {
   title: string;
-  timestamp: string; // ISOString (created_at)
+  timestamp: string;
   summary: string;
-  tag: string | null; // source를 tag로 사용
+  tag: string | null;
   url: string;
   image_url: string | null;
   slug: string;
@@ -53,38 +54,39 @@ interface FeedItem {
 interface CardItem {
   title: string;
   description: string;
-  summary: string; // SectionCardList가 요구
-  image_url: string | null; // 원본 image_url
-  image: string; // SectionCardList가 썸네일 용도로 요구
+  summary: string;
+  image_url: string | null;
+  image: string;
   url: string;
   source: string | null;
+  tag?: string; // SectionCardList의 CardItem 인터페이스와 일관성을 위해 tag 필드 추가
 }
 
 // KeywordTrends 컴포넌트의 props 타입
 interface TrendItem {
-  name: string; // 'keyword' 대신 'name' 사용
+  name: string;
   score: number;
 }
 
 // 이미지 URL을 단일 문자열로 처리하는 헬퍼 함수
-// string, string[], null 어떤 형태가 오더라도 단일 string 또는 null을 반환
 const getImageUrlForDisplay = (image_url: string | string[] | null): string | null => {
   if (Array.isArray(image_url) && image_url.length > 0) {
     return image_url[0];
   } else if (typeof image_url === 'string' && image_url.length > 0) {
     return image_url;
   }
-  return null; // 이미지가 없거나 유효하지 않으면 null 반환
+  return null;
 };
 
 export default async function Home() {
   let slideItems: SlideItem[] = [];
   let cards: CardItem[] = [];
   let naverCards: CardItem[] = [];
+  let economyTrendsCards: CardItem[] = []; // 경제 경향 데이터 변수
   let ranking: RankingItem[] = [];
   let feed: FeedItem[] = [];
 
-  // 1. 메인 픽 슬라이더용 데이터 (최신 기사 5개)
+  // 1. 메인 픽 슬라이더용 데이터
   try {
     const { data, error } = await supabase
       .from('articles')
@@ -109,16 +111,15 @@ export default async function Home() {
     }
   } catch (error) {
     console.error("메인 픽 슬라이더 데이터 로딩 실패:", error);
-    // 에러 발생 시 빈 배열 유지
   }
 
-  // 2. 일반 카드 뉴스 섹션용 데이터 (메인 픽 다음 5개)
+  // 2. 일반 카드 뉴스 섹션용 데이터
   try {
     const { data, error } = await supabase
       .from('articles')
       .select('slug, title, image_url, source, body')
       .order('created_at', { ascending: false })
-      .range(5, 9); // 6번째부터 10번째까지
+      .range(5, 9);
 
     if (error) throw error;
     if (data) {
@@ -130,6 +131,7 @@ export default async function Home() {
         image: getImageUrlForDisplay(article.image_url) || '/placeholder-card.jpg',
         url: `/article/${article.slug}`,
         source: article.source,
+        tag: article.source || '일반', // tag 필드 추가
       }));
     }
   } catch (error) {
@@ -141,7 +143,7 @@ export default async function Home() {
     const { data, error } = await supabase
       .from('articles')
       .select('slug, title, image_url, source, body')
-      .eq('source', 'Naver Economy') // 'Naver Economy' 소스 필터링
+      .eq('source', 'Naver Economy')
       .order('created_at', { ascending: false })
       .limit(5);
 
@@ -155,13 +157,42 @@ export default async function Home() {
         image: getImageUrlForDisplay(article.image_url) || '/placeholder-card.jpg',
         url: `/article/${article.slug}`,
         source: article.source,
+        tag: article.source || '네이버 경제', // tag 필드 추가
       }));
     }
   } catch (error) {
     console.error("네이버 경제동향 데이터 로딩 실패:", error);
   }
 
-  // 4. 랭킹 뉴스 섹션용 데이터 (최근 7개, 썸네일 포함)
+  // 4. 경제 경향 기사 박스 데이터 <-- 새로 추가
+  // 실제 데이터베이스 스키마에 따라 'category' 필드를 사용하거나, 특정 'source'를 필터링하세요.
+  // 이 예시에서는 'category' 필드를 '경제 경향'으로 가정했습니다.
+  try {
+    const { data, error } = await supabase
+      .from('articles')
+      .select('slug, title, image_url, source, body, category') // category 필드 추가
+      .eq('category', '경제 경향') // 또는 .eq('source', '특정 경제 언론사 이름')
+      .order('created_at', { ascending: false })
+      .limit(5); // 5개 기사만 가져오기
+
+    if (error) throw error;
+    if (data) {
+      economyTrendsCards = data.map((article) => ({
+        title: article.title,
+        description: article.body ? `${article.body.substring(0, 150)}...` : '내용 없음',
+        summary: article.body ? `${article.body.substring(0, 150)}...` : '내용 없음',
+        image_url: getImageUrlForDisplay(article.image_url),
+        image: getImageUrlForDisplay(article.image_url) || '/placeholder-card.jpg',
+        url: `/article/${article.slug}`,
+        source: article.source,
+        tag: article.category || article.source || '경제', // tag 필드 추가
+      }));
+    }
+  } catch (error) {
+    console.error("경제 경향 데이터 로딩 실패:", error);
+  }
+
+  // 5. 랭킹 뉴스 섹션용 데이터
   try {
     const { data, error } = await supabase
       .from('articles')
@@ -182,13 +213,13 @@ export default async function Home() {
     console.error("랭킹 뉴스 데이터 로딩 실패:", error);
   }
 
-  // 5. 실시간 피드 섹션용 데이터 (가장 최신 7개, 랭킹과 겹치지 않게)
+  // 6. 실시간 피드 섹션용 데이터
   try {
     const { data, error } = await supabase
       .from('articles')
       .select('slug, title, created_at, body, source, image_url')
       .order('created_at', { ascending: false })
-      .range(8, 14); // 8번째부터 14번째까지
+      .range(8, 14);
 
     if (error) throw error;
     if (data) {
@@ -208,8 +239,7 @@ export default async function Home() {
     console.error("실시간 피드 데이터 로딩 실패:", error);
   }
 
-  // 6. 인기 키워드 섹션용 임시 데이터 (하드코딩)
-  // 실제 서비스에서는 API를 통해 동적으로 가져오는 것을 권장합니다.
+  // 7. 인기 키워드 섹션용 임시 데이터
   const keywordTrends: TrendItem[] = [
     { name: '비트코인', score: 95 },
     { name: '이더리움', score: 88 },
@@ -237,7 +267,7 @@ export default async function Home() {
       {/* 메인 콘텐츠 영역: 최신 뉴스 및 사이드바 */}
       <main className="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-          {/* 왼쪽 컬럼: 일반 뉴스 및 네이버 경제동향 */}
+          {/* 왼쪽 컬럼 */}
           <div className="lg:col-span-2 space-y-10">
             {/* 일반 최신 카드 뉴스 섹션 */}
             <div className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
@@ -249,6 +279,20 @@ export default async function Home() {
               ) : (
                 <div className="p-4 text-center text-gray-500">
                   <p>최신 카드 뉴스 데이터를 불러올 수 없습니다.</p>
+                </div>
+              )}
+            </div>
+
+            {/* --- 경제 경향 기사 박스 섹션 (새로 추가) --- */}
+            <div className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
+              <h2 className="text-2xl font-extrabold mb-6 text-gray-900 flex items-center">
+                <span role="img" aria-label="chart with upward trend emoji" className="mr-2 text-xl">📊</span> 경제 경향
+              </h2>
+              {economyTrendsCards.length > 0 ? (
+                <SectionCardList cards={economyTrendsCards} />
+              ) : (
+                <div className="p-4 text-center text-gray-500">
+                  <p>경제 경향 데이터를 불러올 수 없습니다.</p>
                 </div>
               )}
             </div>
@@ -268,7 +312,7 @@ export default async function Home() {
             </div>
           </div>
 
-          {/* 오른쪽 컬럼: 랭킹 뉴스 + 실시간 피드 + 키워드 트렌드 */}
+          {/* 오른쪽 컬럼 */}
           <aside className="lg:col-span-1 space-y-10">
             {/* 랭킹 뉴스 섹션 */}
             <div className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
