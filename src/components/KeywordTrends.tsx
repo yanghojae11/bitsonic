@@ -3,7 +3,8 @@ import Link from 'next/link';
 
 interface TrendItem {
   name: string;
-  count: number;
+  // count 대신 score 속성을 사용하도록 변경
+  score: number; // page.tsx의 TrendItem 정의와 일치시킴
   url?: string;
   change?: string;
 }
@@ -44,9 +45,8 @@ const KeywordTrends: React.FC<KeywordTrendsProps> = ({ trends }) => {
                 {item.change}
               </span>
             )}
-            {/* 수치 출력 원할 시 아래 주석 해제
-            <span className="ml-2 text-xs text-gray-500">({item.count})</span>
-            */}
+            {/* 수치 출력 원할 시 아래 주석 해제 (score로 변경) */}
+            <span className="ml-2 text-xs text-gray-500">({item.score})</span>
           </Link>
         ))}
       </div>
