@@ -7,6 +7,7 @@ import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import Link from 'next/link';
 
+// Slide 타입 정의 (page.tsx의 SlideItem과 동일하게 유지)
 type Slide = {
   title: string;
   image_url: string | null;
@@ -16,12 +17,14 @@ type Slide = {
   url: string;
 };
 
+// MainPickSliderProps 타입 정의: slides 대신 items로 변경
 type MainPickSliderProps = {
-  slides: Slide[];
+  items: Slide[]; // page.tsx에서 MainPickSlider에 전달하는 prop 이름과 일치시켰습니다.
 };
 
-export default function MainPickSlider({ slides }: MainPickSliderProps) {
-  if (!slides?.length) return null;
+// MainPickSlider 컴포넌트: props를 { items }로 받도록 변경
+export default function MainPickSlider({ items }: MainPickSliderProps) {
+  if (!items?.length) return null; // slides 대신 items로 확인
 
   return (
     <section className="w-full flex justify-center">
@@ -36,7 +39,7 @@ export default function MainPickSlider({ slides }: MainPickSliderProps) {
           navigation={true}
           className="aspect-[21/9] rounded-xl overflow-hidden shadow-md"
         >
-          {slides.map((slide, idx) => (
+          {items.map((slide, idx) => ( // slides 대신 items로 매핑
             <SwiperSlide key={idx} className="relative">
               {/* 배경 이미지 */}
               {slide.image_url ? (
@@ -91,4 +94,3 @@ export default function MainPickSlider({ slides }: MainPickSliderProps) {
     </section>
   );
 }
-
