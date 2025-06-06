@@ -18,9 +18,7 @@ export default function RankingNews({ ranking }: RankingNewsProps) {
 
   return (
     <section className="bg-white rounded-xl shadow-sm p-5">
-      <h3 className="text-lg font-bold text-gray-900 pb-3 border-b border-gray-200">
-        📈 랭킹 뉴스
-      </h3>
+      {/* 랭킹 뉴스 제목을 제거했습니다. page.tsx에서 이미 렌더링하고 있습니다. */}
 
       <ol className="mt-4 space-y-3">
         {ranking.map((item) => (
