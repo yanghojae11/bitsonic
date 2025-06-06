@@ -57,10 +57,10 @@ interface CardItem {
   source: string | null;
 }
 
-// KeywordTrends 컴포넌트가 예상하는 TrendItem 인터페이스 추가
+// KeywordTrends 컴포넌트가 예상하는 TrendItem 인터페이스 추가 (Score 속성 포함 확인)
 interface TrendItem {
   name: string; // 'keyword' 대신 'name'을 사용하도록 변경
-  score: number;
+  score: number; // <<< 이 속성이 명확하게 정의되어 있습니다.
 }
 
 
