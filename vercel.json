@@ -1,17 +1,17 @@
 {
   "functions": {
     "app/article/[slug]/page.tsx": {
-      "maxDuration": 900 
+      "maxDuration": 60 
     },
     "app/page.tsx": {
-      "maxDuration": 900 
+      "maxDuration": 60 
     }
 
   },
   "crons": [
     {
       "path": "/api/revalidate",
-      "schedule": "0 0 * * *"
+      "schedule": "0 0 * * *" 
     }
   ]
 }
