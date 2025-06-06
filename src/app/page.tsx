@@ -46,8 +46,10 @@ interface FeedItem {
 
 interface CardItem {
   title: string;
-  description: string;
-  image_url: string | null; // 이미지 URL은 단일 문자열로 확정
+  description: string; // 기존 description 필드 유지
+  summary: string; // SectionCardList가 요구하는 summary 필드 추가
+  image_url: string | null; // 기존 image_url 필드 유지
+  image: string; // SectionCardList가 요구하는 image 필드 추가 (썸네일 용도)
   url: string;
   source: string | null;
 }
@@ -94,8 +96,10 @@ export default async function Home() {
 
   const cards: CardItem[] = (cardArticles || []).map((article) => ({
     title: article.title,
-    description: article.body ? `${article.body.substring(0, 150)}...` : '내용 없음', // body에서 설명 추출
-    image_url: getImageUrlForDisplay(article.image_url), // 헬퍼 함수 적용
+    description: article.body ? `${article.body.substring(0, 150)}...` : '내용 없음', // description 유지
+    summary: article.body ? `${article.body.substring(0, 150)}...` : '내용 없음', // SectionCardList를 위해 summary 추가
+    image_url: getImageUrlForDisplay(article.image_url), // image_url 유지
+    image: getImageUrlForDisplay(article.image_url) || '/placeholder-card.jpg', // SectionCardList를 위해 image 추가, 대체 이미지 제공
     url: `/article/${article.slug}`,
     source: article.source,
   }));
@@ -110,8 +114,10 @@ export default async function Home() {
 
   const naverCards: CardItem[] = (naverEconomyArticles || []).map((article) => ({
     title: article.title,
-    description: article.body ? `${article.body.substring(0, 150)}...` : '내용 없음',
-    image_url: getImageUrlForDisplay(article.image_url),
+    description: article.body ? `${article.body.substring(0, 150)}...` : '내용 없음', // description 유지
+    summary: article.body ? `${article.body.substring(0, 150)}...` : '내용 없음', // SectionCardList를 위해 summary 추가
+    image_url: getImageUrlForDisplay(article.image_url), // image_url 유지
+    image: getImageUrlForDisplay(article.image_url) || '/placeholder-card.jpg', // SectionCardList를 위해 image 추가, 대체 이미지 제공
     url: `/article/${article.slug}`,
     source: article.source,
   }));
