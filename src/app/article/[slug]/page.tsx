@@ -1,4 +1,4 @@
-// src/app/article/[slug]/page.tsx (기사 상세 페이지 파일 - 이미지 URL 타입 오류 수정)
+// src/app/article/[slug]/page.tsx (기사 상세 페이지 파일 - 이미지 URL 타입 오류 수정 V3)
 
 import { supabase } from '@/lib/supabaseClient'; // Supabase 클라이언트 임포트
 import Image from 'next/image'; // Next.js Image 컴포넌트 임포트
@@ -15,7 +15,7 @@ interface Article {
   title: string;
   body: string | null;
   slug: string;
-  image_url: string[] | null; // <<< 이 부분을 string[]로 변경했습니다.
+  image_url: string | string[] | null; // <<< 이 부분을 string | string[]로 변경했습니다.
   source: string | null;
   original_url: string | null;
   crawled_at: string | null;
@@ -47,14 +47,16 @@ interface ArticlePageProps {
   // searchParams?: { [key: string]: string | string[] | undefined }; // 필요하다면 추가
 }
 
-// 이미지가 배열일 경우 첫 번째 이미지 또는 기본 이미지 URL을 반환하는 헬퍼 함수
-const getImageUrlForDisplay = (image_url: string[] | null) => {
-  if (image_url && image_url.length > 0) {
-    // 배열의 첫 번째 요소만 사용합니다.
+// 이미지가 배열일 경우 첫 번째 이미지 또는 단일 문자열 이미지, 또는 기본 이미지 URL을 반환하는 헬퍼 함수
+const getImageUrlForDisplay = (image_url: string | string[] | null) => {
+  if (Array.isArray(image_url) && image_url.length > 0) {
+    // image_url이 배열이고 비어있지 않으면 첫 번째 요소 반환
     return image_url[0];
+  } else if (typeof image_url === 'string' && image_url.length > 0) {
+    // image_url이 단일 문자열이면 그대로 반환
+    return image_url;
   }
-  // 대체 이미지 경로. 프로젝트에 실제 placeholder-article-image.jpg가 없으면 404가 발생할 수 있습니다.
-  // 또는 이 부분을 이미지 URL이 없을 경우 아예 Image 컴포넌트를 렌더링하지 않도록 처리할 수도 있습니다.
+  // 그 외의 경우 (null, 빈 배열 등) 대체 이미지 경로 반환
   return '/placeholder-article-image.jpg'; 
 };
 
@@ -98,7 +100,6 @@ export async function generateMetadata({ params }: ArticlePageProps) {
       title: article.title,
       description,
       // 메타데이터의 images는 string 또는 { url: string } 배열을 받습니다.
-      // 따라서 단일 URL을 전달하거나, 배열을 그대로 전달하되 Next.js Image 컴포넌트와 동일한 타입 문제가 발생하지 않도록 주의합니다.
       // 여기서는 getImageUrlForDisplay를 통해 단일 문자열로 변환하여 사용합니다.
       images: displayImageUrlForMetadata ? [{ url: displayImageUrlForMetadata }] : [],
       url: `https://bitsonic.co.kr/article/${slug}`, // 실제 도메인으로 변경
@@ -132,7 +133,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   // 변경된 부분: ranking 변수에 초기값 설정 (null일 경우 빈 배열 할당)
   const articlesRanking = (ranking || []).map(item => ({
       ...item,
-      image_url: getImageUrlForDisplay(item.image_url as string[] | null) // 랭킹 뉴스에서도 이미지 URL 처리
+      image_url: getImageUrlForDisplay(item.image_url) // 이미지 URL 처리
   }));
 
   // 3. 실시간 피드 가져오기 (사이드바용)
@@ -145,7 +146,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   // 변경된 부분: feed 변수에도 초기값 설정 (null일 경우 빈 배열 할당)
   const articlesFeed = (feed || []).map(item => ({
       ...item,
-      image_url: getImageUrlForDisplay(item.image_url as string[] | null) // 실시간 피드에서도 이미지 URL 처리
+      image_url: getImageUrlForDisplay(item.image_url) // 이미지 URL 처리
   }));
 
   // 4. 저자 프로필 가져오기 (article.author_id가 있을 경우)
@@ -235,7 +236,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   <li key={item.slug} className="flex items-start gap-3">
                     <div className="w-14 h-10 flex-shrink-0 overflow-hidden rounded-md relative">
                       <Image
-                        src={getImageUrlForDisplay(item.image_url as string[] | null) || '/placeholder.jpg'} // 이미지 URL 처리
+                        src={getImageUrlForDisplay(item.image_url) || '/placeholder.jpg'} // 이미지 URL 처리
                         alt={item.title}
                         fill
                         className="object-cover rounded-md"
@@ -260,7 +261,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   <li key={item.slug} className="flex items-start gap-3">
                     <div className="w-14 h-10 flex-shrink-0 overflow-hidden rounded-md relative">
                       <Image
-                        src={getImageUrlForDisplay(item.image_url as string[] | null) || '/placeholder.jpg'} // 이미지 URL 처리
+                        src={getImageUrlForDisplay(item.image_url) || '/placeholder.jpg'} // 이미지 URL 처리
                         alt={item.title}
                         fill
                         className="object-cover rounded-md"
