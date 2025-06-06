@@ -3,7 +3,6 @@ import Link from 'next/link';
 
 interface TrendItem {
   name: string;
-  // count 대신 score 속성을 사용하도록 변경
   score: number; // page.tsx의 TrendItem 정의와 일치시킴
   url?: string;
   change?: string;
@@ -24,9 +23,8 @@ const KeywordTrends: React.FC<KeywordTrendsProps> = ({ trends }) => {
 
   return (
     <section className="bg-white rounded-xl shadow-sm p-5">
-      <h3 className="text-lg font-bold text-gray-900 pb-3 border-b border-gray-200 mb-4">
-        🔎 인기 키워드
-      </h3>
+      {/* 이전에 중복되었던 <h3> 태그를 제거했습니다. */}
+      {/* <h2>인기 키워드</h2> 제목은 page.tsx에서 이미 렌더링되고 있습니다. */}
 
       <div className="flex flex-wrap gap-2.5">
         {trends.map((item, idx) => (
