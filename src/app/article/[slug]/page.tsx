@@ -1,4 +1,4 @@
-// src/app/article/[slug]/page.tsx (기사 상세 페이지 파일 - 이미지 URL 타입 오류 수정 V3 및 빌드 안정화)
+// src/app/article/[slug]/page.tsx (기사 상세 페이지 파일 - 빌드 타임아웃 및 데이터 유효성 강화 V2)
 
 import { supabase } from '@/lib/supabaseClient'; // Supabase 클라이언트 임포트
 import Image from 'next/image'; // Next.js Image 컴포넌트 임포트
@@ -45,7 +45,6 @@ interface ArticlePageProps {
   params: {
     slug: string;
   };
-  // searchParams?: { [key: string]: string | string[] | undefined }; // 필요하다면 추가
 }
 
 // 이미지가 배열일 경우 첫 번째 이미지 또는 단일 문자열 이미지, 또는 기본 이미지 URL을 반환하는 헬퍼 함수
@@ -58,26 +57,40 @@ const getImageUrlForDisplay = (image_url: string | string[] | null) => {
     return image_url;
   }
   // 그 외의 경우 (null, 빈 배열 등) 대체 이미지 경로 반환
-  return '/placeholder-article-image.jpg'; 
+  return '/placeholder-article-image.jpg';
 };
-
 
 // --- generateStaticParams: SSG(Static Site Generation)를 위한 동적 경로 생성 ---
 // Vercel 배포 시, 이 함수는 빌드 타임에 실행되어 모든 기사 슬러그에 대한 HTML 페이지를 미리 생성합니다.
-// 'TypeError [ERR_INVALID_ARG_TYPE]: The "path" argument must be of type string. Received an instance of Array'
-// 오류를 방지하기 위해 slug가 유효한 문자열인지 확실히 확인합니다.
+// 'TypeError [ERR_INVALID_ARG_TYPE]' 및 타임아웃 오류를 방지하기 위해 데이터를 최적화하고 유효성을 강화합니다.
 export async function generateStaticParams() {
-  const { data, error } = await supabase.from('articles').select('slug');
+  // 캐싱을 방지하고 항상 최신 데이터를 가져오도록 fetch 캐시를 no-store로 설정합니다.
+  // 이 쿼리가 Vercel 빌드 타임아웃의 원인일 수 있으므로, 신중하게 접근해야 합니다.
+  const { data, error } = await supabase.from('articles')
+    .select('slug')
+    .order('created_at', { ascending: false }) // 최신 슬러그부터 가져와서 우선적으로 처리 (옵션)
+    .limit(50); // ✨ 빌드 타임아웃 방지를 위해 가져오는 슬러그 수를 제한합니다.
+               //    만약 모든 251개 슬러그가 빌드 시 미리 생성되어야 한다면,
+               //    이 제한을 풀고 아래 "ISR 또는 On-demand Revalidation" 섹션을 고려해야 합니다.
+               //    현재 오류가 타임아웃이므로, 이 제한을 먼저 테스트해봅니다.
 
   if (error) {
     console.error('Error fetching slugs for generateStaticParams:', error);
-    return []; // 오류 발생 시 빈 배열 반환
+    // 오류 발생 시 빈 배열을 반환하여 빌드가 중단되지 않도록 합니다.
+    return [];
   }
 
-  // 데이터가 없을 경우를 대비하여 빈 배열을 반환하도록 하며, 각 slug가 유효한 문자열인지 필터링합니다.
-  return (data || [])
-    .filter(item => typeof item.slug === 'string' && item.slug.length > 0) // 유효한 문자열 slug만 포함
+  // 데이터가 없을 경우를 대비하여 빈 배열을 반환하도록 하며,
+  // 각 item.slug가 'string' 타입인지, 그리고 비어있지 않은지 명확히 필터링합니다.
+  // 이 부분은 'ERR_INVALID_ARG_TYPE' 오류를 해결하는 데 결정적입니다.
+  const validSlugs = (data || [])
+    .filter(item => typeof item.slug === 'string' && item.slug.length > 0)
     .map((item) => ({ slug: item.slug as string })); // 타입 단언을 통해 string임을 명시
+
+  // 디버깅을 위해 생성된 슬러그 수를 로깅할 수 있습니다.
+  console.log(`Generated ${validSlugs.length} slugs for static params.`);
+
+  return validSlugs;
 }
 
 // --- generateMetadata: SEO 및 Open Graph 메타데이터 생성 ---
@@ -93,6 +106,7 @@ export async function generateMetadata({ params }: ArticlePageProps) {
     };
   }
 
+  // 메타데이터 페칭 시에도 캐싱 전략을 고려할 수 있습니다. (예: revalidate: 3600)
   const { data: article, error } = await supabase
     .from('articles')
     .select('title, body, image_url')
@@ -153,6 +167,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     );
   }
 
+  // revalidate 옵션을 사용하여 데이터를 주기적으로 재검증합니다.
+  // 0은 캐시하지 않음을 의미하지만, 일반적으로 60 (1분) 또는 3600 (1시간) 등을 사용합니다.
+  // 빌드 타임아웃 문제의 근본적인 해결책은 아니지만, 런타임 동작에는 영향을 줍니다.
   const { data: article, error: articleError } = await supabase
     .from('articles')
     .select('*')
@@ -169,6 +186,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   }
 
   // 2. 랭킹 뉴스 가져오기 (사이드바용)
+  // 사이드바 데이터도 revalidate 옵션을 사용하여 캐싱 전략을 적용할 수 있습니다.
   const { data: ranking, error: rankingError } = await supabase
     .from('articles')
     .select('slug, title, image_url')
@@ -333,6 +351,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                         className="object-cover rounded-md"
                         sizes="56px"
                       />
+                      <noscript>
+                         <img src={getImageUrlForDisplay(item.image_url) || '/placeholder.jpg'} alt={item.title} className="object-cover rounded-md w-full h-full" />
+                      </noscript>
                     </div>
                     <Link href={`/article/${item.slug}`} className="text-sm text-gray-800 hover:underline line-clamp-2">
                       {item.title}

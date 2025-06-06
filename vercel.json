@@ -1,0 +1,17 @@
+{
+  "functions": {
+    "app/article/[slug]/page.tsx": {
+      "maxDuration": 300 // 5분 (300초)으로 빌드 타임아웃을 늘립니다. 필요에 따라 더 늘릴 수 있습니다.
+    },
+    "app/page.tsx": {
+      "maxDuration": 300 // 메인 페이지도 데이터를 많이 가져온다면 타임아웃을 늘려줍니다.
+    }
+    // 다른 서버리스 함수나 API 경로에 대해서도 필요하다면 추가할 수 있습니다.
+  },
+  "crons": [
+    {
+      "path": "/api/revalidate",
+      "schedule": "0 0 * * *" // 매일 자정에 revalidate API를 호출하는 예시 (ISR 사용 시)
+    }
+  ]
+}
