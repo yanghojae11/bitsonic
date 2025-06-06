@@ -1,6 +1,6 @@
 // src/app/page.tsx (Fixed FeedItem Image URL Type V2)
 
-import { supabase } from "@/lib/supabase-server"; // Supabase 클라이언트 임포트
+import { supabase } from "@/lib/supabaseClient"; // Supabase 클라이언트 임포트 경로 변경!
 import MainPickSlider from "@/components/MainPickSlider"; // MainPickSlider 컴포넌트 임포트
 import RankingNews from "@/components/RankingNews"; // RankingNews 컴포넌트 임포트
 import RealTimeFeed from "@/components/RealTimeFeed"; // RealTimeFeed 컴포넌트 임포트
