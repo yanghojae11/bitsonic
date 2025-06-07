@@ -68,15 +68,29 @@ interface TrendItem {
   score: number;
 }
 
-// 이미지 URL을 단일 문자열로 처리하는 헬퍼 함수
+// 이미지 URL을 단일 문자열로 처리하고 Next.js rewrites 경로로 변환하는 헬퍼 함수
 const getImageUrlForDisplay = (image_url: string | string[] | null): string | null => {
+  let finalUrl: string | null = null;
+
   if (Array.isArray(image_url) && image_url.length > 0) {
-    return image_url[0];
+    finalUrl = image_url[0];
   } else if (typeof image_url === 'string' && image_url.length > 0) {
-    return image_url;
+    finalUrl = image_url;
   }
-  return null;
+
+  // Supabase Storage URL을 Next.js rewrites 경로로 변환
+  if (finalUrl && finalUrl.includes('qfqwqvcmvbyxgzpokkla.supabase.co/storage/v1/object/public/')) {
+    // '/storage/v1/object/public/' 이후의 경로를 추출하여 /supabase-images/ 접두어와 결합
+    const pathAfterPublic = finalUrl.split('qfqwqvcmvbyxgzpokkla.supabase.co/storage/v1/object/public/')[1];
+    if (pathAfterPublic) {
+      return `/supabase-images/${pathAfterPublic}`;
+    }
+  }
+  
+  // 플레이스홀더 이미지 또는 다른 유효하지 않은 경우
+  return finalUrl || '/placeholder-main.jpg'; // 적절한 기본 플레이스홀더를 반환 (컴포넌트에서 분기 처리)
 };
+
 
 export default async function Home() {
   let slideItems: SlideItem[] = [];

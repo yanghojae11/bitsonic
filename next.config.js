@@ -20,6 +20,15 @@ const nextConfig = {
     }
     return config;
   },
+ 
+  async rewrites() {
+    return [
+      {
+        source: '/supabase-images/:path*', 
+        destination: 'https://qfqwqvcmvbyxgzpokkla.supabase.co/storage/v1/object/public/:path*', 
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;
