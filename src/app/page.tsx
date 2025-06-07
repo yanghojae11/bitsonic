@@ -1,4 +1,4 @@
-// src/app/page.tsx (수정: 'use client' 제거하여 서버 컴포넌트로 동작)
+// src/app/page.tsx (수정: 구문 오류 해결 시도)
 
 // 'use client' 지시자 제거: 이 페이지는 이제 서버 컴포넌트입니다.
 // 하위 클라이언트 컴포넌트 (MainPickSlider, RealTimeFeed, SectionCardList, RankingNews)는
@@ -113,7 +113,7 @@ export default async function Home() {
   let economyArticles: FeedItem[] = []; // 실시간 피드 (naver-money)
   let cryptoArticles: CardItem[] = []; // 코인 뉴스 (bloomingbit)
   let realEstateArticles: CardItem[] = []; // 부동산 노하우 (naver-category10)
-  let allArticles: Article[] = []; // 모든 기사 (선언부 수정)
+  let allArticles: Article[] = []; // 모든 기사
 
   try {
     const { data, error } = await supabase
@@ -235,13 +235,14 @@ export default async function Home() {
     { name: '웹 3.0', score: 50 },
   ];
 
+  // 반환문
   return (
     <div className="min-h-screen bg-gray-50 text-gray-800">
       {/* 메인 픽 슬라이더 섹션 */}
       <section className="bg-white py-8 shadow-sm border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {slideItems.length > 0 ? (
-            <MainPickSlider items={slideItems} /> {/* slides -> items로 변경 */}
+            <MainPickSlider items={slideItems} />
           ) : (
             <div className="p-4 text-center text-gray-500">
               <p>주요 뉴스 슬라이더 데이터를 불러올 수 없습니다.</p>
