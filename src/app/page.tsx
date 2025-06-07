@@ -301,13 +301,13 @@ export default async function Home() {
             {/* --- 경제 경향 기사 박스 섹션 (새로 추가) --- */}
             <div className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
               <h2 className="text-2xl font-extrabold mb-6 text-gray-900 flex items-center">
-                <span role="img" aria-label="chart with upward trend emoji" className="mr-2 text-xl">📊</span> 경제 경향
+                <span role="img" aria-label="chart with upward trend emoji" className="mr-2 text-xl">📊</span> 경제 동향
               </h2>
               {economyTrendsCards.length > 0 ? (
                 <SectionCardList cards={economyTrendsCards} />
               ) : (
                 <div className="p-4 text-center text-gray-500">
-                  <p>경제 경향 데이터를 불러올 수 없습니다.</p>
+                  <p>경제 동향 데이터를 불러올 수 없습니다.</p>
                 </div>
               )}
             </div>
