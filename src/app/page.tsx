@@ -315,7 +315,7 @@ export default async function Home() {
             {/* 네이버 경제동향 카드 뉴스 섹션 */}
             <div className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
               <h2 className="text-2xl font-extrabold mb-6 text-gray-900 flex items-center">
-                <span role="img" aria-label="newspaper emoji" className="mr-2 text-xl">📰</span> 경제상식
+                <span role="img" aria-label="newspaper emoji" className="mr-2 text-xl">📰</span> 경제 상식
               </h2>
               {naverCards.length > 0 ? (
                 <SectionCardList cards={naverCards} />
