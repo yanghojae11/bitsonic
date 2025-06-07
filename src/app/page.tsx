@@ -161,7 +161,7 @@ export default async function Home() {
       <section className="bg-white py-8 shadow-sm border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {slideItems.length > 0 ? (
-            <MainPickSlider items={slideItems} />
+            <MainPickSlider slides={slideItems} />
           ) : (
             <div className="p-4 text-center text-gray-500">슬라이더 없음</div>
           )}

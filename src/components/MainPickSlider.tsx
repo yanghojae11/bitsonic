@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 interface MainPickSliderProps {
-  slideItems: any[];
+  items: any[];
   slides: {
     slug: string;
     title: string;
