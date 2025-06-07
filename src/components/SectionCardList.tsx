@@ -1,6 +1,6 @@
-'use client'; // 클라이언트 컴포넌트로 지정
+'use client';
 
-import React, { useState } from 'react'; // useState 훅 임포트
+import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { StaticImageData } from 'next/image';
@@ -17,13 +17,10 @@ interface SectionCardListProps {
   cards: CardItem[];
 }
 
-// 초기 표시 카드 개수
 const INITIAL_CARD_COUNT = 6;
-// '더 보기' 클릭 시 추가할 카드 개수
 const CARDS_TO_LOAD = 3;
 
 const SectionCardList: React.FC<SectionCardListProps> = ({ cards }) => {
-  // 현재 표시할 카드 개수를 관리하는 상태
   const [displayCount, setDisplayCount] = useState(INITIAL_CARD_COUNT);
 
   if (!cards || cards.length === 0) {
@@ -34,9 +31,7 @@ const SectionCardList: React.FC<SectionCardListProps> = ({ cards }) => {
     );
   }
 
-  // 현재 표시할 카드들
   const cardsToDisplay = cards.slice(0, displayCount);
-  // '더 보기' 버튼 표시 여부 (표시할 카드가 전체 카드보다 적을 경우)
   const hasMore = displayCount < cards.length;
 
   const handleLoadMore = () => {
@@ -49,8 +44,6 @@ const SectionCardList: React.FC<SectionCardListProps> = ({ cards }) => {
         {cardsToDisplay.map((card, index) => (
           <Link key={card.url || index} href={card.url} className="block group">
             <div className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow overflow-hidden">
-              
-              {/* 이미지 */}
               <div className="relative w-full aspect-[16/9]">
                 {typeof card.image === 'string' && card.image.startsWith('/placeholder-') ? (
                   <img
@@ -64,12 +57,11 @@ const SectionCardList: React.FC<SectionCardListProps> = ({ cards }) => {
                     alt={card.title}
                     fill
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    priority={index < 3}
                   />
                 )}
               </div>
-
-              {/* 텍스트 영역 */}
               <div className="p-4">
                 {card.tag && (
                   <span className="inline-block bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full mb-2">
@@ -83,7 +75,6 @@ const SectionCardList: React.FC<SectionCardListProps> = ({ cards }) => {
                   {card.summary}
                 </p>
               </div>
-
             </div>
           </Link>
         ))}
