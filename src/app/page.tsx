@@ -1,4 +1,4 @@
-// src/app/page.tsx (수정: MainPickSlider prop 이름 다시 조정)
+// src/app/page.tsx (최신 버전: MainPickSlider props 일치 및 타입 오류 수정)
 
 // 'use client' 지시자 제거: 이 페이지는 이제 서버 컴포넌트입니다.
 // 하위 클라이언트 컴포넌트 (MainPickSlider, RealTimeFeed, SectionCardList, RankingNews)는
@@ -32,6 +32,7 @@ interface SlideItem {
   time: string;
   summary: string;
   url: string;
+  slug: string; // <<-- slug 속성 추가
 }
 
 // RankingNews 컴포넌트의 props 타입
@@ -188,6 +189,7 @@ export default async function Home() {
             }),
             summary: article.body ? `${article.body.substring(0, 100)}...` : '요약 없음',
             url: `/article/${article.slug}`,
+            slug: article.slug, // <<-- slug 속성 추가
           });
           break;
       }
@@ -216,6 +218,7 @@ export default async function Home() {
           }),
           summary: article.body ? `${article.body.substring(0, 100)}...` : '요약 없음',
           url: `/article/${article.slug}`,
+          slug: article.slug, // <<-- slug 속성 추가
         });
       }
     });
@@ -242,8 +245,8 @@ export default async function Home() {
       <section className="bg-white py-8 shadow-sm border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {slideItems.length > 0 ? (
-            // 'items' prop을 'slides'로 다시 변경하여 MainPickSliderProps에 맞춥니다.
-            <MainPickSlider slides={slideItems} />
+            // 'items' prop을 'slides'로 변경하여 MainPickSliderProps에 맞춥니다.
+            <MainPickSlider items={slideItems} />
           ) : (
             <div className="p-4 text-center text-gray-500">
               <p>주요 뉴스 슬라이더 데이터를 불러올 수 없습니다.</p>
