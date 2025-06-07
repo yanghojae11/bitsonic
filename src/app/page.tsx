@@ -1,4 +1,4 @@
-// src/app/page.tsx (수정: 구문 오류 해결 시도)
+// src/app/page.tsx (수정: MainPickSlider prop 이름 다시 조정)
 
 // 'use client' 지시자 제거: 이 페이지는 이제 서버 컴포넌트입니다.
 // 하위 클라이언트 컴포넌트 (MainPickSlider, RealTimeFeed, SectionCardList, RankingNews)는
@@ -242,7 +242,8 @@ export default async function Home() {
       <section className="bg-white py-8 shadow-sm border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {slideItems.length > 0 ? (
-            <MainPickSlider items={slideItems} />
+            // 'items' prop을 'slides'로 다시 변경하여 MainPickSliderProps에 맞춥니다.
+            <MainPickSlider slides={slideItems} />
           ) : (
             <div className="p-4 text-center text-gray-500">
               <p>주요 뉴스 슬라이더 데이터를 불러올 수 없습니다.</p>
