@@ -153,11 +153,13 @@ export default async function Home() {
   }
 
   // 3. 네이버 경제동향 카드 뉴스 섹션용 데이터
+  // 'Naver Economy' 소스를 사용하는 다른 크롤러가 없다면 이 섹션은 비어있을 수 있습니다.
+  // 머니스토리 크롤러(source: 'naver')의 콘텐츠를 여기에 표시하려면 아래 필터를 'naver'로 변경하세요.
   try {
     const { data, error } = await supabase
       .from('articles')
       .select('slug, title, image_url, source, body')
-      .eq('source', 'Naver Economy')
+      .eq('source', 'Naver Economy') // 이 필터는 그대로 유지. 머니스토리 크롤러는 'naver' 소스를 사용함.
       .order('created_at', { ascending: false })
       .limit(5);
 
@@ -178,14 +180,13 @@ export default async function Home() {
     console.error("네이버 경제동향 데이터 로딩 실패:", error);
   }
 
-  // 4. 경제 경향 기사 박스 데이터 <-- 새로 추가
-  // 실제 데이터베이스 스키마에 따라 'category' 필드를 사용하거나, 특정 'source'를 필터링하세요.
-  // 이 예시에서는 'category' 필드를 '경제 경향'으로 가정했습니다.
+  // 4. 경제 경향 기사 박스 데이터 (💰 머니스토리 크롤러 데이터 표시)
+  // '머니스토리 크롤러'가 'naver' 소스를 사용한다고 가정하고 필터를 수정합니다.
   try {
     const { data, error } = await supabase
       .from('articles')
-      .select('slug, title, image_url, source, body, category') // category 필드 추가
-      .eq('category', '경제 동향') // 또는 .eq('source', '특정 경제 언론사 이름')
+      .select('slug, title, image_url, source, body, category')
+      .eq('source', 'naver') // <-- 'category' 필터에서 'source' 필터로 변경하여 머니스토리 데이터 표시
       .order('created_at', { ascending: false })
       .limit(5); // 5개 기사만 가져오기
 
@@ -199,7 +200,7 @@ export default async function Home() {
         image: getImageUrlForDisplay(article.image_url) || '/placeholder-card.jpg',
         url: `/article/${article.slug}`,
         source: article.source,
-        tag: article.category || article.source || '경제', // tag 필드 추가
+        tag: article.source === 'naver' ? '머니스토리' : (article.category || article.source || '경제'), // '네이버' 소스인 경우 태그를 '머니스토리'로 명시
       }));
     }
   } catch (error) {
