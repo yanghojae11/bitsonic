@@ -72,26 +72,33 @@ interface TrendItem {
 
 
 // 이미지 URL을 단일 문자열로 처리하고 Next.js rewrites 경로로 변환하는 헬퍼 함수
-const getImageUrlForDisplay = (image_url: string | string[] | null): string | null => {
-  let finalUrl: string | null = null;
+const getImageUrlForDisplay = (rawImageUrl: string | string[] | null): string => {
+  let finalUrl: string | undefined;
 
-  if (Array.isArray(image_url) && image_url.length > 0) {
-    finalUrl = image_url[0];
-  } else if (typeof image_url === 'string' && image_url.length > 0) {
-    finalUrl = image_url;
+  // 원본 이미지 URL이 문자열인 경우
+  if (typeof rawImageUrl === 'string') {
+    finalUrl = rawImageUrl;
+  }
+  // 원본 이미지 URL이 배열이고 비어있지 않은 경우 첫 번째 요소를 사용
+  else if (Array.isArray(rawImageUrl) && rawImageUrl.length > 0) {
+    finalUrl = rawImageUrl[0];
   }
 
-  // Supabase Storage URL을 Next.js rewrites 경로로 변환
-  if (finalUrl && finalUrl.includes('qfqwqvcmvbyxgzpokkla.supabase.co/storage/v1/object/public/')) {
-    // '/storage/v1/object/public/' 이후의 경로를 추출하여 /supabase-images/ 접두어와 결합
-    const pathAfterPublic = finalUrl.split('qfqwqvcmvbyxgzpokkla.supabase.co/storage/v1/object/public/')[1];
-    if (pathAfterPublic) {
-      return `/supabase-images/${pathAfterPublic}`;
+  // finalUrl이 유효한 문자열인 경우에만 URL 처리 로직 실행
+  if (typeof finalUrl === 'string') {
+    // Supabase Storage URL을 Next.js rewrites 경로로 변환
+    if (finalUrl.includes('qfqwqvcmvbyxgzpokkla.supabase.co/storage/v1/object/public/')) {
+      const pathAfterPublic = finalUrl.split('qfqwqvcmvbyxgzpokkla.supabase.co/storage/v1/object/public/')[1];
+      if (pathAfterPublic) {
+        return `/supabase-images/${pathAfterPublic}`;
+      }
     }
+    // Supabase URL이 아니거나 변환 실패 시 원본 finalUrl 반환
+    return finalUrl;
   }
 
-  // 플레이스홀더 이미지 또는 다른 유효하지 않은 경우
-  return finalUrl || '/placeholder-main.jpg'; // 적절한 기본 플레이스홀더를 반환 (컴포넌트에서 분기 처리)
+  // rawImageUrl이 null, undefined, 빈 배열 또는 유효하지 않은 타입일 경우 플레이스홀더 반환
+  return '/placeholder-main.jpg';
 };
 
 
@@ -122,13 +129,13 @@ export default async function Home() {
   // 2. 각 category 값에 따라 데이터 분기
   if (allArticles.length > 0) {
     allArticles.forEach((article) => {
-      const imageUrl = getImageUrlForDisplay(article.image_url);
+      const imageUrl = getImageUrlForDisplay(article.image_url); // imageUrl은 이제 항상 string 타입
       const commonCardProps = {
         title: article.title,
         description: article.body ? `${article.body.substring(0, 150)}...` : '내용 없음',
         summary: article.body ? `${article.body.substring(0, 100)}...` : '요약 없음',
         image_url: imageUrl,
-        image: imageUrl || '/placeholder-card.jpg',
+        image: imageUrl, // imageUrl이 항상 string이므로 여기서는 바로 사용
         url: `/article/${article.slug}`,
         source: article.source,
         tag: article.category || article.source || '뉴스',
@@ -153,7 +160,7 @@ export default async function Home() {
             title: article.title,
             // 랭킹은 가져온 순서대로 부여 (실제 랭킹 로직은 별도 필요)
             rank: rankingArticles.length + 1,
-            thumbnail: imageUrl || '/placeholder-thumb.jpg',
+            thumbnail: imageUrl, // imageUrl이 항상 string이므로 여기서는 바로 사용
             url: `/article/${article.slug}`,
           });
           break;
@@ -167,7 +174,7 @@ export default async function Home() {
           // 기타 카테고리나 카테고리가 없는 기사는 메인 픽 슬라이더에 포함
           slideItems.push({
             title: article.title,
-            image_url: imageUrl || '/placeholder-main.jpg',
+            image_url: imageUrl, // imageUrl이 항상 string이므로 여기서는 바로 사용
             tag: article.source || '주요 뉴스',
             time: new Date(article.created_at).toLocaleDateString('ko-KR', {
               year: 'numeric',
@@ -183,24 +190,29 @@ export default async function Home() {
   }
 
   // 슬라이더 기사가 부족할 경우, 다른 카테고리 기사 중 일부를 추가 (예비)
-  if (slideItems.length < 5 && allArticles.length > 5) {
+  // 단, 이미 처리된 카테고리 기사는 제외
+  if (slideItems.length < 5 && allArticles.length > 0) {
+    const categoriesHandled = ['naver-money', 'nate-top10', 'bloomingbit', 'naver-category10'];
     const additionalSlides = allArticles
-      .filter(article => !['naver-money', 'nate-top10', 'bloomingbit', 'naver-category10'].includes(article.category || ''))
-      .slice(0, 5 - slideItems.length);
+      .filter(article => !categoriesHandled.includes(article.category || ''))
+      .slice(0, Math.max(0, 5 - slideItems.length)); // 필요한 만큼만 가져오기
 
     additionalSlides.forEach(article => {
-      slideItems.push({
-        title: article.title,
-        image_url: getImageUrlForDisplay(article.image_url) || '/placeholder-main.jpg',
-        tag: article.source || '주요 뉴스',
-        time: new Date(article.created_at).toLocaleDateString('ko-KR', {
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-        }),
-        summary: article.body ? `${article.body.substring(0, 100)}...` : '요약 없음',
-        url: `/article/${article.slug}`,
-      });
+      // 이미 슬라이더에 추가된 기사 중복 방지 (slug 기준으로)
+      if (!slideItems.some(item => item.url === `/article/${article.slug}`)) {
+        slideItems.push({
+          title: article.title,
+          image_url: getImageUrlForDisplay(article.image_url),
+          tag: article.source || '주요 뉴스',
+          time: new Date(article.created_at).toLocaleDateString('ko-KR', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+          }),
+          summary: article.body ? `${article.body.substring(0, 100)}...` : '요약 없음',
+          url: `/article/${article.slug}`,
+        });
+      }
     });
   }
 
