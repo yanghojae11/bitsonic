@@ -8,7 +8,7 @@ import RankingNews from "@/components/RankingNews";
 import RealTimeFeed from "@/components/RealTimeFeed";
 import SectionCardList from "@/components/SectionCardList";
 import KeywordTrends from "@/components/KeywordTrends";
-
+import { SlideItem, RankingItem, FeedItem, CardItem, Article, TrendItem } from "@/types/article";
 // ... Article, SlideItem 등 인터페이스 정의는 생략 (기존 유지)
 
 const getImageUrlForDisplay = (rawImageUrl: string | string[] | null): string => {
