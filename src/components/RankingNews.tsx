@@ -2,8 +2,9 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
-type RankingItem = {
+export type RankingItem = {
   title: string;
   rank: number;
   thumbnail: string | null;
@@ -32,7 +33,7 @@ export default function RankingNews({ ranking }: RankingNewsProps) {
   const hasMore = displayCount < ranking.length;
 
   const handleLoadMore = () => {
-    setDisplayCount(prevCount => Math.min(prevCount + RANK_TO_LOAD, ranking.length));
+    setDisplayCount((prev) => Math.min(prev + RANK_TO_LOAD, ranking.length));
   };
 
   return (
@@ -51,13 +52,15 @@ export default function RankingNews({ ranking }: RankingNewsProps) {
               {item.rank}
             </span>
 
-            <div className="w-16 h-12 rounded-md overflow-hidden flex-shrink-0 bg-gray-100">
+            <div className="relative w-16 h-12 rounded-md overflow-hidden flex-shrink-0 bg-gray-100">
               {item.thumbnail ? (
-                <img
+                <Image
                   src={item.thumbnail}
                   alt={item.title}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  loading={item.rank <= 3 ? 'eager' : 'lazy'}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  sizes="64px"
+                  priority={item.rank <= 3}
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-xs text-gray-400">

@@ -6,25 +6,24 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import Link from 'next/link';
-import Image from 'next/image'; // next/image 임포트 유지
+import Image from 'next/image';
 
-// Slide 타입 정의 (page.tsx의 SlideItem과 동일하게 유지)
-type Slide = {
+// Slide 타입 정의
+export type Slide = {
   title: string;
-  image_url: string; // page.tsx에서 이미 string으로 처리되므로 | null 제거
+  image_url: string;
   tag: string;
   time: string;
   summary: string;
   url: string;
-  slug: string; // page.tsx의 SlideItem과 일치하도록 slug 추가
+  slug: string;
 };
 
-// MainPickSliderProps 타입 정의
 type MainPickSliderProps = {
-  items: Slide[]; // 'slides' 대신 'items'로 변경하고 타입도 Slide[]로 명확히 지정
+  items: Slide[];
 };
 
-export default function MainPickSlider({ items }: MainPickSliderProps) { // 'slides' 대신 'items'를 구조분해
+export default function MainPickSlider({ items }: MainPickSliderProps) {
   if (!items?.length) {
     return (
       <section className="w-full h-64 flex items-center justify-center bg-gray-100 rounded-xl shadow-lg text-gray-500">
@@ -44,27 +43,31 @@ export default function MainPickSlider({ items }: MainPickSliderProps) { // 'sli
           autoplay={{ delay: 5000, disableOnInteraction: false }}
           pagination={{ clickable: true }}
           navigation={true}
-          className="w-full relative rounded-xl overflow-hidden shadow-md min-h-[250px] sm:min-h-[350px] md:min-h-[450px] lg:aspect-[21/9]"
+          className="w-full relative rounded-xl overflow-hidden shadow-md min-h-[300px] sm:min-h-[400px] md:min-h-[450px] lg:aspect-[21/9]"
         >
-          {items.map((slide, idx) => ( // 'slides' 대신 'items' 사용
-            <SwiperSlide key={slide.slug || idx} className="relative"> {/* key를 slug로 변경 */}
-              {/* 배경 이미지: next/image 또는 일반 img 태그 사용 (플레이스홀더 여부) */}
+          {items.map((slide, idx) => (
+            <SwiperSlide
+              key={slide.slug || idx}
+              className="relative min-h-[300px]"
+            >
               {slide.image_url ? (
-                slide.image_url.startsWith('/placeholder-') ? ( // 플레이스홀더 이미지일 경우
+                slide.image_url.startsWith('/placeholder-') ? (
                   <img
                     src={slide.image_url}
                     alt={slide.title}
-                    className="absolute inset-0 w-full h-full object-cover" // fill 대신 직접 스타일
+                    className="absolute inset-0 w-full h-full object-cover"
                   />
-                ) : ( // Supabase 등 외부 URL 이미지일 경우
-                  <Image
-                    src={slide.image_url}
-                    alt={slide.title}
-                    fill // 부모 요소를 채움
-                    className="object-cover" // 이미지 비율 유지하며 채움
-                    sizes="(max-width: 640px) 100vw, (max-width: 768px) 80vw, 100vw" // 모바일과 데스크톱에서 이미지 로딩 최적화
-                    priority={idx === 0} // 첫 번째 슬라이드만 우선 로드
-                  />
+                ) : (
+                  <div className="absolute inset-0">
+                    <Image
+                      src={slide.image_url}
+                      alt={slide.title}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 640px) 100vw, (max-width: 768px) 80vw, 100vw"
+                      priority={idx === 0}
+                    />
+                  </div>
                 )
               ) : (
                 <div className="absolute inset-0 bg-gray-700 flex items-center justify-center text-white text-sm">
@@ -72,10 +75,8 @@ export default function MainPickSlider({ items }: MainPickSliderProps) { // 'sli
                 </div>
               )}
 
-              {/* 상단 → 하단 그라데이션 */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent z-0" />
 
-              {/* 텍스트 콘텐츠 (반투명 박스 포함) */}
               <div className="absolute bottom-0 left-0 right-0 z-10 px-4 py-4 md:px-6 md:py-6 lg:px-8 lg:py-8">
                 <div className="bg-white/60 backdrop-blur-sm rounded-lg p-3 sm:p-4 md:p-5 lg:p-6 text-black">
                   <div className="mb-2">
