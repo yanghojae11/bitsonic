@@ -1,0 +1,6 @@
+{
+  "title": "#main_bundle > div.articlebody > div.articlehead > h3",
+  "body": "#main_bundle > div.articlebody > div.article > div.content",
+  "source": "#main_bundle > div.articlebody > div.articlehead > div.byline > span",
+  "image": "#main_bundle > div.articlebody > div.article > div.content > div.image > img"
+}

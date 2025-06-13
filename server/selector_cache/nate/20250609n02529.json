@@ -1,0 +1,6 @@
+{
+  "title": "h1, .articleHead > h1",
+  "body": ".articleBody",
+  "source": ".press_logo > img[alt]",
+  "image": ".view_photo img"
+}

@@ -1,0 +1,6 @@
+{
+  "title": "#articleTitle",
+  "body": "#newsContent",
+  "source": "#pressMedia",
+  "image": "#articlePhoto"
+}

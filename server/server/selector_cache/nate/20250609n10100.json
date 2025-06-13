@@ -1,0 +1,6 @@
+{
+  "title": "h1",
+  "body": "div.article_body",
+  "source": "a.logo_newslink",
+  "image": "meta[property='og:image']"
+}

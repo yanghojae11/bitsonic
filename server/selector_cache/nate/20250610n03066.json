@@ -1,0 +1,6 @@
+{
+  "title": ".newsTitle h1",
+  "body": ".articeBody",
+  "source": ".pressName",
+  "image": ".photo img"
+}

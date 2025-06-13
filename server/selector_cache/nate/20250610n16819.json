@@ -1,0 +1,6 @@
+{
+  "title": ".tit_view",
+  "body": ".news_cont",
+  "source": ".news_info .info_link a",
+  "image": ".endingView img"
+}

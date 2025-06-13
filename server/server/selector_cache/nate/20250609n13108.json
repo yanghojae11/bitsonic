@@ -1,0 +1,18 @@
+{
+  "title": [
+    "title",
+    ".news_head_title"
+  ],
+  "body": [
+    "article",
+    ".news_view"
+  ],
+  "source": [
+    ".article_info .press",
+    ".press"
+  ],
+  "image": [
+    ".news_bundle img",
+    ".news_bundle figure img"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "title": "h2.newsTitle",
+  "body": "div.news_body",
+  "source": "span.sediabox",
+  "image": "div.news_body img"
+}

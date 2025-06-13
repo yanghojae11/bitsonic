@@ -1,0 +1,6 @@
+{
+  "title": "h1",
+  "body": "div#newsct_article",
+  "source": "div.source",
+  "image": "div.newsct_article_file img"
+}

@@ -1,0 +1,6 @@
+{
+  "title": "article > div.article_header > h2",
+  "body": "article > div.article_content",
+  "source": "div.source > cite",
+  "image": "article > div.article_content > div.photo_area > a > img"
+}

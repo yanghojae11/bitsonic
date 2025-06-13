@@ -1,0 +1,6 @@
+{
+  "title": "div.articletitle",
+  "body": "div.article-body",
+  "source": "p.source",
+  "image": "div.photo > p > img"
+}
