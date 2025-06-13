@@ -33,9 +33,8 @@ export default function ArticleList({ articles }: ArticleListProps) {
               <Image
                 src={article.image_url}
                 alt={article.title}
-                layout="fill"
-                objectFit="cover"
-                className="rounded"
+                fill
+                className="rounded object-cover"
               />
             </div>
           )}
