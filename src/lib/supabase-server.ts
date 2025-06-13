@@ -1,5 +1,5 @@
 // src/lib/supabase-server.ts
-import { createClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
 // Supabase 클라이언트를 초기화하는 파일입니다.
 // 실제 애플리케이션에서는 환경 변수를 사용하여 API 키와 URL을 안전하게 관리해야 합니다.
@@ -11,7 +11,7 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 // Supabase 클라이언트를 한 번만 초기화하도록 singleton 패턴을 적용합니다.
-let supabaseClient: any = null; // 실제 SupabaseClient 타입으로 지정 필요
+let supabaseClient: SupabaseClient | null = null;
 
 if (!supabaseUrl || !supabaseAnonKey) {
   console.error('Supabase URL or Anon Key is not set in environment variables.');

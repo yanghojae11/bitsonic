@@ -3,6 +3,7 @@ const nextConfig = {
   env: {
     SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
     SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+    ARTICLES_API_SECRET: process.env.ARTICLES_API_SECRET,
   },
   images: {
     domains: ['qfqwqvcmvbyxgzpokkla.supabase.co'],

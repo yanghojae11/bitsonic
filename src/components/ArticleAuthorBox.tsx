@@ -2,8 +2,6 @@
 
 import React from 'react';
 import Image from 'next/image';
-import Link from 'next/link'; // Link 컴포넌트가 사용되지 않을 경우 제거 가능
-import { Mail, Globe } from 'lucide-react'; // 이메일, 웹사이트 아이콘 (lucide-react 사용) - 사용하지 않을 경우 제거 가능
 
 // 작성자(Author) 데이터 타입을 정의합니다.
 // Supabase의 'reporters' 테이블 스키마에 정확히 맞춥니다.
@@ -73,22 +71,6 @@ const ArticleAuthorBox: React.FC<ArticleAuthorBoxProps> = ({ author }) => {
         {/* {author.bio && <p className="text-gray-700 text-sm mb-3">{author.bio}</p>} */}
 
         {/* 연락처 및 웹사이트 링크 - 현재 스키마에 없으므로 주석 처리 */}
-        {/*
-        <div className="flex justify-center md:justify-start space-x-4 mt-2">
-          {author.email && (
-            <Link href={`mailto:${author.email}`} className="text-blue-600 hover:text-blue-800 flex items-center space-x-1 text-sm">
-              <Mail size={16} />
-              <span>이메일</span>
-            </Link>
-          )}
-          {author.website_url && (
-            <Link href={author.website_url} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 flex items-center space-x-1 text-sm">
-              <Globe size={16} />
-              <span>웹사이트</span>
-            </Link>
-          )}
-        </div>
-        */}
       </div>
     </div>
   );
