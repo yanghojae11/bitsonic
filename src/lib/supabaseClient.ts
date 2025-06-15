@@ -1,18 +1,8 @@
-// src/lib/supabaseClient.ts
-// 이 파일은 클라이언트 및 서버 컴포넌트 모두에서 Supabase 클라이언트를 통합하여 제공합니다.
-
+// src/lib/supabaseClient.ts - 최적화된 Supabase 클라이언트
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { API_CONFIG } from '@/config';
 
-// Supabase URL과 Anon Key는 환경 변수에서 가져옵니다.
-// .env.local 파일에 다음과 같이 설정되어 있어야 합니다:
-// NEXT_PUBLIC_SUPABASE_URL=YOUR_SUPABASE_URL
-// NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-// Supabase 클라이언트 인스턴스를 한 번만 생성하고 재사용하기 위한 싱글톤 패턴.
-// 개발 환경에서는 HMR(Hot Module Replacement)로 인해 여러 번 실행될 수 있으므로,
-// 전역 객체를 사용하여 이미 생성된 인스턴스가 있는지 확인합니다.
+// Supabase 클라이언트 인스턴스를 한 번만 생성하고 재사용하기 위한 싱글톤 패턴
 declare global {
   var supabase: SupabaseClient | undefined;
 }
@@ -20,23 +10,159 @@ declare global {
 let supabase: SupabaseClient;
 
 if (process.env.NODE_ENV === 'production') {
-  // 프로덕션 환경에서는 항상 새로운 클라이언트를 생성합니다. (엣지 캐싱 등 최적화에 유리)
-  if (!supabaseUrl || !supabaseAnonKey) {
-    console.error('Supabase URL 또는 Anon Key 환경 변수가 설정되지 않았습니다.');
-    // 빌드 또는 런타임 오류 방지를 위해 적절히 처리
+  // 프로덕션 환경에서는 항상 새로운 클라이언트를 생성
+  if (!API_CONFIG.supabase.url || !API_CONFIG.supabase.anonKey) {
     throw new Error('Supabase 환경 변수가 설정되지 않았습니다.');
   }
-  supabase = createClient(supabaseUrl, supabaseAnonKey);
+  
+  supabase = createClient(API_CONFIG.supabase.url, API_CONFIG.supabase.anonKey, {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+    },
+    global: {
+      headers: {
+        'X-Client-Info': 'coin-insight-frontend',
+      },
+    },
+  });
 } else {
-  // 개발 환경에서는 전역 객체를 사용하여 클라이언트 인스턴스를 재사용합니다.
+  // 개발 환경에서는 전역 객체를 사용하여 클라이언트 인스턴스를 재사용
   if (!global.supabase) {
-    if (!supabaseUrl || !supabaseAnonKey) {
-      console.error('Supabase URL 또는 Anon Key 환경 변수가 설정되지 않았습니다.');
+    if (!API_CONFIG.supabase.url || !API_CONFIG.supabase.anonKey) {
       throw new Error('Supabase 환경 변수가 설정되지 않았습니다.');
     }
-    global.supabase = createClient(supabaseUrl, supabaseAnonKey);
+    
+    global.supabase = createClient(API_CONFIG.supabase.url, API_CONFIG.supabase.anonKey, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+      },
+      global: {
+        headers: {
+          'X-Client-Info': 'coin-insight-frontend-dev',
+        },
+      },
+    });
   }
   supabase = global.supabase;
 }
 
 export { supabase };
+
+// 타입 안전성을 위한 데이터베이스 타입 정의
+export type Database = {
+  public: {
+    Tables: {
+      articles: {
+        Row: {
+          id: string;
+          created_at: string;
+          title: string;
+          body: string | null;
+          slug: string;
+          image_url: string | string[] | null;
+          source: string | null;
+          original_url: string | null;
+          crawled_at: string | null;
+          author_id: string | null;
+          raw_source: string | null;
+          category: string | null;
+        };
+        Insert: {
+          id?: string;
+          created_at?: string;
+          title: string;
+          body?: string | null;
+          slug: string;
+          image_url?: string | string[] | null;
+          source?: string | null;
+          original_url?: string | null;
+          crawled_at?: string | null;
+          author_id?: string | null;
+          raw_source?: string | null;
+          category?: string | null;
+        };
+        Update: {
+          id?: string;
+          created_at?: string;
+          title?: string;
+          body?: string | null;
+          slug?: string;
+          image_url?: string | string[] | null;
+          source?: string | null;
+          original_url?: string | null;
+          crawled_at?: string | null;
+          author_id?: string | null;
+          raw_source?: string | null;
+          category?: string | null;
+        };
+      };
+      reporters: {
+        Row: {
+          id: string;
+          name: string;
+          avatar_url: string | null;
+        };
+        Insert: {
+          id?: string;
+          name: string;
+          avatar_url?: string | null;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          avatar_url?: string | null;
+        };
+      };
+      reactions: {
+        Row: {
+          id: string;
+          article_id: string;
+          reaction_type: 'likes' | 'sads' | 'angrys' | 'surpriseds' | 'uneasys';
+          user_id: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          article_id: string;
+          reaction_type: 'likes' | 'sads' | 'angrys' | 'surpriseds' | 'uneasys';
+          user_id?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          article_id?: string;
+          reaction_type?: 'likes' | 'sads' | 'angrys' | 'surpriseds' | 'uneasys';
+          user_id?: string | null;
+          created_at?: string;
+        };
+      };
+      comments: {
+        Row: {
+          id: string;
+          article_id: string;
+          content: string;
+          user_id: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          article_id: string;
+          content: string;
+          user_id?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          article_id?: string;
+          content?: string;
+          user_id?: string | null;
+          created_at?: string;
+        };
+      };
+    };
+  };
+};
