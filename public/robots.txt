@@ -1,9 +1,15 @@
 # *
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /_next/
+Disallow: /404
+Disallow: /500
 
 # Host
-Host: https://bitsonic.com
+Host: https://bitsonic.co.kr
 
 # Sitemaps
-Sitemap: https://bitsonic.com/sitemap.xml
+Sitemap: https://bitsonic.co.kr/sitemap.xml
+Sitemap: https://bitsonic.co.kr/server-sitemap-index.xml
