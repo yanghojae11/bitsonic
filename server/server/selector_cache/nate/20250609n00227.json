@@ -1,6 +1,0 @@
-{
-  "title": "h1",
-  "body": "article",
-  "source": "span.media_name",
-  "image": "div.photo > a > img"
-}

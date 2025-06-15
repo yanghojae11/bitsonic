@@ -15,7 +15,7 @@ import ShareButtonClient from '@/components/ShareButtonClient';
 import LoadingSkeleton from '@/components/LoadingSkeleton';
 
 // 유틸리티
-import { formatKoreanDate } from '@/lib/utils';
+// import { formatKoreanDate } from '@/lib/utils';
 
 // 타입 정의
 interface Article {
@@ -55,7 +55,7 @@ interface ArticlePageProps {
 // 이미지 URL 처리 (백엔드 구조 반영)
 const getImageUrlForDisplay = (image_url: string | string[] | null): string => {
   if (Array.isArray(image_url) && image_url.length > 0) {
-    return image_url[0];
+    return image_url[0] || "/placeholder-article-image.jpg";
   } else if (typeof image_url === 'string' && image_url.length > 0) {
     return image_url;
   }
@@ -150,7 +150,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       description,
       keywords: ['암호화폐', '코인', '뉴스', '비트코인', '이더리움', sourceName],
       authors: [{ name: sourceName }],
-      publishedTime: publishDate,
+      //       publishedTime: publishDate,
       category: 'Technology',
       alternates: {
         canonical: articleUrl,
@@ -312,7 +312,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
     const reactionCounts = await Promise.all(reactionPromises);
     reactionTypes.forEach((type, index) => {
-      initialReactions[type] = reactionCounts[index];
+      initialReactions[type] = reactionCounts[index] || 0;
     });
 
     // 댓글 가져오기

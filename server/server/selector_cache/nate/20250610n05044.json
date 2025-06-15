@@ -1,6 +1,0 @@
-{
-  "title": "section.news-header h1",
-  "body": "section.news-body article p",
-  "source": "section.news-header span.news-company",
-  "image": "figure.news-body-img img"
-}

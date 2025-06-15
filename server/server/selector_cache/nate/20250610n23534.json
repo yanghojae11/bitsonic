@@ -1,6 +1,0 @@
-{
-  "title": ".article_head > h3",
-  "body": "#news_body_main",
-  "source": ".article_head > p.author",
-  "image": "#news_body_main > div.photo_group img"
-}

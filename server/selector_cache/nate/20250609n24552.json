@@ -1,6 +1,0 @@
-{
-  "title": "title",
-  "body": "div.news_view_body_wrap",
-  "source": "div.news_head_info_box > div.news_head_info_dsc_box > span.news_head_info_company",
-  "image": "meta[property='og:image']"
-}

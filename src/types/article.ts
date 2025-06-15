@@ -45,6 +45,7 @@ export interface Article {
   source: string;
   body?: string;
   category?: string;
+  raw_source?: string | null; // 추가된 필드
 }
 
 export interface TrendItem {

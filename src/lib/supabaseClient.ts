@@ -1,9 +1,11 @@
 // src/lib/supabaseClient.ts - 최적화된 Supabase 클라이언트
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
-import { API_CONFIG } from '@/config';
+
+import { API_CONFIG } from '@/config/index';
 
 // Supabase 클라이언트 인스턴스를 한 번만 생성하고 재사용하기 위한 싱글톤 패턴
 declare global {
+  // eslint-disable-next-line no-var
   var supabase: SupabaseClient | undefined;
 }
 
@@ -70,6 +72,7 @@ export type Database = {
           author_id: string | null;
           raw_source: string | null;
           category: string | null;
+          summary?: string | null;
         };
         Insert: {
           id?: string;
@@ -84,6 +87,7 @@ export type Database = {
           author_id?: string | null;
           raw_source?: string | null;
           category?: string | null;
+          summary?: string | null;
         };
         Update: {
           id?: string;
@@ -98,6 +102,7 @@ export type Database = {
           author_id?: string | null;
           raw_source?: string | null;
           category?: string | null;
+          summary?: string | null;
         };
       };
       reporters: {

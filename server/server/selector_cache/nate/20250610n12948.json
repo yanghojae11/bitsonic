@@ -1,6 +1,0 @@
-{
-  "title": "article > h1",
-  "body": "article > div.news_body",
-  "source": "div.news_source > span.news_source_name",
-  "image": "article > div.news_body > figure > img"
-}

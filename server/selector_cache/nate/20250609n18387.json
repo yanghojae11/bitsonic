@@ -1,6 +1,0 @@
-{
-  "title": "title",
-  "body": "div.news_cont_area",
-  "source": "div.news_info a",
-  "image": "meta[property='og:image']"
-}
