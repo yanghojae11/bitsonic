@@ -1,4 +1,4 @@
-// src/app/article/[slug]/page.tsx - 최적화 버전
+// src/app/article/[slug]/page.tsx - 수정된 버전 (원문 보기 제거 + 랜덤 기자)
 
 import { supabase } from '@/lib/supabaseClient';
 import Image from 'next/image';
@@ -12,7 +12,7 @@ import ArticleAuthorBox from '@/components/ArticleAuthorBox';
 import ArticleReactionsClient from '@/components/ArticleReactionsClient';
 import CommentsSectionClient from '@/components/CommentsSectionClient';
 import ShareButtonClient from '@/components/ShareButtonClient';
-import LoadingSkeleton from '@/components/LoadingSkeleton';
+
 
 // 유틸리티
 // import { formatKoreanDate } from '@/lib/utils';
@@ -75,6 +75,31 @@ const getSourceDisplayName = (rawSource: string | null, source: string | null): 
   }
   return source || '뉴스';
 };
+
+// 랜덤 기자 선택 함수
+async function getRandomReporter(): Promise<Author | null> {
+  try {
+    const { data: reporters, error } = await supabase
+      .from('reporters')
+      .select('id, name, avatar_url');
+
+    if (error) {
+      console.error('Error fetching reporters:', error);
+      return null;
+    }
+
+    if (!reporters || reporters.length === 0) {
+      return null;
+    }
+
+    // 랜덤하게 기자 선택
+    const randomIndex = Math.floor(Math.random() * reporters.length);
+    return reporters[randomIndex];
+  } catch (error) {
+    console.error('Error in getRandomReporter:', error);
+    return null;
+  }
+}
 
 // generateStaticParams - 빌드 시 정적 페이지 생성
 export async function generateStaticParams() {
@@ -258,13 +283,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   try {
     // 병렬로 데이터 가져오기
-    const [articleResult, sidebarData] = await Promise.all([
+    const [articleResult, sidebarData, randomReporter] = await Promise.all([
       supabase
         .from('articles')
         .select('*')
         .eq('slug', slug)
         .maybeSingle<Article>(),
       getSidebarData(),
+      getRandomReporter(), // 모든 기사에 랜덤 기자 할당
     ]);
 
     const { data: article, error: articleError } = articleResult;
@@ -277,8 +303,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       return notFound();
     }
 
-    // 저자 정보 가져오기 (있는 경우)
-    let authorProfile: Author | null = null;
+    // 랜덤 기자를 기본으로 사용, 기존 author_id가 있다면 해당 기자 정보도 가져와서 우선 사용
+    let authorProfile: Author | null = randomReporter;
     if (article.author_id) {
       const { data: authorData, error: authorError } = await supabase
         .from('reporters')
@@ -289,7 +315,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       if (authorError) {
         console.error(`Error fetching author profile for ID "${article.author_id}":`, authorError);
       }
-      authorProfile = authorData || null;
+      // 기존 작성자 정보가 있으면 그것을 사용, 없으면 랜덤 기자 사용
+      authorProfile = authorData || randomReporter;
     }
 
     // 반응 카운트 가져오기
@@ -396,16 +423,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                         minute: '2-digit',
                       })}
                     </time>
-                    {article.original_url && (
-                      <a 
-                        href={article.original_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-600 hover:underline"
-                      >
-                        원문 보기 ↗
-                      </a>
-                    )}
+                    {/* 원문 보기 링크 제거됨 */}
                   </div>
                   <div className="flex items-center space-x-2">
                     <ShareButtonClient />
@@ -437,6 +455,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
               {/* 기사 하단 섹션 */}
               <footer className="mt-12 pt-8 border-t border-gray-200 space-y-8">
+                {/* 작성자 박스 - 항상 표시 (랜덤 기자) */}
                 <Suspense fallback={<div className="animate-pulse h-20 bg-gray-200 rounded" />}>
                   {authorProfile && <ArticleAuthorBox author={authorProfile} />}
                 </Suspense>
@@ -467,7 +486,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               {sidebarData.ranking.length > 0 && (
                 <section className="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
                   <h2 className="text-lg font-bold mb-4 pb-2 border-b">📊 랭킹 뉴스</h2>
-                  <Suspense fallback={<LoadingSkeleton type="ranking" />}>
+                  <Suspense fallback={<div className="animate-pulse space-y-4">{Array.from({length: 7}).map((_, i) => <div key={i} className="h-16 bg-gray-200 rounded"></div>)}</div>}>
                     <ul className="space-y-4">
                       {sidebarData.ranking.map((item) => (
                         <li key={item.slug} className="flex items-start gap-3">
@@ -504,7 +523,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               {sidebarData.feed.length > 0 && (
                 <section className="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
                   <h2 className="text-lg font-bold mb-4 pb-2 border-b">🔥 실시간 피드</h2>
-                  <Suspense fallback={<LoadingSkeleton type="feed" />}>
+                  <Suspense fallback={<div className="animate-pulse space-y-4">{Array.from({length: 6}).map((_, i) => <div key={i} className="h-12 bg-gray-200 rounded"></div>)}</div>}>
                     <ul className="space-y-4">
                       {sidebarData.feed.slice(0, 6).map((item) => (
                         <li key={item.slug} className="flex items-start gap-3">
