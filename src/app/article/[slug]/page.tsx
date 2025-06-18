@@ -1,4 +1,4 @@
-// src/app/article/[slug]/page.tsx - 수정된 버전 (원문 보기 제거 + 랜덤 기자)
+// src/app/article/[slug]/page.tsx - 개선된 버전 (카테고리 라벨 통합)
 
 import { supabase } from '@/lib/supabaseClient';
 import Image from 'next/image';
@@ -13,9 +13,8 @@ import ArticleReactionsClient from '@/components/ArticleReactionsClient';
 import CommentsSectionClient from '@/components/CommentsSectionClient';
 import ShareButtonClient from '@/components/ShareButtonClient';
 
-
-// 유틸리티
-// import { formatKoreanDate } from '@/lib/utils';
+// 메인페이지에서 가져온 카테고리 설정
+import { CATEGORY_CONFIG } from '@/app/page';
 
 // 타입 정의
 interface Article {
@@ -62,18 +61,35 @@ const getImageUrlForDisplay = (image_url: string | string[] | null): string => {
   return '/placeholder-article-image.jpg';
 };
 
+// 카테고리 정보 가져오기
+const getCategoryInfo = (rawSource: string | null) => {
+  if (!rawSource) return null;
+  return CATEGORY_CONFIG[rawSource as keyof typeof CATEGORY_CONFIG] || null;
+};
+
 // 소스별 카테고리 이름 매핑
 const getSourceDisplayName = (rawSource: string | null, source: string | null): string => {
-  if (rawSource) {
-    const sourceMap = {
-      'naver-money': '네이버 경제',
-      'naver-category10': '네이버 부동산',
-      'bloomingbit': '블루밍비트',
-      'nate-top10': '네이트 랭킹',
-    };
-    return sourceMap[rawSource as keyof typeof sourceMap] || source || '뉴스';
+  const categoryInfo = getCategoryInfo(rawSource);
+  return categoryInfo?.shortName || source || '뉴스';
+};
+
+// 카테고리 라벨 컴포넌트
+const CategoryLabel = ({ rawSource, source }: { rawSource: string | null; source: string | null }) => {
+  const categoryInfo = getCategoryInfo(rawSource);
+  
+  if (!categoryInfo) {
+    return (
+      <span className="inline-block px-3 py-1 text-sm font-medium text-blue-700 bg-blue-100 rounded-full">
+        {source || '뉴스'}
+      </span>
+    );
   }
-  return source || '뉴스';
+
+  return (
+    <span className={`inline-block px-3 py-1 text-sm font-medium rounded-full ${categoryInfo.color}`}>
+      {categoryInfo.icon} {categoryInfo.shortName} 속보
+    </span>
+  );
 };
 
 // 랜덤 기자 선택 함수
@@ -173,10 +189,8 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     return {
       title: `${article.title} | 코인 인사이트`,
       description,
-      keywords: ['암호화폐', '코인', '뉴스', '비트코인', '이더리움', sourceName],
+      keywords: ['암호화폐', '코인', '뉴스', '비트코인', '이더리움', '경제', '부동산', sourceName],
       authors: [{ name: sourceName }],
-      //       publishedTime: publishDate,
-      category: 'Technology',
       alternates: {
         canonical: articleUrl,
       },
@@ -197,7 +211,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
         publishedTime: publishDate,
         authors: [sourceName],
         section: sourceName,
-        tags: ['암호화폐', '코인', '뉴스'],
+        tags: ['암호화폐', '코인', '뉴스', '경제', '부동산'],
       },
       twitter: {
         card: 'summary_large_image',
@@ -241,7 +255,7 @@ async function getSidebarData() {
       // 실시간 피드 (최신 경제 뉴스)
       supabase
         .from('articles')
-        .select('slug, title, image_url, source, created_at')
+        .select('slug, title, image_url, source, created_at, raw_source')
         .eq('raw_source', 'naver-money')
         .order('created_at', { ascending: false })
         .limit(8),
@@ -258,12 +272,38 @@ async function getSidebarData() {
       ...item,
       image_url: getImageUrlForDisplay(item.image_url),
       url: `/article/${item.slug}`,
+      categoryInfo: getCategoryInfo(item.raw_source),
     }));
 
     return { ranking, feed };
   } catch (error) {
     console.error('Error fetching sidebar data:', error);
     return { ranking: [], feed: [] };
+  }
+}
+
+// 관련 기사 가져오기
+async function getRelatedArticles(currentArticle: Article) {
+  try {
+    const { data, error } = await supabase
+      .from('articles')
+      .select('slug, title, image_url, raw_source, created_at')
+      .eq('raw_source', currentArticle.raw_source)
+      .neq('slug', currentArticle.slug)
+      .order('created_at', { ascending: false })
+      .limit(4);
+
+    if (error) throw error;
+
+    return (data || []).map(item => ({
+      ...item,
+      image_url: getImageUrlForDisplay(item.image_url),
+      url: `/article/${item.slug}`,
+      categoryInfo: getCategoryInfo(item.raw_source),
+    }));
+  } catch (error) {
+    console.error('Error fetching related articles:', error);
+    return [];
   }
 }
 
@@ -302,6 +342,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     if (!article) {
       return notFound();
     }
+
+    // 관련 기사 가져오기
+    const relatedArticles = await getRelatedArticles(article);
 
     // 랜덤 기자를 기본으로 사용, 기존 author_id가 있다면 해당 기자 정보도 가져와서 우선 사용
     let authorProfile: Author | null = randomReporter;
@@ -357,6 +400,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     const processedBody = article.body?.replace(/\n/g, '<br />') || '';
     const displayImageUrl = getImageUrlForDisplay(article.image_url);
     const sourceName = getSourceDisplayName(article.raw_source, article.source);
+    const categoryInfo = getCategoryInfo(article.raw_source);
 
     // JSON-LD 구조화 데이터
     const jsonLd = {
@@ -385,7 +429,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       },
       url: `${process.env.NEXT_PUBLIC_SITE_URL}/article/${slug}`,
       articleSection: sourceName,
-      keywords: ['암호화폐', '코인', '뉴스', '비트코인', '이더리움'],
+      keywords: ['암호화폐', '코인', '뉴스', '비트코인', '이더리움', '경제', '부동산'],
     };
 
     return (
@@ -403,9 +447,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               {/* 기사 헤더 */}
               <header className="mb-8">
                 <div className="mb-4">
-                  <span className="inline-block px-3 py-1 text-sm font-medium text-blue-700 bg-blue-100 rounded-full">
-                    {sourceName}
-                  </span>
+                  <CategoryLabel rawSource={article.raw_source} source={article.source} />
                 </div>
                 
                 <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6 leading-tight">
@@ -423,7 +465,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                         minute: '2-digit',
                       })}
                     </time>
-                    {/* 원문 보기 링크 제거됨 */}
                   </div>
                   <div className="flex items-center space-x-2">
                     <ShareButtonClient />
@@ -452,6 +493,44 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 className="prose prose-lg max-w-none text-gray-800 leading-relaxed"
                 dangerouslySetInnerHTML={{ __html: processedBody }}
               />
+
+              {/* 관련 기사 섹션 */}
+              {relatedArticles.length > 0 && (
+                <section className="mt-12 pt-8 border-t border-gray-200">
+                  <h3 className="text-xl font-bold mb-6 flex items-center">
+                    {categoryInfo?.icon} 관련 {categoryInfo?.shortName} 뉴스
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {relatedArticles.map((related) => (
+                      <Link
+                        key={related.slug}
+                        href={related.url}
+                        className="flex items-start gap-3 p-4 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors group"
+                      >
+                        {related.image_url && (
+                          <div className="w-20 h-16 flex-shrink-0 overflow-hidden rounded-md relative">
+                            <Image
+                              src={related.image_url}
+                              alt={related.title}
+                              fill
+                              className="object-cover group-hover:scale-105 transition-transform"
+                              sizes="80px"
+                            />
+                          </div>
+                        )}
+                        <div className="flex-1">
+                          <h4 className="text-sm font-medium text-gray-900 group-hover:text-blue-600 line-clamp-2">
+                            {related.title}
+                          </h4>
+                          <time className="text-xs text-gray-500 mt-1 block">
+                            {new Date(related.created_at).toLocaleDateString('ko-KR')}
+                          </time>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </section>
+              )}
 
               {/* 기사 하단 섹션 */}
               <footer className="mt-12 pt-8 border-t border-gray-200 space-y-8">
@@ -485,12 +564,12 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               {/* 랭킹 뉴스 */}
               {sidebarData.ranking.length > 0 && (
                 <section className="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
-                  <h2 className="text-lg font-bold mb-4 pb-2 border-b">📊 랭킹 뉴스</h2>
+                  <h2 className="text-lg font-bold mb-4 pb-2 border-b">🏆 랭킹 뉴스</h2>
                   <Suspense fallback={<div className="animate-pulse space-y-4">{Array.from({length: 7}).map((_, i) => <div key={i} className="h-16 bg-gray-200 rounded"></div>)}</div>}>
                     <ul className="space-y-4">
                       {sidebarData.ranking.map((item) => (
                         <li key={item.slug} className="flex items-start gap-3">
-                          <span className="flex-shrink-0 w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-sm font-bold">
+                          <span className="flex-shrink-0 w-6 h-6 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-sm font-bold">
                             {item.rank}
                           </span>
                           <div className="flex items-start gap-3 flex-1">
@@ -507,7 +586,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                             )}
                             <Link 
                               href={item.url} 
-                              className="text-sm text-gray-800 hover:text-blue-600 hover:underline line-clamp-2 leading-relaxed"
+                              className="text-sm text-gray-800 hover:text-purple-600 hover:underline line-clamp-2 leading-relaxed"
                             >
                               {item.title}
                             </Link>
@@ -522,7 +601,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               {/* 실시간 피드 */}
               {sidebarData.feed.length > 0 && (
                 <section className="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
-                  <h2 className="text-lg font-bold mb-4 pb-2 border-b">🔥 실시간 피드</h2>
+                  <h2 className="text-lg font-bold mb-4 pb-2 border-b">💰 경제 속보</h2>
                   <Suspense fallback={<div className="animate-pulse space-y-4">{Array.from({length: 6}).map((_, i) => <div key={i} className="h-12 bg-gray-200 rounded"></div>)}</div>}>
                     <ul className="space-y-4">
                       {sidebarData.feed.slice(0, 6).map((item) => (
@@ -541,7 +620,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                           <div className="flex-1 min-w-0">
                             <Link 
                               href={item.url} 
-                              className="text-sm text-gray-800 hover:text-blue-600 hover:underline line-clamp-2 leading-relaxed block mb-1"
+                              className="text-sm text-gray-800 hover:text-green-600 hover:underline line-clamp-2 leading-relaxed block mb-1"
                             >
                               {item.title}
                             </Link>
@@ -556,11 +635,13 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 </section>
               )}
 
-              {/* 광고 배너 자리 */}
+              {/* 카테고리별 더보기 */}
               <section className="bg-gradient-to-r from-blue-500 to-purple-600 p-6 rounded-xl text-white text-center">
-                <h3 className="text-lg font-bold mb-2">🚀 더 많은 뉴스</h3>
+                <h3 className="text-lg font-bold mb-2">
+                  {categoryInfo?.icon} 더 많은 {categoryInfo?.shortName || '뉴스'}
+                </h3>
                 <p className="text-sm opacity-90 mb-4">
-                  실시간 암호화폐 뉴스를 놓치지 마세요
+                  실시간으로 업데이트되는 최신 뉴스를 확인하세요
                 </p>
                 <Link 
                   href="/" 

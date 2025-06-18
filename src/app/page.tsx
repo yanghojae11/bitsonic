@@ -1,4 +1,4 @@
-// src/app/page.tsx - 최적화 버전 (백엔드 raw_source 기반)
+// src/app/page.tsx - 개선된 버전 (카테고리 라벨 통합)
 
 import { Suspense } from 'react';
 import { supabase } from "@/lib/supabaseClient";
@@ -34,15 +34,46 @@ const getImageUrlForDisplay = (rawImageUrl: string | string[] | null): string =>
   return finalUrl;
 };
 
-// 백엔드 raw_source에 기반한 카테고리 매핑
+// 개선된 카테고리 매핑 (통합 관리)
+export const CATEGORY_CONFIG = {
+  'naver-money': {
+    displayName: '💰 경제 뉴스',
+    shortName: '경제',
+    color: 'bg-green-100 text-green-700',
+    borderColor: 'border-green-200',
+    icon: '💰'
+  },
+  'naver-category10': {
+    displayName: '🏠 부동산 뉴스',
+    shortName: '부동산',
+    color: 'bg-blue-100 text-blue-700',
+    borderColor: 'border-blue-200',
+    icon: '🏠'
+  },
+  'bloomingbit': {
+    displayName: '🪙 코인 뉴스',
+    shortName: '코인',
+    color: 'bg-orange-100 text-orange-700',
+    borderColor: 'border-orange-200',
+    icon: '🪙'
+  },
+  'nate-top10': {
+    displayName: '🏆 랭킹 뉴스',
+    shortName: '랭킹',
+    color: 'bg-purple-100 text-purple-700',
+    borderColor: 'border-purple-200',
+    icon: '🏆'
+  },
+};
+
+// 카테고리 표시 이름 가져오기
 const getCategoryDisplayName = (rawSource: string): string => {
-  const categoryMap = {
-    'naver-money': '💰 경제 뉴스',
-    'naver-category10': '🏠 부동산 노하우',
-    'bloomingbit': '🪙 코인 뉴스',
-    'nate-top10': '🔥 인기 뉴스',
-  };
-  return categoryMap[rawSource as keyof typeof categoryMap] || '📰 뉴스';
+  return CATEGORY_CONFIG[rawSource as keyof typeof CATEGORY_CONFIG]?.displayName || '📰 뉴스';
+};
+
+// 카테고리 짧은 이름 가져오기
+const getCategoryShortName = (rawSource: string): string => {
+  return CATEGORY_CONFIG[rawSource as keyof typeof CATEGORY_CONFIG]?.shortName || '뉴스';
 };
 
 async function getArticlesBySource(source: string, limit: number = 6) {
@@ -97,7 +128,7 @@ export default async function Home() {
     const slideItems: SlideItem[] = mainSlideArticles.map((article) => ({
       title: article.title,
       image_url: getImageUrlForDisplay(article.image_url),
-      tag: article.source || '주요 뉴스',
+      tag: getCategoryShortName(article.raw_source || ''),
       time: new Date(article.created_at).toLocaleDateString('ko-KR', {
         year: 'numeric',
         month: 'long',
@@ -121,7 +152,7 @@ export default async function Home() {
       title: article.title,
       timestamp: article.created_at,
       summary: article.body?.substring(0, 70) + '...' || '요약 없음',
-      tag: article.source || '경제',
+      tag: getCategoryShortName(article.raw_source || ''),
       url: `/article/${article.slug}`,
       image_url: getImageUrlForDisplay(article.image_url),
       slug: article.slug,
@@ -139,20 +170,21 @@ export default async function Home() {
         image_url: getImageUrlForDisplay(article.image_url),
         url: `/article/${article.slug}`,
         source: article.source,
-        tag: getCategoryDisplayName(article.raw_source || '').replace(/^[^\s]+ /, ''), // 이모지 제거
+        tag: getCategoryShortName(article.raw_source || ''),
       }));
 
     const cryptoCards = convertToCardItems(cryptoArticles);
     const realEstateCards = convertToCardItems(realEstateArticles);
+    const economyCards = convertToCardItems(economyArticles);
 
     // 트렌드 키워드 (실제로는 DB에서 가져올 수 있음)
     const keywordTrends: TrendItem[] = [
       { name: '비트코인', score: 95, change: '+12%' },
       { name: '이더리움', score: 88, change: '+8%' },
-      { name: '솔라나', score: 72, change: '+15%' },
-      { name: 'NFT', score: 65, change: '-3%' },
-      { name: '디파이', score: 58, change: '+5%' },
-      { name: '웹 3.0', score: 50, change: '+2%' },
+      { name: '금리인하', score: 82, change: '+15%' },
+      { name: '부동산규제', score: 75, change: '-3%' },
+      { name: '강남아파트', score: 68, change: '+5%' },
+      { name: '경제전망', score: 60, change: '+2%' },
     ];
 
     return (
@@ -177,6 +209,44 @@ export default async function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
             {/* 왼쪽 메인 콘텐츠 영역 */}
             <div className="lg:col-span-2 space-y-10">
+              {/* 경제 뉴스 섹션 */}
+              <section className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                <h2 className="text-2xl font-extrabold mb-6 text-gray-900 flex items-center">
+                  💰 경제 뉴스
+                  <span className="ml-2 text-sm font-normal text-gray-500">
+                    ({economyCards.length}개)
+                  </span>
+                </h2>
+                <Suspense fallback={<LoadingSkeleton type="cards" />}>
+                  {economyCards.length > 0 ? (
+                    <SectionCardList cards={economyCards} />
+                  ) : (
+                    <div className="p-8 text-center text-gray-500">
+                      경제 뉴스를 불러오는 중입니다...
+                    </div>
+                  )}
+                </Suspense>
+              </section>
+
+              {/* 부동산 뉴스 섹션 */}
+              <section className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                <h2 className="text-2xl font-extrabold mb-6 text-gray-900 flex items-center">
+                  🏠 부동산 뉴스
+                  <span className="ml-2 text-sm font-normal text-gray-500">
+                    ({realEstateCards.length}개)
+                  </span>
+                </h2>
+                <Suspense fallback={<LoadingSkeleton type="cards" />}>
+                  {realEstateCards.length > 0 ? (
+                    <SectionCardList cards={realEstateCards} />
+                  ) : (
+                    <div className="p-8 text-center text-gray-500">
+                      부동산 뉴스를 불러오는 중입니다...
+                    </div>
+                  )}
+                </Suspense>
+              </section>
+
               {/* 코인 뉴스 섹션 */}
               <section className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
                 <h2 className="text-2xl font-extrabold mb-6 text-gray-900 flex items-center">
@@ -195,32 +265,13 @@ export default async function Home() {
                   )}
                 </Suspense>
               </section>
-
-              {/* 부동산 노하우 섹션 */}
-              <section className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-                <h2 className="text-2xl font-extrabold mb-6 text-gray-900 flex items-center">
-                  🏠 부동산 노하우
-                  <span className="ml-2 text-sm font-normal text-gray-500">
-                    ({realEstateCards.length}개)
-                  </span>
-                </h2>
-                <Suspense fallback={<LoadingSkeleton type="cards" />}>
-                  {realEstateCards.length > 0 ? (
-                    <SectionCardList cards={realEstateCards} />
-                  ) : (
-                    <div className="p-8 text-center text-gray-500">
-                      부동산 노하우를 불러오는 중입니다...
-                    </div>
-                  )}
-                </Suspense>
-              </section>
             </div>
 
             {/* 오른쪽 사이드바 */}
             <aside className="lg:col-span-1 space-y-10">
               {/* 랭킹 뉴스 */}
               <section className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-                <h2 className="text-2xl font-extrabold mb-6 text-gray-900">📈 랭킹 뉴스</h2>
+                <h2 className="text-2xl font-extrabold mb-6 text-gray-900">🏆 랭킹 뉴스</h2>
                 <Suspense fallback={<LoadingSkeleton type="ranking" />}>
                   {rankingNewsItems.length > 0 ? (
                     <RankingNews ranking={rankingNewsItems} />
