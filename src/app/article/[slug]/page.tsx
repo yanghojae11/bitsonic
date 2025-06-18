@@ -53,12 +53,53 @@ interface ArticlePageProps {
 
 // 이미지 URL 처리 (백엔드 구조 반영)
 const getImageUrlForDisplay = (image_url: string | string[] | null): string => {
+  if (!image_url) return '/placeholder-article-image.jpg';
+  
+  let finalUrl: string;
+  
   if (Array.isArray(image_url) && image_url.length > 0) {
-    return image_url[0] || "/placeholder-article-image.jpg";
+    finalUrl = image_url[0] || '/placeholder-article-image.jpg';
   } else if (typeof image_url === 'string' && image_url.length > 0) {
-    return image_url;
+    finalUrl = image_url;
+  } else {
+    return '/placeholder-article-image.jpg';
   }
-  return '/placeholder-article-image.jpg';
+  
+  // 이미지 URL이 배열 문자열 형태로 저장된 경우 처리
+  if (typeof finalUrl === 'string' && finalUrl.startsWith('[') && finalUrl.endsWith(']')) {
+    try {
+      const parsed = JSON.parse(finalUrl);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        finalUrl = parsed[0];
+      }
+    } catch (e) {
+      console.error('Failed to parse image URL array:', e);
+      return '/placeholder-article-image.jpg';
+    }
+  }
+  
+  // null, undefined, 빈 문자열 체크
+  if (!finalUrl || finalUrl === 'null' || finalUrl === '[]') {
+    return '/placeholder-article-image.jpg';
+  }
+  
+  // Supabase 스토리지 URL이면 프록시 경로로 변환
+  if (finalUrl.includes('supabase.co/storage/v1/object/public/')) {
+    const path = finalUrl.split('supabase.co/storage/v1/object/public/')[1];
+    return path ? `/supabase-images/${path}` : '/placeholder-article-image.jpg';
+  }
+  
+  // 네이버 페이 이미지 URL 처리
+  if (finalUrl.includes('naver-pay') || finalUrl.includes('story.pay.naver.com')) {
+    return finalUrl;
+  }
+  
+  // 네이트 이미지 URL 처리
+  if (finalUrl.includes('news.nate.com')) {
+    return finalUrl;
+  }
+  
+  return finalUrl;
 };
 
 // 카테고리 정보 가져오기
