@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { StaticImageData } from 'next/image';
@@ -17,12 +17,7 @@ interface SectionCardListProps {
   cards: CardItem[];
 }
 
-const INITIAL_CARD_COUNT = 6;
-const CARDS_TO_LOAD = 3;
-
 const SectionCardList: React.FC<SectionCardListProps> = ({ cards }) => {
-  const [displayCount, setDisplayCount] = useState(INITIAL_CARD_COUNT);
-
   if (!cards || cards.length === 0) {
     return (
       <div className="bg-white p-6 rounded-xl shadow-sm text-center text-gray-500">
@@ -31,12 +26,7 @@ const SectionCardList: React.FC<SectionCardListProps> = ({ cards }) => {
     );
   }
 
-  const cardsToDisplay = cards.slice(0, displayCount);
-  const hasMore = displayCount < cards.length;
-
-  const handleLoadMore = () => {
-    setDisplayCount(prevCount => Math.min(prevCount + CARDS_TO_LOAD, cards.length));
-  };
+  const cardsToDisplay = cards;
 
   return (
     <div>
@@ -79,17 +69,6 @@ const SectionCardList: React.FC<SectionCardListProps> = ({ cards }) => {
           </Link>
         ))}
       </div>
-
-      {hasMore && (
-        <div className="text-center mt-8">
-          <button
-            onClick={handleLoadMore}
-            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-full shadow-lg transition-colors duration-300"
-          >
-            더 많은 기사 보기 →
-          </button>
-        </div>
-      )}
     </div>
   );
 };

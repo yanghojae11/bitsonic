@@ -104,14 +104,19 @@ const getCategoryShortName = (rawSource: string): string => {
   return CATEGORY_CONFIG[rawSource as keyof typeof CATEGORY_CONFIG]?.shortName || '뉴스';
 };
 
-async function getArticlesBySource(source: string, limit: number = 6) {
+async function getArticlesBySource(source: string, limit?: number) {
   try {
-    const { data, error } = await supabase
+    let query = supabase
       .from('articles')
       .select('slug, title, created_at, image_url, source, body, raw_source')
       .eq('raw_source', source)
-      .order('created_at', { ascending: false })
-      .limit(limit);
+      .order('created_at', { ascending: false });
+
+    if (typeof limit === 'number') {
+      query = query.limit(limit);
+    }
+
+    const { data, error } = await query;
     
     if (error) throw error;
     return data || [];
