@@ -1,4 +1,4 @@
-// src/app/page.tsx - 개선된 버전 (카테고리 라벨 통합)
+// src/app/page.tsx - 기사 수 제한 제거 버전
 
 import { Suspense } from 'react';
 import { supabase } from "@/lib/supabaseClient";
@@ -104,14 +104,14 @@ const getCategoryShortName = (rawSource: string): string => {
   return CATEGORY_CONFIG[rawSource as keyof typeof CATEGORY_CONFIG]?.shortName || '뉴스';
 };
 
-async function getArticlesBySource(source: string, limit: number = 6) {
+// 모든 기사 가져오기 (제한 없음)
+async function getAllArticlesBySource(source: string) {
   try {
     const { data, error } = await supabase
       .from('articles')
       .select('slug, title, created_at, image_url, source, body, raw_source')
       .eq('raw_source', source)
-      .order('created_at', { ascending: false })
-      .limit(limit);
+      .order('created_at', { ascending: false });
     
     if (error) throw error;
     return data || [];
@@ -123,7 +123,7 @@ async function getArticlesBySource(source: string, limit: number = 6) {
 
 export default async function Home() {
   try {
-    // 병렬로 모든 데이터 가져오기 (백엔드 소스별로)
+    // 병렬로 모든 데이터 가져오기 (제한 없음)
     const [
       mainSlideArticles,
       economyArticles,
@@ -131,7 +131,7 @@ export default async function Home() {
       cryptoArticles,
       rankingArticles,
     ] = await Promise.all([
-      // 메인 슬라이더용 - 모든 소스에서 최신 5개
+      // 메인 슬라이더용 - 모든 소스에서 최신 5개 (슬라이더는 제한 유지)
       supabase
         .from('articles')
         .select('slug, title, created_at, image_url, source, body, raw_source')
@@ -139,17 +139,23 @@ export default async function Home() {
         .limit(5)
         .then(({ data }) => data || []),
       
-      // 경제 뉴스 (네이버)
-      getArticlesBySource('naver-money'),
+      // 경제 뉴스 (모든 기사)
+      getAllArticlesBySource('naver-money'),
       
-      // 부동산 뉴스 (네이버)
-      getArticlesBySource('naver-category10'),
+      // 부동산 뉴스 (모든 기사)
+      getAllArticlesBySource('naver-category10'),
       
-      // 코인 뉴스 (블루밍비트)
-      getArticlesBySource('bloomingbit'),
+      // 코인 뉴스 (모든 기사)
+      getAllArticlesBySource('bloomingbit'),
       
-      // 랭킹 뉴스 (네이트)
-      getArticlesBySource('nate-top10', 7),
+      // 랭킹 뉴스 (사이드바용이므로 10개로 제한)
+      supabase
+        .from('articles')
+        .select('slug, title, created_at, image_url, source, body, raw_source')
+        .eq('raw_source', 'nate-top10')
+        .order('created_at', { ascending: false })
+        .limit(10)
+        .then(({ data }) => data || []),
     ]);
 
     // 슬라이더 아이템 변환
@@ -167,7 +173,7 @@ export default async function Home() {
       slug: article.slug,
     }));
 
-    // 랭킹 뉴스 변환
+    // 랭킹 뉴스 변환 (사이드바용)
     const rankingNewsItems: RankingItem[] = rankingArticles.map((article, index) => ({
       title: article.title,
       rank: index + 1,
@@ -175,8 +181,8 @@ export default async function Home() {
       url: `/article/${article.slug}`,
     }));
 
-    // 경제 뉴스를 실시간 피드로 사용
-    const feedItems: FeedItem[] = economyArticles.slice(0, 5).map((article) => ({
+    // 경제 뉴스를 실시간 피드로 사용 (최신 8개만)
+    const feedItems: FeedItem[] = economyArticles.slice(0, 8).map((article) => ({
       title: article.title,
       timestamp: article.created_at,
       summary: article.body?.substring(0, 70) + '...' || '요약 없음',
@@ -188,7 +194,7 @@ export default async function Home() {
       source: article.source,
     }));
 
-    // 카드 리스트 변환 함수
+    // 카드 리스트 변환 함수 (모든 기사 포함)
     const convertToCardItems = (articles: Article[]): CardItem[] => 
       articles.map((article) => ({
         title: article.title,
@@ -242,7 +248,7 @@ export default async function Home() {
                 <h2 className="text-2xl font-extrabold mb-6 text-gray-900 flex items-center">
                   💰 경제 뉴스
                   <span className="ml-2 text-sm font-normal text-gray-500">
-                    ({economyCards.length}개)
+                    (전체 {economyCards.length}개)
                   </span>
                 </h2>
                 <Suspense fallback={<LoadingSkeleton type="cards" />}>
@@ -261,7 +267,7 @@ export default async function Home() {
                 <h2 className="text-2xl font-extrabold mb-6 text-gray-900 flex items-center">
                   🏠 부동산 뉴스
                   <span className="ml-2 text-sm font-normal text-gray-500">
-                    ({realEstateCards.length}개)
+                    (전체 {realEstateCards.length}개)
                   </span>
                 </h2>
                 <Suspense fallback={<LoadingSkeleton type="cards" />}>
@@ -280,7 +286,7 @@ export default async function Home() {
                 <h2 className="text-2xl font-extrabold mb-6 text-gray-900 flex items-center">
                   🪙 코인 뉴스
                   <span className="ml-2 text-sm font-normal text-gray-500">
-                    ({cryptoCards.length}개)
+                    (전체 {cryptoCards.length}개)
                   </span>
                 </h2>
                 <Suspense fallback={<LoadingSkeleton type="cards" />}>
