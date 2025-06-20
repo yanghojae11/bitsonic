@@ -32,7 +32,7 @@ export default function ArticleList({ articles }: ArticleListProps) {
             key={article.slug}
             className="p-4 border rounded shadow-sm hover:shadow-md transition flex gap-4"
           >
-            {/* 이미지 항상 표시 */}
+            {/* 이미지 항상 표시 - onError 제거 */}
             <div className="w-32 h-20 relative flex-shrink-0">
               <Image
                 src={imageUrl}
@@ -40,11 +40,7 @@ export default function ArticleList({ articles }: ArticleListProps) {
                 fill
                 sizes="128px"
                 className="rounded object-cover"
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement;
-                  target.onerror = null;
-                  target.src = '/placeholder-card.jpg';
-                }}
+                // onError 제거됨 - prerendering 오류 방지
               />
             </div>
             

@@ -45,6 +45,31 @@ export default function OptimizedImage({
     setIsLoading(false);
   };
 
+  // 🔧 수정: 이미지 props를 분리하여 조건부 전달
+  const imageProps: any = {
+    src: imgSrc,
+    alt,
+    className: cn(
+      'transition-opacity duration-300',
+      isLoading ? 'opacity-0' : 'opacity-100',
+      hasError ? 'filter grayscale' : '',
+      className
+    ),
+    onLoad: handleLoad,
+    onError: handleError,
+    priority,
+    quality: 85,
+  };
+
+  // fill과 width/height를 조건적으로 추가
+  if (fill) {
+    imageProps.fill = true;
+    imageProps.sizes = sizes;
+  } else {
+    imageProps.width = width;
+    imageProps.height = height;
+  }
+
   return (
     <div className={cn('relative overflow-hidden', className)}>
       {isLoading && (
@@ -53,24 +78,7 @@ export default function OptimizedImage({
         </div>
       )}
       
-      <Image
-        src={imgSrc}
-        alt={alt}
-        width={width}
-        height={height}
-        fill={fill}
-        className={cn(
-          'transition-opacity duration-300',
-          isLoading ? 'opacity-0' : 'opacity-100',
-          hasError ? 'filter grayscale' : '',
-          className
-        )}
-        onLoad={handleLoad}
-        onError={handleError}
-        priority={priority}
-        sizes={sizes}
-        quality={85}
-      />
+      <Image {...imageProps} />
     </div>
   );
 }
