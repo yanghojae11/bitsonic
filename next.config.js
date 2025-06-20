@@ -28,7 +28,7 @@ const nextConfig = {
   
   // 이미지 최적화
   images: {
-    domains: ['qfqwqvcmvbyxgzpokkla.supabase.co'],
+    domains: ['qfqwqvcmvbyxgzpokkla.supabase.co','api.dicebear.com'],
     remotePatterns: [
       {
         protocol: 'https',
@@ -42,6 +42,11 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: '*.pexels.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'api.dicebear.com',
+        pathname: '/8.x/**',
       },
     ],
     formats: ['image/webp', 'image/avif'],

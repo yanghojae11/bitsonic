@@ -1,15 +1,15 @@
-// src/components/ArticleList.tsx (수정된 버전)
+// src/components/ArticleList.tsx
 import Link from 'next/link';
-import Image from 'next/image'; // 이미지 표시를 위해 추가
+import Image from 'next/image';
+import { getArticleImageUrl } from '@/utils/imageUtils';
 
-// Article 타입 정의 (실제 Supabase 테이블 컬럼과 일치해야 함)
+// Article 타입 정의 수정
 interface Article {
   slug: string;
   title: string;
-  crawled_at: string | null; // Supabase에서 timestamptz는 문자열로 올 수 있음
+  crawled_at: string | null;
   source: string | null;
-  image_url: string | null; // 이미지 URL 컬럼
-  // id, reporter, date 등 필요한 다른 필드들...
+  image_url: string[] | string | null; // 배열 또는 문자열로 수정
 }
 
 interface ArticleListProps {
@@ -23,37 +23,45 @@ export default function ArticleList({ articles }: ArticleListProps) {
 
   return (
     <section className="grid gap-6">
-      {articles.map((article) => (
-        <article
-          key={article.slug} // 또는 article.id 사용
-          className="p-4 border rounded shadow-sm hover:shadow-md transition flex gap-4" // flex 레이아웃 추가
-        >
-          {article.image_url && (
-            <div className="w-32 h-20 relative flex-shrink-0"> {/* 이미지 크기 고정 예시 */}
+      {articles.map((article) => {
+        // 이미지 URL 처리
+        const imageUrl = getArticleImageUrl(article.image_url);
+        
+        return (
+          <article
+            key={article.slug}
+            className="p-4 border rounded shadow-sm hover:shadow-md transition flex gap-4"
+          >
+            {/* 이미지 항상 표시 */}
+            <div className="w-32 h-20 relative flex-shrink-0">
               <Image
-                src={article.image_url}
+                src={imageUrl}
                 alt={article.title}
-                layout="fill"
-                objectFit="cover"
-                className="rounded"
+                fill
+                sizes="128px"
+                className="rounded object-cover"
+                onError={(e) => {
+                  const target = e.target as HTMLImageElement;
+                  target.onerror = null;
+                  target.src = '/placeholder-card.jpg';
+                }}
               />
             </div>
-          )}
-          <div className="flex-grow">
-            <h2 className="text-lg font-bold leading-snug">
-              <Link href={`/article/${article.slug}`} className="hover:underline">
-                {article.title}
-              </Link>
-            </h2>
-            <p className="text-sm text-gray-500 mt-1">
-              {/* Supabase에서 가져온 'crawled_at'과 'source' 사용 */}
-              {article.crawled_at ? new Date(article.crawled_at).toLocaleDateString() : '날짜 정보 없음'}
-              {article.source && ` · ${article.source}`}
-              {/* 만약 'reporter' 컬럼이 있다면: {article.reporter && ` · ${article.reporter} 기자`} */}
-            </p>
-          </div>
-        </article>
-      ))}
+            
+            <div className="flex-grow">
+              <h2 className="text-lg font-bold leading-snug">
+                <Link href={`/article/${article.slug}`} className="hover:underline">
+                  {article.title}
+                </Link>
+              </h2>
+              <p className="text-sm text-gray-500 mt-1">
+                {article.crawled_at ? new Date(article.crawled_at).toLocaleDateString() : '날짜 정보 없음'}
+                {article.source && ` · ${article.source}`}
+              </p>
+            </div>
+          </article>
+        );
+      })}
     </section>
   );
 }
