@@ -33,7 +33,7 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'qfqwqvcmvbyxgzpokkla.supabase.co',
-        pathname: '/storage/v1/object/public/**',
+        pathname: '/storage/v1/object/public/:path*',
       },
       {
         protocol: 'https',
