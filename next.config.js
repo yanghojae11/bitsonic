@@ -55,23 +55,19 @@ const nextConfig = {
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   
-  // URL 리라이트
+  // URL 리라이트 (사이트맵 리라이트 제거)
   async rewrites() {
     return [
       {
         source: '/supabase-images/:path*',
         destination: 'https://qfqwqvcmvbyxgzpokkla.supabase.co/storage/v1/object/public/:path*',
       },
-      // RSS 피드
+      // RSS 피드만 유지
       {
         source: '/rss.xml',
         destination: '/api/rss',
       },
-      // 사이트맵
-      {
-        source: '/sitemap.xml',
-        destination: '/api/sitemap',
-      },
+      // 사이트맵 리라이트 제거 - next-sitemap이 처리하도록 함
     ];
   },
   

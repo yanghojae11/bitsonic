@@ -1,9 +1,9 @@
-// next-sitemap.config.js - 사이트맵 자동 생성 설정
+// next-sitemap.config.js - 사이트맵 자동 생성 설정 (수정됨)
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://bitsonic.co.kr',
   generateRobotsTxt: true,
-  generateIndexSitemap: true,
+  generateIndexSitemap: false, // 단순한 구조로 변경
   
   // 사이트맵 설정
   changefreq: 'daily',
@@ -17,6 +17,8 @@ module.exports = {
     '/404',
     '/500',
     '/_next/*',
+    '/sitemap.xml', // 무한 루프 방지
+    '/sitemap-*.xml',
     '/server-sitemap-index.xml',
   ],
   
@@ -41,6 +43,16 @@ module.exports = {
         priority: 0.6,
         changefreq: 'monthly',
       },
+      {
+        loc: '/privacy',
+        priority: 0.3,
+        changefreq: 'yearly',
+      },
+      {
+        loc: '/terms',
+        priority: 0.3,
+        changefreq: 'yearly',
+      },
     ];
     
     staticPages.forEach((page) => {
@@ -55,7 +67,7 @@ module.exports = {
     return result;
   },
   
-  // robots.txt 설정
+  // robots.txt 설정 (서버 사이트맵 참조 제거)
   robotsTxtOptions: {
     policies: [
       {
@@ -70,12 +82,10 @@ module.exports = {
         ],
       },
     ],
-    additionalSitemaps: [
-      `${process.env.NEXT_PUBLIC_SITE_URL || 'https://bitsonic.co.kr'}/server-sitemap-index.xml`,
-    ],
+    // additionalSitemaps 제거 - 충돌 방지
   },
   
-  // 동적 사이트맵을 위한 서버 사이트맵 설정
+  // transform 함수 개선
   transform: async (config, path) => {
     // 기사 페이지는 더 높은 우선순위 설정
     if (path.startsWith('/article/')) {
@@ -83,6 +93,16 @@ module.exports = {
         loc: path,
         changefreq: 'daily',
         priority: 0.9,
+        lastmod: new Date().toISOString(),
+      };
+    }
+    
+    // 메인 페이지
+    if (path === '/') {
+      return {
+        loc: path,
+        changefreq: 'hourly',
+        priority: 1.0,
         lastmod: new Date().toISOString(),
       };
     }

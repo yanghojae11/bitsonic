@@ -12,4 +12,3 @@ Host: https://bitsonic.co.kr
 
 # Sitemaps
 Sitemap: https://bitsonic.co.kr/sitemap.xml
-Sitemap: https://bitsonic.co.kr/server-sitemap-index.xml
