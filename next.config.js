@@ -60,7 +60,7 @@ const nextConfig = {
     return [
       {
         source: '/supabase-images/:path*',
-        destination: 'https://qfqwqvcmvbyxgzpokkla.supabase.co/storage/v1/object/public/**',
+        destination: 'https://qfqwqvcmvbyxgzpokkla.supabase.co/storage/v1/object/public/:path*',
       },
       // RSS 피드
       {
