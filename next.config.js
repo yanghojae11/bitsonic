@@ -68,10 +68,10 @@ const nextConfig = {
         destination: '/api/rss',
       },
       // 사이트맵
-      {
-        source: '/sitemap.xml',
-        destination: '/api/sitemap',
-      },
+      // {
+      //   source: '/sitemap.xml',
+      //   destination: '/api/sitemap',
+      // },
     ];
   },
   
