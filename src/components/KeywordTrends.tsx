@@ -15,40 +15,38 @@ interface KeywordTrendsProps {
 const KeywordTrends: React.FC<KeywordTrendsProps> = ({ trends }) => {
   if (!trends || trends.length === 0) {
     return (
-      <div className="bg-white p-6 rounded-xl shadow-sm text-center text-gray-500">
+      <div className="p-3 text-center text-gray-500 text-sm">
         인기 키워드가 없습니다.
       </div>
     );
   }
 
   return (
-    <section className="bg-white rounded-xl shadow-sm p-5">
-      {/* 이전에 중복되었던 <h3> 태그를 제거했습니다. */}
-      {/* <h2>인기 키워드</h2> 제목은 page.tsx에서 이미 렌더링되고 있습니다. */}
-
-      <div className="flex flex-wrap gap-2.5">
+    <div className="space-y-3">
+      {/* 제목은 page.tsx에서 관리하므로 여기서는 제거 */}
+      <div className="flex flex-wrap gap-2">
         {trends.map((item, idx) => (
           <Link
             key={item.url || item.name || idx}
             href={item.url || `/search?keyword=${encodeURIComponent(item.name)}`}
-            className="inline-flex items-center px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 text-sm font-medium hover:bg-blue-100 transition-colors"
+            className="inline-flex items-center px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 text-sm font-medium hover:bg-blue-100 transition-colors group"
           >
-            <span>{item.name}</span>
+            <span className="group-hover:scale-105 transition-transform">{item.name}</span>
             {item.change && (
               <span
-                className={`ml-2 text-xs font-semibold ${
+                className={`ml-1.5 text-xs font-semibold ${
                   item.change.startsWith('+') ? 'text-green-600' : 'text-red-600'
                 }`}
               >
                 {item.change}
               </span>
             )}
-            {/* 수치 출력 원할 시 아래 주석 해제 (score로 변경) */}
-            <span className="ml-2 text-xs text-gray-500">({item.score})</span>
+            {/* 수치 출력 - 더 작게 표시 */}
+            <span className="ml-1.5 text-xs text-gray-500">({item.score})</span>
           </Link>
         ))}
       </div>
-    </section>
+    </div>
   );
 };
 

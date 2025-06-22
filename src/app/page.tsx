@@ -1,4 +1,4 @@
-// src/app/page.tsx - 기사 수 제한 제거 버전
+// src/app/page.tsx - 여백 최적화 및 실시간 피드 중복 해결 버전
 
 import { Suspense } from 'react';
 import { supabase } from "@/lib/supabaseClient";
@@ -181,8 +181,8 @@ export default async function Home() {
       url: `/article/${article.slug}`,
     }));
 
-    // 경제 뉴스를 실시간 피드로 사용 (최신 8개만)
-    const feedItems: FeedItem[] = economyArticles.slice(0, 8).map((article) => ({
+    // 경제 뉴스를 실시간 피드로 사용 (최신 10개)
+    const feedItems: FeedItem[] = economyArticles.slice(0, 10).map((article) => ({
       title: article.title,
       timestamp: article.created_at,
       summary: article.body?.substring(0, 70) + '...' || '요약 없음',
@@ -223,14 +223,14 @@ export default async function Home() {
 
     return (
       <div className="min-h-screen bg-gray-50 text-gray-800">
-        {/* 메인 슬라이더 섹션 */}
-        <section className="bg-white py-8 shadow-sm border-b border-gray-200">
+        {/* 메인 슬라이더 섹션 - 패딩 줄임 */}
+        <section className="bg-white py-6 shadow-sm border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Suspense fallback={<LoadingSkeleton type="slider" />}>
               {slideItems.length > 0 ? (
                 <MainPickSlider items={slideItems} />
               ) : (
-                <div className="p-8 text-center text-gray-500 bg-gray-100 rounded-xl">
+                <div className="p-6 text-center text-gray-500 bg-gray-100 rounded-xl">
                   주요 뉴스를 불러오는 중입니다...
                 </div>
               )}
@@ -238,14 +238,14 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* 메인 콘텐츠 */}
-        <main className="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        {/* 메인 콘텐츠 - 패딩 줄임 */}
+        <main className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* 왼쪽 메인 콘텐츠 영역 */}
-            <div className="lg:col-span-2 space-y-10">
-              {/* 경제 뉴스 섹션 */}
-              <section className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-                <h2 className="text-2xl font-extrabold mb-6 text-gray-900 flex items-center">
+            <div className="lg:col-span-2 space-y-6">
+              {/* 경제 뉴스 섹션 - 패딩 줄임 */}
+              <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                <h2 className="text-xl font-extrabold mb-4 text-gray-900 flex items-center">
                   💰 경제 뉴스
                   <span className="ml-2 text-sm font-normal text-gray-500">
                     (전체 {economyCards.length}개)
@@ -255,16 +255,16 @@ export default async function Home() {
                   {economyCards.length > 0 ? (
                     <SectionCardList cards={economyCards} />
                   ) : (
-                    <div className="p-8 text-center text-gray-500">
+                    <div className="p-6 text-center text-gray-500">
                       경제 뉴스를 불러오는 중입니다...
                     </div>
                   )}
                 </Suspense>
               </section>
 
-              {/* 부동산 뉴스 섹션 */}
-              <section className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-                <h2 className="text-2xl font-extrabold mb-6 text-gray-900 flex items-center">
+              {/* 부동산 뉴스 섹션 - 패딩 줄임 */}
+              <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                <h2 className="text-xl font-extrabold mb-4 text-gray-900 flex items-center">
                   🏠 부동산 뉴스
                   <span className="ml-2 text-sm font-normal text-gray-500">
                     (전체 {realEstateCards.length}개)
@@ -274,16 +274,16 @@ export default async function Home() {
                   {realEstateCards.length > 0 ? (
                     <SectionCardList cards={realEstateCards} />
                   ) : (
-                    <div className="p-8 text-center text-gray-500">
+                    <div className="p-6 text-center text-gray-500">
                       부동산 뉴스를 불러오는 중입니다...
                     </div>
                   )}
                 </Suspense>
               </section>
 
-              {/* 코인 뉴스 섹션 */}
-              <section className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-                <h2 className="text-2xl font-extrabold mb-6 text-gray-900 flex items-center">
+              {/* 코인 뉴스 섹션 - 패딩 줄임 */}
+              <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                <h2 className="text-xl font-extrabold mb-4 text-gray-900 flex items-center">
                   🪙 코인 뉴스
                   <span className="ml-2 text-sm font-normal text-gray-500">
                     (전체 {cryptoCards.length}개)
@@ -293,7 +293,7 @@ export default async function Home() {
                   {cryptoCards.length > 0 ? (
                     <SectionCardList cards={cryptoCards} />
                   ) : (
-                    <div className="p-8 text-center text-gray-500">
+                    <div className="p-6 text-center text-gray-500">
                       코인 뉴스를 불러오는 중입니다...
                     </div>
                   )}
@@ -301,39 +301,39 @@ export default async function Home() {
               </section>
             </div>
 
-            {/* 오른쪽 사이드바 */}
-            <aside className="lg:col-span-1 space-y-10">
-              {/* 랭킹 뉴스 */}
-              <section className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-                <h2 className="text-2xl font-extrabold mb-6 text-gray-900">🏆 랭킹 뉴스</h2>
+            {/* 오른쪽 사이드바 - 패딩 줄임 */}
+            <aside className="lg:col-span-1 space-y-6">
+              {/* 랭킹 뉴스 - 패딩 줄임 */}
+              <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                <h2 className="text-xl font-extrabold mb-4 text-gray-900">🏆 랭킹 뉴스</h2>
                 <Suspense fallback={<LoadingSkeleton type="ranking" />}>
                   {rankingNewsItems.length > 0 ? (
                     <RankingNews ranking={rankingNewsItems} />
                   ) : (
-                    <div className="p-4 text-center text-gray-500">
+                    <div className="p-3 text-center text-gray-500 text-sm">
                       랭킹 뉴스를 불러오는 중입니다...
                     </div>
                   )}
                 </Suspense>
               </section>
 
-              {/* 실시간 피드 */}
-              <section className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-                <h2 className="text-2xl font-extrabold mb-6 text-gray-900">🔥 실시간 피드</h2>
+              {/* 실시간 피드 - 중복 제목 제거, 패딩 줄임 */}
+              <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                <h2 className="text-xl font-extrabold mb-4 text-gray-900">🔥 실시간 피드</h2>
                 <Suspense fallback={<LoadingSkeleton type="feed" />}>
                   {feedItems.length > 0 ? (
                     <RealTimeFeed feed={feedItems} />
                   ) : (
-                    <div className="p-4 text-center text-gray-500">
+                    <div className="p-3 text-center text-gray-500 text-sm">
                       실시간 피드를 불러오는 중입니다...
                     </div>
                   )}
                 </Suspense>
               </section>
 
-              {/* 인기 키워드 */}
-              <section className="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-                <h2 className="text-2xl font-extrabold mb-6 text-gray-900">🔍 인기 키워드</h2>
+              {/* 인기 키워드 - 패딩 줄임 */}
+              <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                <h2 className="text-xl font-extrabold mb-4 text-gray-900">🔍 인기 키워드</h2>
                 <Suspense fallback={<LoadingSkeleton type="keywords" />}>
                   <KeywordTrends trends={keywordTrends} />
                 </Suspense>
