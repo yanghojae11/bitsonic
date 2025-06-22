@@ -1,4 +1,4 @@
-// src/app/layout.tsx - 최적화 버전
+// src/app/layout.tsx - 애드센스 스크립트 추가 버전
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
@@ -119,21 +119,30 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        
         {/* DNS Prefetch 최적화 */}
         <link rel="dns-prefetch" href="//fonts.googleapis.com" />
         <link rel="dns-prefetch" href="//qfqwqvcmvbyxgzpokkla.supabase.co" />
+        <link rel="dns-prefetch" href="//pagead2.googlesyndication.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         
         {/* Favicon 및 아이콘 - ICO 제거 버전 */}
-       <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-       <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="24x24" />
-       <link rel="apple-touch-icon" href="/apple-touch-icon.svg" />
-       <link rel="manifest" href="/manifest.json" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="24x24" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.svg" />
+        <link rel="manifest" href="/manifest.json" />
         
         {/* 성능 최적화 힌트 */}
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
         <meta name="theme-color" content="#1D4ED8" />
         <meta name="color-scheme" content="light dark" />
+        
+        {/* Google AdSense 스크립트 - 사이트 소유권 확인 및 광고 */}
+        <script 
+          async 
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6862976728561053"
+          crossOrigin="anonymous"
+        />
       </head>
       <body className={`${inter.className} antialiased`}>
         <AuthProvider>
