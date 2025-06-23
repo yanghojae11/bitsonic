@@ -85,6 +85,20 @@ export const CATEGORY_CONFIG = {
     borderColor: 'border-orange-200',
     icon: '🪙'
   },
+  policy: {
+    displayName: '📌 정책',
+    shortName: '정책',
+    color: 'bg-red-100 text-red-700',
+    borderColor: 'border-red-200',
+    icon: '📌'
+  },
+  column: {
+    displayName: '📝 칼럼',
+    shortName: '칼럼',
+    color: 'bg-indigo-100 text-indigo-700',
+    borderColor: 'border-indigo-200',
+    icon: '📝'
+  },
   'nate-top10': {
     displayName: '🏆 랭킹 뉴스',
     shortName: '랭킹',
@@ -129,6 +143,8 @@ export default async function Home() {
       economyArticles,
       realEstateArticles,
       cryptoArticles,
+      policyArticles,
+      columnArticles,
       rankingArticles,
     ] = await Promise.all([
       // 메인 슬라이더용 - 모든 소스에서 최신 5개 (슬라이더는 제한 유지)
@@ -147,6 +163,12 @@ export default async function Home() {
       
       // 코인 뉴스 (모든 기사)
       getAllArticlesBySource('bloomingbit'),
+
+      // 정책 뉴스 (모든 기사)
+      getAllArticlesBySource('policy'),
+
+      // 칼럼 뉴스 (모든 기사)
+      getAllArticlesBySource('column'),
       
       // 랭킹 뉴스 (사이드바용이므로 10개로 제한)
       supabase
@@ -208,6 +230,8 @@ export default async function Home() {
       }));
 
     const cryptoCards = convertToCardItems(cryptoArticles);
+    const policyCards = convertToCardItems(policyArticles);
+    const columnCards = convertToCardItems(columnArticles);
     const realEstateCards = convertToCardItems(realEstateArticles);
     const economyCards = convertToCardItems(economyArticles);
 
@@ -243,44 +267,6 @@ export default async function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* 왼쪽 메인 콘텐츠 영역 */}
             <div className="lg:col-span-2 space-y-6">
-              {/* 경제 뉴스 섹션 - 패딩 줄임 */}
-              <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
-                <h2 className="text-xl font-extrabold mb-4 text-gray-900 flex items-center">
-                  💰 경제 뉴스
-                  <span className="ml-2 text-sm font-normal text-gray-500">
-                    (전체 {economyCards.length}개)
-                  </span>
-                </h2>
-                <Suspense fallback={<LoadingSkeleton type="cards" />}>
-                  {economyCards.length > 0 ? (
-                    <SectionCardList cards={economyCards} />
-                  ) : (
-                    <div className="p-6 text-center text-gray-500">
-                      경제 뉴스를 불러오는 중입니다...
-                    </div>
-                  )}
-                </Suspense>
-              </section>
-
-              {/* 부동산 뉴스 섹션 - 패딩 줄임 */}
-              <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
-                <h2 className="text-xl font-extrabold mb-4 text-gray-900 flex items-center">
-                  🏠 부동산 뉴스
-                  <span className="ml-2 text-sm font-normal text-gray-500">
-                    (전체 {realEstateCards.length}개)
-                  </span>
-                </h2>
-                <Suspense fallback={<LoadingSkeleton type="cards" />}>
-                  {realEstateCards.length > 0 ? (
-                    <SectionCardList cards={realEstateCards} />
-                  ) : (
-                    <div className="p-6 text-center text-gray-500">
-                      부동산 뉴스를 불러오는 중입니다...
-                    </div>
-                  )}
-                </Suspense>
-              </section>
-
               {/* 코인 뉴스 섹션 - 패딩 줄임 */}
               <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
                 <h2 className="text-xl font-extrabold mb-4 text-gray-900 flex items-center">
@@ -299,6 +285,83 @@ export default async function Home() {
                   )}
                 </Suspense>
               </section>
+
+              {/* 정책 섹션 */}
+              <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                <h2 className="text-xl font-extrabold mb-4 text-gray-900 flex items-center">
+                  📌 정책
+                  <span className="ml-2 text-sm font-normal text-gray-500">
+                    (전체 {policyCards.length}개)
+                  </span>
+                </h2>
+                <Suspense fallback={<LoadingSkeleton type="cards" />}>
+                  {policyCards.length > 0 ? (
+                    <SectionCardList cards={policyCards} />
+                  ) : (
+                    <div className="p-6 text-center text-gray-500">
+                      정책 뉴스를 불러오는 중입니다...
+                    </div>
+                  )}
+                </Suspense>
+              </section>
+
+              {/* 칼럼 섹션 */}
+              <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                <h2 className="text-xl font-extrabold mb-4 text-gray-900 flex items-center">
+                  📝 칼럼
+                  <span className="ml-2 text-sm font-normal text-gray-500">
+                    (전체 {columnCards.length}개)
+                  </span>
+                </h2>
+                <Suspense fallback={<LoadingSkeleton type="cards" />}>
+                  {columnCards.length > 0 ? (
+                    <SectionCardList cards={columnCards} />
+                  ) : (
+                    <div className="p-6 text-center text-gray-500">
+                      칼럼을 불러오는 중입니다...
+                    </div>
+                  )}
+                </Suspense>
+              </section>
+
+              {/* 하단 경제/부동산 뉴스 - 가로 배열 */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                  <h2 className="text-xl font-extrabold mb-4 text-gray-900 flex items-center">
+                    💰 경제 뉴스
+                    <span className="ml-2 text-sm font-normal text-gray-500">
+                      (전체 {economyCards.length}개)
+                    </span>
+                  </h2>
+                  <Suspense fallback={<LoadingSkeleton type="cards" />}>
+                    {economyCards.length > 0 ? (
+                      <SectionCardList cards={economyCards} />
+                    ) : (
+                      <div className="p-6 text-center text-gray-500">
+                        경제 뉴스를 불러오는 중입니다...
+                      </div>
+                    )}
+                  </Suspense>
+                </section>
+
+                <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                  <h2 className="text-xl font-extrabold mb-4 text-gray-900 flex items-center">
+                    🏠 부동산 뉴스
+                    <span className="ml-2 text-sm font-normal text-gray-500">
+                      (전체 {realEstateCards.length}개)
+                    </span>
+                  </h2>
+                  <Suspense fallback={<LoadingSkeleton type="cards" />}>
+                    {realEstateCards.length > 0 ? (
+                      <SectionCardList cards={realEstateCards} />
+                    ) : (
+                      <div className="p-6 text-center text-gray-500">
+                        부동산 뉴스를 불러오는 중입니다...
+                      </div>
+                    )}
+                  </Suspense>
+                </section>
+              </div>
             </div>
 
             {/* 오른쪽 사이드바 - 패딩 줄임 */}
