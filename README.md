@@ -208,6 +208,36 @@ docker run -p 3000:3000 coin-insight
 - SWR 데이터 페칭
 - 브라우저 캐시 최적화
 
+### PageSpeed Insights 개선 예시
+
+```tsx
+// src/components/OptimizedImage.tsx
+import Image from 'next/image';
+
+export default function OptimizedImage({ src, alt }: { src: string; alt: string }) {
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      width={800}
+      height={450}
+      sizes="(max-width: 768px) 100vw, 800px"
+      className="rounded-lg"
+    />
+  );
+}
+
+// Hero 섹션 우선 로딩
+<Image src="/hero.jpg" alt="hero" fill priority sizes="100vw" />
+
+// 무거운 컴포넌트 동적 로딩
+const RealTimeFeed = dynamic(() => import('./RealTimeFeed'), { ssr: false });
+
+// _document.tsx 예시
+<link rel="preload" href="/globals.css" as="style" onLoad="this.rel='stylesheet'" />
+<script src="/analytics.js" defer />
+```
+
 ## 🧪 테스트
 
 ```bash

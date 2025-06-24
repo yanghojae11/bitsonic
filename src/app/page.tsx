@@ -4,10 +4,11 @@ import { Suspense } from 'react';
 import { supabase } from "@/lib/supabaseClient";
 import MainPickSlider from "@/components/MainPickSlider";
 import RankingNews from "@/components/RankingNews";
-import RealTimeFeed from "@/components/RealTimeFeed";
+import RealTimeFeed from "@/components/RealTimeFeedWrapper";
 import SectionCardList from "@/components/SectionCardList";
 import KeywordTrends from "@/components/KeywordTrends";
 import LoadingSkeleton from "@/components/LoadingSkeleton";
+import HeroSection from "@/components/HeroSection";
 import { SlideItem, RankingItem, FeedItem, CardItem, Article, TrendItem } from "@/types/article";
 
 // ISR 설정 - 백엔드 크롤링 주기에 맞춰 조정
@@ -223,6 +224,8 @@ export default async function Home() {
 
     return (
       <div className="min-h-screen bg-gray-50 text-gray-800">
+        {/* Hero 섹션 */}
+        <HeroSection />
         {/* 메인 슬라이더 섹션 - 패딩 줄임 */}
         <section className="bg-white py-6 shadow-sm border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
