@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import OptimizedImage from './OptimizedImage';
 import Link from 'next/link';
 import type { StaticImageData } from 'next/image';
 
@@ -84,13 +85,13 @@ const SectionCardList: React.FC<SectionCardListProps> = ({ cards }) => {
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (
-                  <Image
-                    src={card.image}
+                  <OptimizedImage
+                    src={typeof card.image === 'string' ? card.image : (card.image as unknown as string)}
                     alt={card.title}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                    priority={index < 8} // 첫 8개만 우선 로딩
+                    priority={index < 8}
                   />
                 )}
                 {/* 호버 오버레이 */}

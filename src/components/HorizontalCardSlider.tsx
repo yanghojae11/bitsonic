@@ -5,6 +5,7 @@ import { Navigation } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import Image from 'next/image';
+import OptimizedImage from './OptimizedImage';
 import Link from 'next/link';
 
 export interface HorizontalCard {
@@ -43,7 +44,7 @@ export default function HorizontalCardSlider({ cards }: HorizontalCardSliderProp
           <Link href={card.url} className="block group h-full">
             <article className="bg-white rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden h-full flex flex-col">
               <div className="relative w-full aspect-[4/3] overflow-hidden">
-                <Image
+                <OptimizedImage
                   src={card.image}
                   alt={card.title}
                   fill

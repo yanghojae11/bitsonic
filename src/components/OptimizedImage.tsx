@@ -25,7 +25,7 @@ export default function OptimizedImage({
   fill = false,
   className,
   priority = false,
-  sizes,
+  sizes = '100vw',
   fallbackSrc = '/placeholder-card.jpg',
 }: OptimizedImageProps) {
   const [imgSrc, setImgSrc] = useState(src || fallbackSrc);
@@ -59,16 +59,17 @@ export default function OptimizedImage({
     onError: handleError,
     priority,
     quality: 85,
+    loading: priority ? 'eager' : 'lazy',
   };
 
   // fill과 width/height를 조건적으로 추가
   if (fill) {
     imageProps.fill = true;
-    imageProps.sizes = sizes;
   } else {
     imageProps.width = width;
     imageProps.height = height;
   }
+  imageProps.sizes = sizes;
 
   return (
     <div className={cn('relative overflow-hidden', className)}>
