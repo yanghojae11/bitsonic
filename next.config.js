@@ -48,6 +48,11 @@ const nextConfig = {
         hostname: 'api.dicebear.com',
         pathname: '/8.x/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'cryptoimages.vercel.app',
+        pathname: '/:path*',
+      },
     ],
     formats: ['image/webp', 'image/avif'],
     minimumCacheTTL: 86400, // 24시간
