@@ -8,9 +8,9 @@ import { Metadata } from 'next';
 import { Suspense } from 'react';
 
 // 컴포넌트
-import ArticleReactionsClient from '@/components/ArticleReactionsClient';
-import CommentsSectionClient from '@/components/CommentsSectionClient';
-import ShareButtonClient from '@/components/ShareButtonClient';
+import ArticleReactionsClient from '@/components/ArticleReactionsClientWrapper';
+import CommentsSectionClient from '@/components/CommentsSectionClientWrapper';
+import ShareButtonClient from '@/components/ShareButtonClientWrapper';
 
 // 메인페이지에서 가져온 카테고리 설정
 import { CATEGORY_CONFIG } from '@/app/page';
