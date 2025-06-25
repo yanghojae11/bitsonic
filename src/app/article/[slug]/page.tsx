@@ -8,7 +8,6 @@ import { Metadata } from 'next';
 import { Suspense } from 'react';
 
 // 컴포넌트
-import ArticleAuthorBox from '@/components/ArticleAuthorBox';
 import ArticleReactionsClient from '@/components/ArticleReactionsClient';
 import CommentsSectionClient from '@/components/CommentsSectionClient';
 import ShareButtonClient from '@/components/ShareButtonClient';
@@ -497,6 +496,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between text-sm text-gray-500 mb-6 gap-4">
                   <div className="flex items-center space-x-4">
+                    {authorProfile?.name && <span>{authorProfile.name}</span>}
                     <time dateTime={article.created_at}>
                       {new Date(article.created_at).toLocaleDateString('ko-KR', {
                         year: 'numeric',
@@ -575,10 +575,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
               {/* 기사 하단 섹션 */}
               <footer className="mt-12 pt-8 border-t border-gray-200 space-y-8">
-                {/* 작성자 박스 - 항상 표시 (랜덤 기자) */}
-                <Suspense fallback={<div className="animate-pulse h-20 bg-gray-200 rounded" />}>
-                  {authorProfile && <ArticleAuthorBox author={authorProfile} />}
-                </Suspense>
 
                 <Suspense fallback={<div className="animate-pulse h-16 bg-gray-200 rounded" />}>
                   <ArticleReactionsClient articleId={article.id} initialReactions={initialReactions} />
