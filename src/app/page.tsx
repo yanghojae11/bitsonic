@@ -6,6 +6,7 @@ import MainPickSlider from "@/components/MainPickSlider";
 import RankingNews from "@/components/RankingNews";
 import RealTimeFeed from "@/components/RealTimeFeed";
 import SectionCardList from "@/components/SectionCardList";
+import HorizontalCardSlider from "@/components/HorizontalCardSlider";
 import KeywordTrends from "@/components/KeywordTrends";
 import LoadingSkeleton from "@/components/LoadingSkeleton";
 import { SlideItem, RankingItem, FeedItem, CardItem, Article, TrendItem } from "@/types/article";
@@ -85,6 +86,20 @@ export const CATEGORY_CONFIG = {
     borderColor: 'border-orange-200',
     icon: '🪙'
   },
+  'policy': {
+    displayName: '📌 정책',
+    shortName: '정책',
+    color: 'bg-red-100 text-red-700',
+    borderColor: 'border-red-200',
+    icon: '📌'
+  },
+  'column': {
+    displayName: '📝 칼럼',
+    shortName: '칼럼',
+    color: 'bg-indigo-100 text-indigo-700',
+    borderColor: 'border-indigo-200',
+    icon: '📝'
+  },
   'nate-top10': {
     displayName: '🏆 랭킹 뉴스',
     shortName: '랭킹',
@@ -129,6 +144,8 @@ export default async function Home() {
       economyArticles,
       realEstateArticles,
       cryptoArticles,
+      policyArticles,
+      columnArticles,
       rankingArticles,
     ] = await Promise.all([
       // 메인 슬라이더용 - 모든 소스에서 최신 5개 (슬라이더는 제한 유지)
@@ -147,7 +164,13 @@ export default async function Home() {
       
       // 코인 뉴스 (모든 기사)
       getAllArticlesBySource('bloomingbit'),
-      
+
+      // 정책 뉴스 (모든 기사)
+      getAllArticlesBySource('policy'),
+
+      // 칼럼 뉴스 (모든 기사)
+      getAllArticlesBySource('column'),
+
       // 랭킹 뉴스 (사이드바용이므로 10개로 제한)
       supabase
         .from('articles')
@@ -210,6 +233,8 @@ export default async function Home() {
     const cryptoCards = convertToCardItems(cryptoArticles);
     const realEstateCards = convertToCardItems(realEstateArticles);
     const economyCards = convertToCardItems(economyArticles);
+    const policyCards = convertToCardItems(policyArticles);
+    const columnCards = convertToCardItems(columnArticles);
 
     // 트렌드 키워드 (실제로는 DB에서 가져올 수 있음)
     const keywordTrends: TrendItem[] = [
@@ -243,45 +268,7 @@ export default async function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* 왼쪽 메인 콘텐츠 영역 */}
             <div className="lg:col-span-2 space-y-6">
-              {/* 경제 뉴스 섹션 - 패딩 줄임 */}
-              <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
-                <h2 className="text-xl font-extrabold mb-4 text-gray-900 flex items-center">
-                  💰 경제 뉴스
-                  <span className="ml-2 text-sm font-normal text-gray-500">
-                    (전체 {economyCards.length}개)
-                  </span>
-                </h2>
-                <Suspense fallback={<LoadingSkeleton type="cards" />}>
-                  {economyCards.length > 0 ? (
-                    <SectionCardList cards={economyCards} />
-                  ) : (
-                    <div className="p-6 text-center text-gray-500">
-                      경제 뉴스를 불러오는 중입니다...
-                    </div>
-                  )}
-                </Suspense>
-              </section>
-
-              {/* 부동산 뉴스 섹션 - 패딩 줄임 */}
-              <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
-                <h2 className="text-xl font-extrabold mb-4 text-gray-900 flex items-center">
-                  🏠 부동산 뉴스
-                  <span className="ml-2 text-sm font-normal text-gray-500">
-                    (전체 {realEstateCards.length}개)
-                  </span>
-                </h2>
-                <Suspense fallback={<LoadingSkeleton type="cards" />}>
-                  {realEstateCards.length > 0 ? (
-                    <SectionCardList cards={realEstateCards} />
-                  ) : (
-                    <div className="p-6 text-center text-gray-500">
-                      부동산 뉴스를 불러오는 중입니다...
-                    </div>
-                  )}
-                </Suspense>
-              </section>
-
-              {/* 코인 뉴스 섹션 - 패딩 줄임 */}
+              {/* 코인 뉴스 섹션 */}
               <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
                 <h2 className="text-xl font-extrabold mb-4 text-gray-900 flex items-center">
                   🪙 코인 뉴스
@@ -295,6 +282,82 @@ export default async function Home() {
                   ) : (
                     <div className="p-6 text-center text-gray-500">
                       코인 뉴스를 불러오는 중입니다...
+                    </div>
+                  )}
+                </Suspense>
+              </section>
+
+              {/* 정책 뉴스 섹션 */}
+              <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                <h2 className="text-xl font-extrabold mb-4 text-gray-900 flex items-center">
+                  📌 정책
+                  <span className="ml-2 text-sm font-normal text-gray-500">
+                    (전체 {policyCards.length}개)
+                  </span>
+                </h2>
+                <Suspense fallback={<LoadingSkeleton type="cards" />}>
+                  {policyCards.length > 0 ? (
+                    <SectionCardList cards={policyCards} />
+                  ) : (
+                    <div className="p-6 text-center text-gray-500">
+                      정책 뉴스를 불러오는 중입니다...
+                    </div>
+                  )}
+                </Suspense>
+              </section>
+
+              {/* 칼럼 뉴스 섹션 */}
+              <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                <h2 className="text-xl font-extrabold mb-4 text-gray-900 flex items-center">
+                  📝 칼럼
+                  <span className="ml-2 text-sm font-normal text-gray-500">
+                    (전체 {columnCards.length}개)
+                  </span>
+                </h2>
+                <Suspense fallback={<LoadingSkeleton type="cards" />}>
+                  {columnCards.length > 0 ? (
+                    <SectionCardList cards={columnCards} />
+                  ) : (
+                    <div className="p-6 text-center text-gray-500">
+                      칼럼 뉴스를 불러오는 중입니다...
+                    </div>
+                  )}
+                </Suspense>
+              </section>
+
+              {/* 경제 뉴스 슬라이더 */}
+              <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                <h2 className="text-xl font-extrabold mb-4 text-gray-900 flex items-center">
+                  💰 경제 뉴스
+                  <span className="ml-2 text-sm font-normal text-gray-500">
+                    (전체 {economyCards.length}개)
+                  </span>
+                </h2>
+                <Suspense fallback={<LoadingSkeleton type="cards" />}>
+                  {economyCards.length > 0 ? (
+                    <HorizontalCardSlider cards={economyCards} />
+                  ) : (
+                    <div className="p-6 text-center text-gray-500">
+                      경제 뉴스를 불러오는 중입니다...
+                    </div>
+                  )}
+                </Suspense>
+              </section>
+
+              {/* 부동산 뉴스 슬라이더 */}
+              <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                <h2 className="text-xl font-extrabold mb-4 text-gray-900 flex items-center">
+                  🏠 부동산 뉴스
+                  <span className="ml-2 text-sm font-normal text-gray-500">
+                    (전체 {realEstateCards.length}개)
+                  </span>
+                </h2>
+                <Suspense fallback={<LoadingSkeleton type="cards" />}>
+                  {realEstateCards.length > 0 ? (
+                    <HorizontalCardSlider cards={realEstateCards} />
+                  ) : (
+                    <div className="p-6 text-center text-gray-500">
+                      부동산 뉴스를 불러오는 중입니다...
                     </div>
                   )}
                 </Suspense>
