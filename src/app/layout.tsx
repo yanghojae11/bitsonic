@@ -5,6 +5,8 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { AuthProvider } from '@/contexts/AuthContext';
+import Script from 'next/script';
+import AdRefresh from '@/components/AdRefresh';
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -137,10 +139,11 @@ export default function RootLayout({
         <meta name="theme-color" content="#1D4ED8" />
         <meta name="color-scheme" content="light dark" />
         
-        {/* Google AdSense 스크립트 - 사이트 소유권 확인 및 광고 */}
-        <script 
-          async 
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6862976728561053"
+        {/* Google AdSense Auto-Ads */}
+        <Script
+          id="google-adsense"
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT}`}
+          strategy="afterInteractive"
           crossOrigin="anonymous"
         />
       </head>
@@ -149,6 +152,7 @@ export default function RootLayout({
           <div className="flex flex-col min-h-screen bg-gray-50">
             <Navbar />
             <main className="flex-1 overflow-x-hidden">
+              <AdRefresh />
               {children}
             </main>
             <Footer />
