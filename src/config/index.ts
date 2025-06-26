@@ -75,6 +75,12 @@ export const SOURCE_CONFIG = {
     color: 'yellow',
     category: 'crypto',
   },
+  exchange: {
+    displayName: '거래소별 사용법',
+    icon: '🏦',
+    color: 'teal',
+    category: 'guide',
+  },
   'nate-top10': {
     displayName: '네이트 랭킹',
     icon: '🔥',

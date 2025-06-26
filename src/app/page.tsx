@@ -100,6 +100,13 @@ export const CATEGORY_CONFIG = {
     borderColor: 'border-indigo-200',
     icon: '📝'
   },
+  'exchange': {
+    displayName: '🏦 거래소별 사용법',
+    shortName: '거래소',
+    color: 'bg-teal-100 text-teal-700',
+    borderColor: 'border-teal-200',
+    icon: '🏦'
+  },
   'nate-top10': {
     displayName: '🏆 랭킹 뉴스',
     shortName: '랭킹',
@@ -146,6 +153,7 @@ export default async function Home() {
       cryptoArticles,
       policyArticles,
       columnArticles,
+      exchangeArticles,
       rankingArticles,
     ] = await Promise.all([
       // 메인 슬라이더용 - 모든 소스에서 최신 5개 (슬라이더는 제한 유지)
@@ -170,6 +178,9 @@ export default async function Home() {
 
       // 칼럼 뉴스 (모든 기사)
       getAllArticlesBySource('column'),
+
+      // 거래소별 사용법 (모든 기사)
+      getAllArticlesBySource('exchange'),
 
       // 랭킹 뉴스 (사이드바용이므로 10개로 제한)
       supabase
@@ -235,6 +246,7 @@ export default async function Home() {
     const economyCards = convertToCardItems(economyArticles);
     const policyCards = convertToCardItems(policyArticles);
     const columnCards = convertToCardItems(columnArticles);
+    const exchangeCards = convertToCardItems(exchangeArticles);
 
     // 트렌드 키워드 (실제로는 DB에서 가져올 수 있음)
     const keywordTrends: TrendItem[] = [
@@ -320,6 +332,25 @@ export default async function Home() {
                   ) : (
                     <div className="p-6 text-center text-gray-500">
                       칼럼 뉴스를 불러오는 중입니다...
+                    </div>
+                  )}
+                </Suspense>
+              </section>
+
+              {/* 거래소별 사용법 섹션 */}
+              <section className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                <h2 className="text-xl font-extrabold mb-4 text-gray-900 flex items-center">
+                  🏦 거래소별 사용법
+                  <span className="ml-2 text-sm font-normal text-gray-500">
+                    (전체 {exchangeCards.length}개)
+                  </span>
+                </h2>
+                <Suspense fallback={<LoadingSkeleton type="cards" />}>
+                  {exchangeCards.length > 0 ? (
+                    <SectionCardList cards={exchangeCards} />
+                  ) : (
+                    <div className="p-6 text-center text-gray-500">
+                      거래소 가이드를 불러오는 중입니다...
                     </div>
                   )}
                 </Suspense>
