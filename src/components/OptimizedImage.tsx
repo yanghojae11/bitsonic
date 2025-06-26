@@ -15,6 +15,11 @@ interface OptimizedImageProps {
   priority?: boolean;
   sizes?: string;
   fallbackSrc?: string;
+  /**
+   * Disable next/image optimization. This is useful when the image domain is
+   * not whitelisted or when optimisation fails on the client side.
+   */
+  unoptimized?: boolean;
 }
 
 export default function OptimizedImage({
@@ -27,6 +32,7 @@ export default function OptimizedImage({
   priority = false,
   sizes = '100vw',
   fallbackSrc = '/placeholder-card.jpg',
+  unoptimized,
 }: OptimizedImageProps) {
   const [imgSrc, setImgSrc] = useState(src || fallbackSrc);
   const [isLoading, setIsLoading] = useState(true);
@@ -70,6 +76,12 @@ export default function OptimizedImage({
     imageProps.height = height;
   }
   imageProps.sizes = sizes;
+
+  // When the image source points to an external domain that might not be
+  // whitelisted, fall back to the browser's default behaviour.
+  if (unoptimized || imgSrc.startsWith('http')) {
+    imageProps.unoptimized = true;
+  }
 
   return (
     <div className={cn('relative overflow-hidden', className)}>
