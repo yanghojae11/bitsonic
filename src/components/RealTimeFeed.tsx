@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import OptimizedImage from './OptimizedImage';
 
 interface FeedItem {
   title: string;
@@ -52,8 +53,8 @@ const RealTimeFeed: React.FC<RealTimeFeedProps> = ({ feed }) => {
           >
             {item.image_url && (
               <div className="relative w-16 h-12 mr-3 rounded-md overflow-hidden flex-shrink-0">
-                <Image
-                  src={item.image_url}
+                <OptimizedImage
+                  src={item.image_url as string}
                   alt={item.title}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-300"

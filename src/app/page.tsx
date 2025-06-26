@@ -2,11 +2,11 @@
 
 import { Suspense } from 'react';
 import { supabase } from "@/lib/supabaseClient";
-import MainPickSlider from "@/components/MainPickSlider";
+import MainPickSlider from "@/components/MainPickSliderWrapper";
 import RankingNews from "@/components/RankingNews";
-import RealTimeFeed from "@/components/RealTimeFeed";
-import SectionCardList from "@/components/SectionCardList";
-import HorizontalCardSlider from "@/components/HorizontalCardSlider";
+import RealTimeFeed from "@/components/RealTimeFeedWrapper";
+import SectionCardList from "@/components/SectionCardListWrapper";
+import HorizontalCardSlider from "@/components/HorizontalCardSliderWrapper";
 import KeywordTrends from "@/components/KeywordTrends";
 import LoadingSkeleton from "@/components/LoadingSkeleton";
 import { SlideItem, RankingItem, FeedItem, CardItem, Article, TrendItem } from "@/types/article";
