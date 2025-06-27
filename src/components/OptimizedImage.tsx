@@ -78,8 +78,13 @@ export default function OptimizedImage({
   imageProps.sizes = sizes;
 
   // When the image source points to an external domain that might not be
-  // whitelisted, fall back to the browser's default behaviour.
-  if (unoptimized || imgSrc.startsWith('http')) {
+  // whitelisted, fall back to the browser's default behaviour. Also bypass
+  // optimisation for images served via the `/supabase-images` proxy route.
+  if (
+    unoptimized ||
+    imgSrc.startsWith('http') ||
+    imgSrc.startsWith('/supabase-images')
+  ) {
     imageProps.unoptimized = true;
   }
 
