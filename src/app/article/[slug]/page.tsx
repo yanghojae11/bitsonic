@@ -436,8 +436,13 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       console.error(`Error fetching comments for article ${article.id}:`, commentsError);
     }
 
+    // 거래소별 사용법 카테고리 여부 확인
+    const isExchangeGuide = article.raw_source === 'exchange';
+
     // 본문 처리
-    const processedBody = article.body?.replace(/\n/g, '<br />') || '';
+    const processedBody = isExchangeGuide
+      ? article.body || ''
+      : article.body?.replace(/\n/g, '<br />') || '';
     const displayImageUrl = getImageUrlForDisplay(article.image_url);
     const sourceName = getSourceDisplayName(article.raw_source, article.source);
     const categoryInfo = getCategoryInfo(article.raw_source);
@@ -535,10 +540,20 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               )}
 
               {/* 기사 본문 */}
-              <div
-                className="prose prose-lg max-w-none text-gray-800 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: processedBody }}
-              />
+              {isExchangeGuide ? (
+                <section>
+                  <h3>거래소별 사용법</h3>
+                  <div
+                    className="prose prose-lg max-w-none text-gray-800 leading-relaxed"
+                    dangerouslySetInnerHTML={{ __html: processedBody }}
+                  />
+                </section>
+              ) : (
+                <div
+                  className="prose prose-lg max-w-none text-gray-800 leading-relaxed"
+                  dangerouslySetInnerHTML={{ __html: processedBody }}
+                />
+              )}
 
               {/* 관련 기사 섹션 */}
               {relatedArticles.length > 0 && (
