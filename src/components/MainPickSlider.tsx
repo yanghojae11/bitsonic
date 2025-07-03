@@ -6,7 +6,7 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
+import OptimizedImage from './OptimizedImage';
 
 // Slide 타입 정의
 export type Slide = {
@@ -59,13 +59,14 @@ export default function MainPickSlider({ items }: MainPickSliderProps) {
                   />
                 ) : (
                   <div className="absolute inset-0">
-                    <Image
+                    <OptimizedImage
                       src={slide.image_url}
                       alt={slide.title}
                       fill
                       className="object-cover"
                       sizes="(max-width: 640px) 100vw, (max-width: 768px) 80vw, 100vw"
                       priority={idx === 0}
+                      unoptimized
                     />
                   </div>
                 )
