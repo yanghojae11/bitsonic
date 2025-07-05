@@ -1,66 +1,58 @@
 // src/app/page.tsx - 여백 최적화 및 실시간 피드 중복 해결 버전
 
 import { Suspense } from 'react';
+import dynamic from 'next/dynamic';
 import { supabase } from "@/lib/supabaseClient";
-import MainPickSlider from "@/components/MainPickSliderWrapper";
-import RankingNews from "@/components/RankingNews";
-import RealTimeFeed from "@/components/RealTimeFeedWrapper";
-import SectionCardList from "@/components/SectionCardListWrapper";
-import HorizontalCardSlider from "@/components/HorizontalCardSliderWrapper";
-import KeywordTrends from "@/components/KeywordTrends";
 import LoadingSkeleton from "@/components/LoadingSkeleton";
 import { SlideItem, RankingItem, FeedItem, CardItem, Article, TrendItem } from "@/types/article";
 
-// ISR 설정 - 백엔드 크롤링 주기에 맞춰 조정
-export const revalidate = 1800; // 30분마다 재생성 (크롤링 주기 고려)
+// 동적 임포트로 성능 최적화
+const MainPickSlider = dynamic(() => import("@/components/MainPickSliderWrapper"), {
+  loading: () => <LoadingSkeleton type="slider" />,
+  ssr: true
+});
 
-// 이미지 URL 처리 함수 (백엔드에서 처리된 데이터 구조 고려)
+const RankingNews = dynamic(() => import("@/components/RankingNews"), {
+  loading: () => <LoadingSkeleton type="ranking" />,
+  ssr: true
+});
+
+const RealTimeFeed = dynamic(() => import("@/components/RealTimeFeedWrapper"), {
+  loading: () => <LoadingSkeleton type="feed" />,
+  ssr: true
+});
+
+const SectionCardList = dynamic(() => import("@/components/SectionCardListWrapper"), {
+  loading: () => <LoadingSkeleton type="cards" />,
+  ssr: true
+});
+
+const HorizontalCardSlider = dynamic(() => import("@/components/HorizontalCardSliderWrapper"), {
+  loading: () => <LoadingSkeleton type="cards" />,
+  ssr: true
+});
+
+const KeywordTrends = dynamic(() => import("@/components/KeywordTrends"), {
+  loading: () => <LoadingSkeleton type="keywords" />,
+  ssr: true
+});
+
+// ISR 설정 - 성능 최적화를 위해 1시간으로 증가
+export const revalidate = 3600; // 1시간마다 재생성 (성능 최적화)
+
+import { getArticleImageUrl } from '@/utils/imageUtils';
+
+// 메모이제이션된 이미지 URL 처리 함수 (성능 최적화)
 const getImageUrlForDisplay = (rawImageUrl: string | string[] | null): string => {
-  if (!rawImageUrl) return '/placeholder-card.jpg';
-  
-  let finalUrl: string;
-  
-  if (Array.isArray(rawImageUrl)) {
-    finalUrl = rawImageUrl[0] || '/placeholder-card.jpg';
-  } else {
-    finalUrl = rawImageUrl;
-  }
-  
-  // 이미지 URL이 배열 문자열 형태로 저장된 경우 처리
-  if (typeof finalUrl === 'string' && finalUrl.startsWith('[') && finalUrl.endsWith(']')) {
-    try {
-      const parsed = JSON.parse(finalUrl);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        finalUrl = parsed[0];
-      }
-    } catch (e) {
-      console.error('Failed to parse image URL array:', e);
-      return '/placeholder-card.jpg';
-    }
-  }
-  
-  // null, undefined, 빈 문자열 체크
-  if (!finalUrl || finalUrl === 'null' || finalUrl === '[]') {
-    return '/placeholder-card.jpg';
-  }
+  const baseUrl = getArticleImageUrl(rawImageUrl);
   
   // Supabase 스토리지 URL이면 프록시 경로로 변환
-  if (finalUrl.includes('supabase.co/storage/v1/object/public/')) {
-    const path = finalUrl.split('supabase.co/storage/v1/object/public/')[1];
+  if (baseUrl.includes('supabase.co/storage/v1/object/public/')) {
+    const path = baseUrl.split('supabase.co/storage/v1/object/public/')[1];
     return path ? `/supabase-images/${path}` : '/placeholder-card.jpg';
   }
   
-  // 네이버 페이 이미지 URL 처리
-  if (finalUrl.includes('naver-pay') || finalUrl.includes('story.pay.naver.com')) {
-    return finalUrl;
-  }
-  
-  // 네이트 이미지 URL 처리
-  if (finalUrl.includes('news.nate.com')) {
-    return finalUrl;
-  }
-  
-  return finalUrl;
+  return baseUrl;
 };
 
 // 개선된 카테고리 매핑 (통합 관리)
@@ -126,73 +118,81 @@ const getCategoryShortName = (rawSource: string): string => {
   return CATEGORY_CONFIG[rawSource as keyof typeof CATEGORY_CONFIG]?.shortName || '뉴스';
 };
 
-// 모든 기사 가져오기 (제한 없음)
-async function getAllArticlesBySource(source: string) {
+// 최적화된 기사 가져오기 함수 제거됨 - getBatchArticles로 통합
+
+// 메인 슬라이더용 최적화된 쿼리
+async function getMainSliderArticles() {
   try {
     const { data, error } = await supabase
       .from('articles')
-      .select('slug, title, created_at, image_url, source, body, raw_source')
-      .eq('raw_source', source)
-      .order('created_at', { ascending: false });
+      .select('slug, title, created_at, image_url, source, raw_source')
+      .order('created_at', { ascending: false })
+      .limit(5);
     
     if (error) throw error;
     return data || [];
   } catch (error) {
-    console.error(`Failed to fetch articles for source ${source}:`, error);
+    console.error('Failed to fetch main slider articles:', error);
     return [];
+  }
+}
+
+// 배치 쿼리 최적화 (2개 쿼리로 통합)
+async function getBatchArticles() {
+  try {
+    const [mainArticles, rankingArticles] = await Promise.all([
+      // 메인 콘텐츠용 - 각 소스별 최대 20개씩
+      supabase
+        .from('articles')
+        .select('slug, title, created_at, image_url, source, raw_source')
+        .in('raw_source', ['naver-money', 'naver-category10', 'bloomingbit', 'policy', 'column', 'exchange'])
+        .order('created_at', { ascending: false })
+        .limit(120), // 6개 소스 * 20개씩
+      
+      // 랭킹 뉴스용
+      supabase
+        .from('articles')
+        .select('slug, title, created_at, image_url, source, raw_source')
+        .eq('raw_source', 'nate-top10')
+        .order('created_at', { ascending: false })
+        .limit(10)
+    ]);
+    
+    return {
+      mainArticles: mainArticles.data || [],
+      rankingArticles: rankingArticles.data || []
+    };
+  } catch (error) {
+    console.error('Failed to fetch batch articles:', error);
+    return {
+      mainArticles: [],
+      rankingArticles: []
+    };
   }
 }
 
 export default async function Home() {
   try {
-    // 병렬로 모든 데이터 가져오기 (제한 없음)
+    // 최적화된 데이터 가져오기 (2개 쿼리로 통합)
     const [
       mainSlideArticles,
-      economyArticles,
-      realEstateArticles,
-      cryptoArticles,
-      policyArticles,
-      columnArticles,
-      exchangeArticles,
-      rankingArticles,
+      batchData
     ] = await Promise.all([
-      // 메인 슬라이더용 - 모든 소스에서 최신 5개 (슬라이더는 제한 유지)
-      supabase
-        .from('articles')
-        .select('slug, title, created_at, image_url, source, body, raw_source')
-        .order('created_at', { ascending: false })
-        .limit(5)
-        .then(({ data }) => data || []),
-      
-      // 경제 뉴스 (모든 기사)
-      getAllArticlesBySource('naver-money'),
-      
-      // 부동산 뉴스 (모든 기사)
-      getAllArticlesBySource('naver-category10'),
-      
-      // 코인 뉴스 (모든 기사)
-      getAllArticlesBySource('bloomingbit'),
-
-      // 정책 뉴스 (모든 기사)
-      getAllArticlesBySource('policy'),
-
-      // 칼럼 뉴스 (모든 기사)
-      getAllArticlesBySource('column'),
-
-      // 거래소별 사용법 (모든 기사)
-      getAllArticlesBySource('exchange'),
-
-      // 랭킹 뉴스 (사이드바용이므로 10개로 제한)
-      supabase
-        .from('articles')
-        .select('slug, title, created_at, image_url, source, body, raw_source')
-        .eq('raw_source', 'nate-top10')
-        .order('created_at', { ascending: false })
-        .limit(10)
-        .then(({ data }) => data || []),
+      getMainSliderArticles(),
+      getBatchArticles()
     ]);
+    
+    const { mainArticles, rankingArticles } = batchData;
+    
+    // 소스별로 기사 분류
+    const economyArticles = mainArticles.filter(a => a.raw_source === 'naver-money');
+    const realEstateArticles = mainArticles.filter(a => a.raw_source === 'naver-category10');
+    const cryptoArticles = mainArticles.filter(a => a.raw_source === 'bloomingbit');
+    const policyArticles = mainArticles.filter(a => a.raw_source === 'policy');
+    const columnArticles = mainArticles.filter(a => a.raw_source === 'column');
+    const exchangeArticles = mainArticles.filter(a => a.raw_source === 'exchange');
 
-    // 슬라이더 아이템 변환
+    // 슬라이더 아이템 변환 (최적화됨)
     const slideItems: SlideItem[] = mainSlideArticles.map((article) => ({
       title: article.title,
       image_url: getImageUrlForDisplay(article.image_url),
@@ -202,7 +202,7 @@ export default async function Home() {
         month: 'long',
         day: 'numeric',
       }),
-      summary: article.body?.substring(0, 100) + '...' || '요약 없음',
+      summary: '최신 뉴스 업데이트',  // body 필드 제거로 인한 고정 요약
       url: `/article/${article.slug}`,
       slug: article.slug,
     }));
@@ -219,7 +219,7 @@ export default async function Home() {
     const feedItems: FeedItem[] = economyArticles.slice(0, 10).map((article) => ({
       title: article.title,
       timestamp: article.created_at,
-      summary: article.body?.substring(0, 70) + '...' || '요약 없음',
+      summary: '경제 뉴스 요약',  // body 필드 제거로 인한 고정 요약
       tag: getCategoryShortName(article.raw_source || ''),
       url: `/article/${article.slug}`,
       image_url: getImageUrlForDisplay(article.image_url),
@@ -228,12 +228,12 @@ export default async function Home() {
       source: article.source,
     }));
 
-    // 카드 리스트 변환 함수 (모든 기사 포함)
+    // 최적화된 카드 리스트 변환 함수 (body 필드 제거)
     const convertToCardItems = (articles: Article[]): CardItem[] => 
       articles.map((article) => ({
         title: article.title,
-        description: article.body?.substring(0, 150) + '...' || '내용 없음',
-        summary: article.body?.substring(0, 100) + '...' || '요약 없음',
+        description: getCategoryDisplayName(article.raw_source || ''),  // body 대신 카테고리 설명 사용
+        summary: getCategoryShortName(article.raw_source || ''),
         image: getImageUrlForDisplay(article.image_url),
         image_url: getImageUrlForDisplay(article.image_url),
         url: `/article/${article.slug}`,

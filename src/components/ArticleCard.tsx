@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { memo } from 'react';
 
 interface ArticleCardProps {
   title: string;
@@ -6,7 +7,8 @@ interface ArticleCardProps {
   url: string;
 }
 
-export default function ArticleCard({ title, summary, url }: ArticleCardProps) {
+// 성능 최적화를 위한 메모이제이션
+const ArticleCard = memo(({ title, summary, url }: ArticleCardProps) => {
   return (
     <div className="bg-white rounded-2xl shadow hover:shadow-lg transition-shadow border border-gray-200 p-6">
       <h3 className="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
@@ -24,4 +26,8 @@ export default function ArticleCard({ title, summary, url }: ArticleCardProps) {
       </Link>
     </div>
   );
-}
+});
+
+ArticleCard.displayName = 'ArticleCard';
+
+export default ArticleCard;

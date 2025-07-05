@@ -8,16 +8,49 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
   
-  // 성능 최적화
+  // 성능 최적화 - 추가 최적화 옵션
   experimental: {
     optimizeCss: true,
     optimizePackageImports: ['lucide-react', 'swiper'],
-    webVitalsAttribution: ['CLS', 'LCP'],
+    webVitalsAttribution: ['CLS', 'LCP', 'FCP', 'FID', 'TTFB'],
+    typedRoutes: true,
+    optimizeServerReact: true,
   },
   
   // 압축 및 최적화
   compress: true,
   poweredByHeader: false,
+  
+  // 번들 최적화
+  webpack: (config, { dev, isServer }) => {
+    // 프로덕션 환경에서만 최적화 적용
+    if (!dev) {
+      config.optimization = {
+        ...config.optimization,
+        moduleIds: 'deterministic',
+        splitChunks: {
+          ...config.optimization.splitChunks,
+          cacheGroups: {
+            ...config.optimization.splitChunks.cacheGroups,
+            vendor: {
+              test: /[\\/]node_modules[\\/]/,
+              name: 'vendors',
+              chunks: 'all',
+              maxSize: 244000, // 244KB
+            },
+            common: {
+              name: 'common',
+              minChunks: 2,
+              chunks: 'all',
+              enforce: true,
+            },
+          },
+        },
+      };
+    }
+    
+    return config;
+  },
   
   // 환경 변수
   env: {
