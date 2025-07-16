@@ -1,7 +1,7 @@
 // src/components/LazyComponent.tsx - 지연 로딩 래퍼
 'use client';
 
-import { useState, useEffect, useRef, ReactNode } from 'react';
+import { useState, useEffect, useRef, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 interface LazyComponentProps {

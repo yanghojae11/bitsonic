@@ -11,10 +11,11 @@ const nextConfig = {
   // 성능 최적화 - 추가 최적화 옵션
   experimental: {
     optimizeCss: true,
-    optimizePackageImports: ['lucide-react', 'swiper'],
+    optimizePackageImports: ['lucide-react', 'swiper', 'react-markdown'],
     webVitalsAttribution: ['CLS', 'LCP', 'FCP', 'FID', 'TTFB'],
     typedRoutes: true,
     optimizeServerReact: true,
+    serverComponentsExternalPackages: ['@supabase/supabase-js'],
   },
   
   // 압축 및 최적화
@@ -37,6 +38,27 @@ const nextConfig = {
               name: 'vendors',
               chunks: 'all',
               maxSize: 244000, // 244KB
+            },
+            lucide: {
+              test: /[\\/]node_modules[\\/]lucide-react[\\/]/,
+              name: 'lucide',
+              chunks: 'all',
+              priority: 10,
+              enforce: true,
+            },
+            supabase: {
+              test: /[\\/]node_modules[\\/]@supabase[\\/]/,
+              name: 'supabase',
+              chunks: 'all',
+              priority: 10,
+              enforce: true,
+            },
+            swiper: {
+              test: /[\\/]node_modules[\\/]swiper[\\/]/,
+              name: 'swiper',
+              chunks: 'all',
+              priority: 10,
+              enforce: true,
             },
             common: {
               name: 'common',

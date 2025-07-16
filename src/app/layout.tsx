@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import { AuthProvider } from '@/contexts/AuthContext';
 import Script from 'next/script';
 import AdRefresh from '@/components/AdRefresh';
+import WebVitalsReporter from '@/components/WebVitalsReporter';
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -143,7 +144,7 @@ export default function RootLayout({
         <Script
           id="google-adsense"
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT}`}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           crossOrigin="anonymous"
         />
       </head>
@@ -153,6 +154,7 @@ export default function RootLayout({
             <Navbar />
             <main className="flex-1 overflow-x-hidden">
               <AdRefresh />
+              <WebVitalsReporter />
               {children}
             </main>
             <Footer />
