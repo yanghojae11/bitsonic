@@ -1,0 +1,12 @@
+[
+  {"name": "upbit", "name_ko": "업비트", "website_url": "https://upbit.com", "faq_source_url": "https://support.upbit.com/hc/ko"},
+  {"name": "bithumb", "name_ko": "빗썸", "website_url": "https://www.bithumb.com", "faq_source_url": "https://www.bithumb.com/customer_support/info_guide"},
+  {"name": "coinone", "name_ko": "코인원", "website_url": "https://coinone.co.kr", "faq_source_url": "https://coinone.co.kr/talk/faq"},
+  {"name": "binance", "name_ko": "바이낸스", "website_url": "https://www.binance.com", "faq_source_url": "https://www.binance.com/ko/support/faq"},
+  {"name": "bybit", "name_ko": "바이비트", "website_url": "https://www.bybit.com", "faq_source_url": "https://www.bybit.com/ko-KR/help-center"},
+  {"name": "gopax", "name_ko": "고팍스", "website_url": "https://www.gopax.co.kr", "faq_source_url": "https://www.gopax.co.kr/faq"},
+  {"name": "korbit", "name_ko": "코빗", "website_url": "https://www.korbit.co.kr", "faq_source_url": "https://www.korbit.co.kr/faq"},
+  {"name": "okx", "name_ko": "OKX", "website_url": "https://www.okx.com", "faq_source_url": "https://www.okx.com/help"},
+  {"name": "gate", "name_ko": "Gate.io", "website_url": "https://www.gate.io", "faq_source_url": "https://www.gate.io/help"},
+  {"name": "mexc", "name_ko": "MEXC", "website_url": "https://www.mexc.com", "faq_source_url": "https://www.mexc.com/support"}
+]

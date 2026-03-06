@@ -1,0 +1,12 @@
+[
+  {"id": "withdrawal", "name": "출금", "emoji": "💸"},
+  {"id": "deposit", "name": "입금", "emoji": "💰"},
+  {"id": "travel-rule", "name": "트래블룰", "emoji": "✈️"},
+  {"id": "fee", "name": "수수료", "emoji": "💵"},
+  {"id": "kyc", "name": "본인인증", "emoji": "🔐"},
+  {"id": "account", "name": "계정", "emoji": "👤"},
+  {"id": "trading", "name": "거래", "emoji": "📊"},
+  {"id": "security", "name": "보안", "emoji": "🛡️"},
+  {"id": "tax", "name": "세금", "emoji": "📋"},
+  {"id": "general", "name": "기타", "emoji": "📌"}
+]
