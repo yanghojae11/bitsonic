@@ -1,0 +1,79 @@
+---
+title: "업비트가 요구하는 강력한 보안, TEE(신뢰된 실행 환경)란?"
+slug: "upbit-tee-security-guide"
+meta_title: "업비트 필수 보안기능 TEE (신뢰된 실행 환경) 개념 가이드"
+meta_description: "업비트 로그인 시 안드로이드 폰에서 TEE 환경이 없다며 차단된 경험이 있으신가요? 코인 해킹을 원천 차단하는 이 스마트폰 내부의 비밀 보안 금고 원리를 쉽게 설명해 드립니다."
+exchange: "upbit"
+category: "security"
+keywords: ["업비트 TEE", "신뢰된 실행 환경", "업비트 보안", "스마트폰 코인 해킹", "TEE 미지원 단말"]
+youtube_urls: []
+source_url: "https://support.upbit.com/hc/ko/articles/11687402353561"
+source_question: "신뢰된 실행 환경 (Trusted Execution Environment)이 뭔가요?"
+ai_model: "antigravity"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-07"
+---
+
+<h2>도입</h2>
+"네 스마트폰이 해커에게 털리더라도, 내 지문과 잔고 정보가 들어있는 '비밀의 방' 만큼은 절대 못 열어보게 하겠다!" 마치 영화 속 최첨단 보안시설 같은 이 개념을 스마트폰 안에 구겨 넣은 것이 바로 **신뢰실행환경, 일명 TEE(Trusted Execution Environment)**입니다. 업비트가 이 TEE 기술이 없는 구형 휴대폰은 얄짤없이 접속을 다 막아버리는 고집을 피우고 있는데요. 도대체 이게 얼마나 대단한 금고길래 이러는지 쉽게 알려드릴게요.
+
+<h2>원인/배경</h2>
+우리가 유튜브를 보고 카톡을 하는 스마트폰의 메인 두뇌(일반 운영체제 영역)는 악성코드 앱 하나만 잘못 깔아도 해커에게 통째로 지휘권이 넘어갈 만큼 취약합니다. 그래서 스마트폰 제조사들은 메인 두뇌와는 아예 물리적으로 섬처럼 고립된 **독립적인 '보안 칩셋(영역)'**을 설계했죠. 이것이 TEE입니다. 내 생체 정보, 지문 기록, 금융 앱의 마스터키 같은 1급 기밀만 이 격리된 철옹성에서 처리하게 만드는 최상위 보안 체계입니다.
+
+<h2>해결 방법</h2>
+업비트 시스템은 회원님의 진짜 자산을 지키기 위해 이 TEE가 어떻게 작동하는지 이해하면 막혀도 덜 억울하실 겁니다.
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>TEE가 방어하는 원리</h3>
+      <p>만약 보이스피싱 앱이 폰에 깔려 해커가 내 화면을 마음대로 조종하더라도, 업비트에 로그인하려고 지문을 대는 순간 그 정보는 오직 <strong>TEE라는 격리된 보안 영역 안에서만 검증</strong>됩니다. 해커의 악성코드는 이 영역에 접속할 권한 자체가 없어 해킹에 실패합니다.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>어떤 폰들이 TEE를 가지고 있나?</h3>
+      <p>애플의 아이폰 시리즈는 iOS 14 버전 이상부터 이 철통같은 환경을 기본 탑재하고 있습니다. 안드로이드 역시 안드로이드 6.0 이후의 대다수 정식 삼성/LG 기기들은 안전한 실행 구역을 갖추어 출시되었습니다.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>루팅/탈옥 단말은 왜 버려질까?</h3>
+      <p>폰을 내 마음대로 개조하겠다고 안드로이드를 '루팅'하거나 아이폰을 '탈옥'시켜버리면 이 <strong>TEE라는 방화벽 벽돌이 인위적으로 부서지게</strong> 됩니다. 업비트는 이렇게 성벽이 무너진 폰으로는 절대 코인 거래를 허락하지 않습니다.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>미지원 단말 확인법</h3>
+      <p>내 폰이 TEE가 없는 구형 폰이라면, 업비트 모바일 앱의 <strong>[더보기] > [앱 버전]</strong> 메뉴 아래에 빨간 글씨로 <strong>'새로운 업비트 로그인 방식 미지원 단말입니다'</strong>라는 살벌한 사형 선고 딱지가 붙어있을 겁니다.</p>
+    </div>
+  </div>
+</div>
+
+<h2>주의사항</h2>
+<div class="alert-box alert-warning">
+  <strong>⚠️ 기기를 교체하는 것 밖엔 답이 없습니다</strong>
+  <p>TEE는 소프트웨어 업데이트만으로 뿅 하고 생겨나는 기능이 아니라 물리적인 칩셋 보안 구조에 가깝습니다. 안타깝지만 너무 옛날 구형 모델이라 이 경고가 떴다면, 업비트를 계속 쓰시기 위해선 그 어떤 우회 방법도 없으며 보안 기능이 짱짱한 **최신 스마트폰으로 폰 자체를 교체**하셔야 합니다.</p>
+</div>
+
+<h2>한눈에 보기</h2>
+<div class="compare-table">
+  <table>
+    <thead><tr><th>상황</th><th>일반 실행 영역 (Rich Execution Environment)</th><th>신뢰된 실행 영역 (TEE)</th></tr></thead>
+    <tbody>
+      <tr><td>주요 역할</td><td>게임, 카톡, 인터넷 등 폰의 거의 모든 일상 작업</td><td><strong>지문 인식, 홍채 파악, 금융결제 보안 키 관리</strong></td></tr>
+      <tr><td>해커의 공격 (악성코드)</td><td>마음만 먹으면 관리자 권한을 빼앗아 침투 가능</td><td><strong>운영체제가 뚫려도 아예 문이 열리지 않는 격리 섬</strong></td></tr>
+      <tr><td>업비트 연동</td><td>일반 화면 UI와 차트를 띄워주는 역할</td><td>인증서 로그인 및 결제 서명을 할 때만 은밀하게 접속</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>마무리</h2>
+구형 폰 유저들에겐 업비트의 이런 강경한 조치가 가혹하게 느껴질 수도 있겠지만, 반대로 생각해 보세요. 이 TEE 검증 시스템 덕분에 보이스피싱 해커들이 대한민국 사람들의 업비트 지갑만큼은 함부로 손대지 못하고 피눈물을 흘리고 있습니다. 내 수억 원이 달린 코인 지갑을 안전하게 호위해 주는 최강의 보디가드라고 든든하게 생각해 주세요!
+
+<a href="/guide/upbit-app-update-guide">폰 버전이 낮아서 앱 업데이트 팝업이 자꾸 뜨시나요? 해결하기</a>
+<a href="/exchange/upbit">업비트 전체 가이드 보기</a>
