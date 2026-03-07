@@ -1,83 +1,79 @@
 ---
-title: "업비트 로그인 방법 및 비밀번호 찾기 안내"
+title: "확 바뀐 업비트 자체 로그인 방법 완벽 가이드"
 slug: "upbit-login-guide"
-meta_title: "업비트 로그인 방법 — 비밀번호 분실·로그인 오류 해결"
-meta_description: "업비트 로그인이 안 된다고요? 비밀번호 찾기, PIN 초기화, 로그인 오류 해결 방법을 정리했어요. 이 방법으로 대부분 해결돼요."
+meta_title: "카카오톡 없는 업비트 자체 로그인 방법(PC, 모바일)"
+meta_description: "이제 업비트에서 카카오 계정 로그인이 제한되고 자체 '업비트 로그인' 시스템이 되었습니다. PIN 번호와 생체인증으로 3초 만에 로그인하는 방법과 PC 연동법을 알려드려요."
 exchange: "upbit"
 category: "account"
-keywords: ["업비트 로그인", "업비트 비밀번호 찾기", "업비트 로그인 오류", "업비트 계정 접속"]
+keywords: ["업비트 로그인", "업비트 자체 로그인", "업비트 PIN 번호", "업비트 PC 로그인"]
 youtube_urls: []
-source_url: "https://upbit.com/service_center/notice"
-source_question: "로그인 방법과 비밀번호 분실 시 어떻게 하나요?"
-ai_model: "claude-sonnet-4-6"
-ai_prompt_version: "v2.0"
-published_at: "2026-03-06"
+source_url: "https://support.upbit.com/hc/ko/articles/11661139877913"
+source_question: "업비트 로그인 알아보기"
+ai_model: "antigravity"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-07"
 ---
 
-<article>
-  <h2>업비트 로그인이 갑자기 안 돼서 당황하셨죠?</h2>
-  <p>오랜만에 업비트 켰더니 비밀번호가 기억이 안 나거나, 로그인 오류가 뜨면 당황스럽죠. 저도 한 번 비밀번호를 잊어버려서 힘들었는데요, 절차대로 따라가면 생각보다 쉽게 해결돼요. 상황별로 정리해드릴게요.</p>
+<h2>도입</h2>
+오랫동안 코인판을 떠나 생업에 집중하시다가 문득 비트코인 가격이 올랐길래 업비트를 켰더니, 예전에 늘 쓰던 '카카오계정으로 로그인' 버튼이 사라져서 적잖이 당황하셨죠? 서버 장애나 카카오톡 먹통 사태가 터질 때마다 코인을 못 파는 치명적인 사고를 막기 위해, 업비트가 카카오와 결별하고 <strong>독자적인 '업비트 전용 로그인' 시스템</strong>을 만들었거든요. 처음에 딱 한 번만 세팅해 두면 요즘 대세인 생체인식으로 이전보다 훨씬 빠르고 안전하게 코인 거래를 시작할 수 있습니다.
 
-  <h2>로그인이 안 되는 주요 원인</h2>
-  <p>로그인 실패의 주요 원인은 비밀번호 오입력, 이메일 주소 착각, 계정 잠김(연속 오류), 앱 버전 오류 등이에요. 우선 어떤 경우인지 파악하고 그에 맞는 방법으로 해결해야 해요.</p>
+<h2>원인/배경</h2>
+2022년 말부터 신규 가입과 로그인은 오직 업비트 모바일 앱에서 세팅한 PIN 비밀번호(6자리 숫자) 방식을 통해서만 가능해졌습니다. 소셜 아이디(카카오, 애플)에 의존도를 낮추고 자체 보안 허브를 구축한 것이죠. 스마트폰 <strong>모바일 앱이 일종의 강력한 '보안 열쇠' 역할</strong>을 하기 때문에, PC에서 로그인할 때도 반드시 내 폰의 업비트 앱을 꺼내서 인증을 거쳐야만 모니터 화면이 열립니다.
 
-  <div class="alert-box alert-warning">
-    <strong>⚠️ 주의</strong>
-    <p>비밀번호를 여러 번 틀리면 계정이 일시 잠길 수 있어요. 잠긴 경우엔 일정 시간 후 다시 시도하거나 고객센터에 문의해야 해요. 타인에게 로그인 정보를 알려주지 마세요.</p>
-  </div>
+<h2>해결 방법</h2>
+아직 세팅하지 않으셨다면 이 순서대로 새로운 열쇠를 만들어주세요.
 
-  <h2>로그인 및 비밀번호 찾기 방법</h2>
-  <div class="step-cards">
-    <div class="step-card">
-      <div class="step-number">1</div>
-      <div class="step-content">
-        <h3>일반 로그인</h3>
-        <p>업비트 앱 실행 후 가입한 이메일과 비밀번호를 입력해요. 생체인증(지문/Face ID)이 설정돼 있다면 해당 방법으로도 로그인할 수 있어요.</p>
-      </div>
-    </div>
-    <div class="step-card">
-      <div class="step-number">2</div>
-      <div class="step-content">
-        <h3>비밀번호 찾기</h3>
-        <p>로그인 화면에서 '비밀번호 찾기'를 눌러요. 가입 이메일로 재설정 링크가 발송돼요. 스팸함도 확인하세요.</p>
-      </div>
-    </div>
-    <div class="step-card">
-      <div class="step-number">3</div>
-      <div class="step-content">
-        <h3>이메일 접근 불가 시</h3>
-        <p>가입 이메일에 접근할 수 없다면 고객센터(1670-0778)에 직접 문의해야 해요. 본인확인 절차가 필요해요.</p>
-      </div>
-    </div>
-    <div class="step-card">
-      <div class="step-number">4</div>
-      <div class="step-content">
-        <h3>앱 오류 시 해결법</h3>
-        <p>앱을 완전히 종료하고 다시 실행해보세요. 그래도 안 되면 앱 삭제 후 최신 버전 재설치를 시도해보세요. 계정 정보는 유지돼요.</p>
-      </div>
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>폰에서 업비트 앱 실행</h3>
+      <p>먼저 모바일 스마트폰에서 업비트 앱을 영문도 모른 채 켜시면 배너에 '업비트 로그인 시작하기'가 보입니다. 폰 <strong>OS와 앱이 모두 최신 버전</strong>이어야 오류가 안 납니다. (안드 6.0 / iOS 14 이상 필수)</p>
     </div>
   </div>
-
-  <div class="alert-box alert-tip">
-    <strong>💡 꿀팁</strong>
-    <p>비밀번호는 정기적으로 바꾸고 어딘가에 안전하게 기록해두세요. 생체인증을 설정해두면 로그인이 훨씬 편하고 비밀번호를 잊을 걱정도 줄어요. 앱 자동 로그인 설정도 활용해보세요.</p>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>명의자 휴대폰 본인 인증</h3>
+      <p>가장 먼저 내가 이 폰의 주인이 맞는지 통신사 문자를 통한 휴대폰 본인인증(PASS 등)을 1회 진행합니다. 타인 명의 폰으로는 절대 코인을 할 수 없어요.</p>
+    </div>
   </div>
-
-  <h2>한눈에 보기 — 로그인 문제 해결 방법</h2>
-  <div class="compare-table">
-    <table>
-      <thead><tr><th>문제 상황</th><th>해결 방법</th></tr></thead>
-      <tbody>
-        <tr><td>비밀번호 분실</td><td>앱에서 '비밀번호 찾기' 클릭</td></tr>
-        <tr><td>이메일 분실</td><td>고객센터 본인확인 후 처리</td></tr>
-        <tr><td>계정 잠김</td><td>일정 시간 후 재시도 또는 고객센터</td></tr>
-        <tr><td>앱 오류</td><td>앱 재시작 또는 재설치</td></tr>
-      </tbody>
-    </table>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>은행 계좌 1원 입금 확인</h3>
+      <p>금융 범죄를 막기 위해 내가 자주 쓰는 은행 계좌를 입력하면, 업비트가 1원을 쏴줍니다. 내 은행 앱에 들어가서 <strong>입금자명 뒤에 적힌 3자리 숫자</strong>를 확인해 업비트에 입력하세요.</p>
+    </div>
   </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>PIN 번호 6자리 영구 세팅</h3>
+      <p>앞으로 평생 쓸 <strong>PIN 비밀번호 6자리</strong>를 머릿속에 외우고 입력합니다. 이때, 귀찮음을 덜어줄 지문이나 페이스아이디 같은 <strong>생체인증</strong> 옵션 버튼도 꼭 활성화시켜주세요!</p>
+    </div>
+  </div>
+</div>
 
-  <p>로그인 문제는 대부분 비밀번호 재설정으로 해결돼요. 이메일을 꼭 기억해두세요!</p>
+<h2>주의사항</h2>
+<div class="alert-box alert-warning">
+  <strong>⚠️ PC에서 들어갈 때 (QR코드 로그인 필수)</strong>
+  <p>컴퓨터 큰 화면으로 차트를 보려면 PC 웹페이지 로그인 창을 띄워야 하죠? PC 화면에 뜨는 네모난 <strong>QR코드</strong>를 보고, 내 스마트폰 업비트 앱 우측 상단 톱니바퀴 근처에 있는 <strong>[QR 스캐너 아이콘 📷]</strong>을 눌러 카메라로 그 코드를 쓱 찍어주면 PC 화면이 마법처럼 뚫립니다. (폰이 보안 열쇠라는 뜻입니다!)</p>
+</div>
 
-  <p>👉 <a href="/guide/upbit-pin-biometric-guide">업비트 PIN·생체인증 설정으로 더 편하게 로그인하기</a></p>
-  <p>👉 <a href="/exchange/upbit">업비트 전체 가이드 보기</a></p>
-</article>
+<h2>한눈에 보기</h2>
+<div class="compare-table">
+  <table>
+    <thead><tr><th>구분</th><th>과거 구형 방식</th><th>현재 '업비트 로그인'</th></tr></thead>
+    <tbody>
+      <tr><td>기본 도구</td><td>카카오톡 연동 동의 창 아이디 비밀번호 텍스트 입력</td><td>스마트폰에서 PIN 번호 누르기 직관적이고 빠름</td></tr>
+      <tr><td>장점</td><td>국민 메신저라 접근성은 좋았으나 종종 먹통 오류 남</td><td>카카오 서버가 터져도 내 폰만 멀쩡하면 언제든 코인 거래 쾌속 진입</td></tr>
+      <tr><td>보안 강점</td><td>카카오 아이디 털리면 뚫릴 위험</td><td>폰 명의, 계좌 점유, PIN, 생체의 최고 수준 입체 다중 철통 방어</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>마무리</h2>
+처음 은행 계좌 인증과 PIN 번호 세팅하는 3분 과정만 약간 귀찮을 뿐, 한 번 생체 등록을 해두면 이제 로그인할 때마다 화면을 쳐다보거나 지문만 대면 1초 만에 앱이 열리는 신세계를 맛보실 수 있습니다. 더 안전해진 전용 열쇠로 성공 투자의 문을 여세요!
+
+<a href="/guide/upbit-kakao-auth-failed-guide">로그인 과정에서 알림톡 수신이 안 되어 막혔을 때 대처법</a>
+<a href="/exchange/upbit">업비트 전체 가이드 보기</a>
