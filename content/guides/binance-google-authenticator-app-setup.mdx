@@ -1,0 +1,85 @@
+---
+title: "바이낸스 앱 Google OTP(Authenticator) 2FA 설정 방법"
+slug: "binance-google-authenticator-app-setup"
+meta_title: "바이낸스 앱 구글 OTP 2FA 설정 가이드 2026"
+meta_description: "바이낸스 앱(모바일)에서 Google Authenticator로 2FA를 설정하는 방법을 단계별로 안내해요."
+exchange: "binance"
+category: "security"
+keywords: ["바이낸스 앱 구글 OTP", "바이낸스 모바일 2FA", "바이낸스 앱 Google Authenticator", "바이낸스 앱 이중인증 설정"]
+youtube_urls: []
+source_url: "https://www.binance.com/ko/support/faq/f3b1adaed1c846bbbba0f3650ad23e45"
+source_question: "How to Enable Google Authenticator for 2FA on the Binance App?"
+ai_model: "claude-code"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>바이낸스 앱에서도 Google OTP를 쉽게 설정할 수 있어요</h2>
+
+<p>바이낸스 앱에서 Google Authenticator(구글 OTP)로 2FA를 설정하는 건 생각보다 쉬워요. 앱에서 직접 QR코드를 스캔하거나 코드를 입력하면 돼요. 2FA를 설정하면 비밀번호가 유출되더라도 계정을 지킬 수 있어요. 한 번 설정해두면 오래 쓸 수 있으니까요.</p>
+
+<h2>바이낸스 앱에서 Google Authenticator 2FA 설정 방법</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>Google Authenticator 앱 설치</h3>
+      <p>구글 OTP를 사용하려면 먼저 스마트폰에 Google Authenticator를 설치해야 해요. App Store 또는 Google Play에서 공식 앱을 설치해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>바이낸스 앱 보안 설정 접속</h3>
+      <p>[계정(Account)] → [보안(Security)] → [2단계 인증 관리] → [Authenticator App]으로 이동해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>Google Authenticator에 바이낸스 계정 추가</h3>
+      <p>Google Authenticator 앱에서 [+] → [QR코드 스캔] 또는 [설정 키 입력]을 선택해요. 바이낸스 앱에 표시된 QR코드를 스캔해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>6자리 OTP 코드 입력</h3>
+      <p>Google Authenticator에서 생성된 6자리 코드를 바이낸스 앱에 입력해요. 30초 내로 입력해야 해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>활성화 완료 및 확인</h3>
+      <p>입력 후 2FA가 활성화돼요. 다음 로그인부터 비밀번호 외에 구글 OTP 코드도 입력해야 해요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ 비밀 키를 캡처하거나 적어두세요</strong>
+  <p>QR코드 아래 또는 옵션으로 표시되는 비밀 키(Secret Key)를 반드시 안전하게 보관하세요. 폰을 잃어버리거나 앱을 재설치할 때 이 키로 OTP를 복구할 수 있어요.</p>
+</div>
+
+<h2>설정 방법 선택 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>설정 방법</th><th>장점</th><th>주의사항</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>QR코드 스캔</td><td>빠르고 오입력 없음</td><td>QR코드가 선명해야 함</td></tr>
+      <tr><td>설정 키 직접 입력</td><td>QR코드 인식 불가 시 대안</td><td>32자리 키 정확히 입력 필요</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — OTP 시간 동기화를 확인하세요</strong>
+  <p>Google OTP 코드가 계속 오류라면 스마트폰의 시간이 맞지 않아서일 수 있어요. Google Authenticator 설정에서 '시간 보정' 옵션을 실행하거나, 스마트폰 설정에서 날짜·시간을 자동으로 설정해두세요.</p>
+</div>
+
+<p>구글 OTP 코드가 계속 오류라면 <a href="/guide/binance-google-authenticator-code-error">바이낸스 Google OTP 코드 오류 해결 방법</a>을 참고하세요. 더 많은 바이낸스 보안 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

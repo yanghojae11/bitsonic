@@ -2,6 +2,35 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Content Writing Rules (ALWAYS FOLLOW)
+
+When creating or editing ANY guide in `content/guides/`:
+
+1. **Read first**: Always read `context/seomachine/brand-voice.md` and `context/seomachine/seo-guidelines.md` before writing
+2. **100% Korean**: All body content must be in Korean (한국어). No English sentences.
+3. **Friendly tone**: Use ~해요, ~거든요, ~했더라고요 — like a knowledgeable friend, not a corporate FAQ
+4. **Bilingual technical terms**: 패스키(Passkey), 트래블룰(Travel Rule), 얼굴 인증(Face Verification)
+5. **Required HTML elements** (all three must appear in every guide):
+   - `<div class="step-cards">` with `<div class="step-card">` items
+   - `<div class="compare-table"><table>` comparison table
+   - `<div class="alert-box alert-warning">` and `<div class="alert-box alert-tip">`
+6. **Internal links**: Minimum 2 internal links per guide
+7. **Minimum length**: 1,800 characters body content
+8. **Unique titles**: Each guide must have a completely unique title
+
+### Content Writing Method
+- **Do NOT use Python scripts** to generate guide content
+- **Claude Code writes each guide directly**, one by one
+- Use `content/guides/upbit-travel-rule-guide-2026.mdx` as quality reference
+- Write in batches of 10, verify build, then continue
+
+### SEO Tools Location
+- `context/seomachine/brand-voice.md` — tone and voice guidelines
+- `context/seomachine/seo-guidelines.md` — structure and SEO rules
+- `context/seomachine/` — all SEO reference files
+
+
+
 ## Development Commands
 
 ### Core Development
