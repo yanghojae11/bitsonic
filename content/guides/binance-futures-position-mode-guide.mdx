@@ -1,0 +1,87 @@
+---
+title: "바이낸스 선물 헤지 모드 vs 단방향 모드 설정 방법"
+slug: "binance-futures-position-mode-guide"
+meta_title: "바이낸스 선물 헤지 모드 단방향 모드 설정 2026"
+meta_description: "바이낸스 선물 거래에서 헤지 모드(Hedge Mode)와 단방향 모드(One-Way Mode)의 차이와 설정 방법을 안내해요."
+exchange: "binance"
+category: "trading"
+keywords: ["바이낸스 선물 헤지 모드", "바이낸스 One-Way Mode", "바이낸스 Hedge Mode", "바이낸스 선물 포지션 모드"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/what-is-position-mode-and-how-to-change-it-360038095812"
+source_question: "What is Position Mode and How to Change It"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>롱과 숏을 동시에 열려면 헤지 모드를 사용해요</h2>
+
+<p>바이낸스 선물에는 두 가지 포지션 모드가 있어요. 단방향 모드(One-Way Mode)는 한 번에 하나의 방향(롱 또는 숏)만 열 수 있고, 헤지 모드(Hedge Mode)는 같은 거래쌍에서 롱과 숏을 동시에 열 수 있어요. 대부분의 초보자는 단방향 모드로 시작하고, 헤징 전략이 필요할 때 헤지 모드로 전환해요.</p>
+
+<h2>포지션 모드 설정 단계별 방법</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>설정 메뉴 접근</h3>
+      <p>바이낸스 선물 거래 화면에서 우측 상단 [설정(⚙️)] 아이콘을 탭해요. 또는 [포지션(Position)] 탭 → [포지션 모드(Position Mode)]를 선택해요. 현재 설정된 모드(단방향/헤지)가 표시돼요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>모드 전환</h3>
+      <p>[단방향 모드(One-Way)] 또는 [헤지 모드(Hedge)]를 선택해요. 모드를 전환하려면 현재 열린 포지션과 미체결 주문이 모두 없어야 해요. 포지션이 있다면 먼저 모두 청산해야 전환이 가능해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>헤지 모드에서 주문 방법</h3>
+      <p>헤지 모드에서는 주문 시 [롱 개시(Open Long)] / [숏 개시(Open Short)] / [롱 청산(Close Long)] / [숏 청산(Close Short)]을 각각 선택해요. 실수로 반대 방향을 선택하면 기존 포지션이 청산되지 않고 새 포지션이 추가돼요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>헤지 모드 활용 예시</h3>
+      <p>BTC 롱 포지션을 보유 중일 때 단기 하락이 예상되면 숏을 추가로 열어 손실을 헤지할 수 있어요. 이벤트(FOMC 등) 전후 양방향 변동성 플레이에도 활용돼요. 다만 양쪽 포지션에 펀딩비가 각각 부과돼 비용이 두 배로 발생할 수 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>포지션별 TP/SL 설정</h3>
+      <p>헤지 모드에서는 롱 포지션과 숏 포지션 각각에 TP/SL을 별도로 설정할 수 있어요. [포지션] 탭에서 각 포지션을 탭해 개별 TP/SL을 추가해요. 단방향 모드보다 세밀한 리스크 관리가 가능해요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ 헤지 모드는 비용이 두 배로 발생해요</strong>
+  <p>롱과 숏을 동시에 보유하면 각 포지션에 펀딩비가 별도 적용돼요. 예를 들어 BTC 롱 100 USDT + 숏 100 USDT를 동시에 열면 두 포지션 모두 펀딩비 대상이에요. 또한 양방향으로 열린 포지션은 실질적으로 서로 상쇄되므로, 단순 헤징 목적이라면 포지션 규모 축소가 더 효율적일 수 있어요.</p>
+</div>
+
+<h2>포지션 모드 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>항목</th><th>단방향 모드</th><th>헤지 모드</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>동시 롱+숏</td><td>불가</td><td>가능</td></tr>
+      <tr><td>사용 편의성</td><td>쉬움</td><td>복잡</td></tr>
+      <tr><td>펀딩비</td><td>단일</td><td>양방향 모두 부과</td></tr>
+      <tr><td>추천 대상</td><td>초보~중급</td><td>고급, 헤지 전략</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 처음에는 단방향 모드로 시작해요</strong>
+  <p>헤지 모드는 전략이 명확할 때만 사용하세요. 단방향 모드에서 포지션 규모를 줄이는 것이 헤지 모드에서 반대 포지션을 여는 것보다 비용 효율적인 경우가 많아요. 헤지 모드를 처음 사용한다면 소액으로 구조를 이해한 후 본격 활용하세요.</p>
+</div>
+
+<p>선물 TP/SL 설정이 궁금하다면 <a href="/guide/binance-futures-tp-sl-guide">바이낸스 선물 TP/SL 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

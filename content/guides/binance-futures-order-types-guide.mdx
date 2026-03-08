@@ -1,0 +1,88 @@
+---
+title: "바이낸스 선물 주문 유형 완전 정리"
+slug: "binance-futures-order-types-guide"
+meta_title: "바이낸스 선물 주문 유형 지정가 시장가 조건부 2026"
+meta_description: "바이낸스 선물 거래에서 사용할 수 있는 지정가, 시장가, 스탑 마켓, 스탑 리밋, 트레일링 스탑 등 모든 주문 유형을 정리해요."
+exchange: "binance"
+category: "trading"
+keywords: ["바이낸스 선물 주문", "바이낸스 선물 지정가", "바이낸스 Stop Limit", "바이낸스 선물 주문 유형"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/order-types-for-binance-futures-360033525312"
+source_question: "Order Types for Binance Futures"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>선물 주문 유형을 알면 더 정교한 전략이 가능해요</h2>
+
+<p>바이낸스 선물은 일반 시장가·지정가 외에도 조건부 주문(Stop Market, Stop Limit), 트레일링 스탑, 시간 조건(GTT, IOC, FOK) 등 다양한 주문 유형을 지원해요. 각 주문 유형의 특성을 이해하면 목표가 진입, 손절, 이익 실현을 자동화해 감정적 판단을 줄이고 리스크를 체계적으로 관리할 수 있어요.</p>
+
+<h2>선물 주문 유형별 단계별 사용 방법</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>시장가 주문 (Market Order)</h3>
+      <p>현재 최우선 호가로 즉시 체결되는 주문이에요. 빠른 진입·청산이 필요할 때 사용해요. 슬리피지가 발생할 수 있고 Taker 수수료(0.05%)가 적용돼요. 급격한 가격 변동 시 예상보다 불리한 가격에 체결될 수 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>지정가 주문 (Limit Order)</h3>
+      <p>내가 지정한 가격 이하(매수) 또는 이상(매도)에서만 체결되는 주문이에요. Maker 수수료(0.02%)가 적용돼 더 저렴해요. 목표 진입가에 미리 주문을 걸어두고 기다릴 때 유용해요. 가격이 도달하지 않으면 미체결 상태로 남아요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>스탑 마켓 / 스탑 리밋 주문</h3>
+      <p>스탑 가격 도달 시 시장가(Stop Market) 또는 지정가(Stop Limit)로 주문이 실행돼요. 손절(SL) 설정에 주로 사용해요. Stop Market은 즉시 체결되지만 슬리피지가 있고, Stop Limit은 지정가로 더 정확하지만 급락 시 체결이 안 될 수 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>트레일링 스탑 주문</h3>
+      <p>가격이 내 방향으로 움직이면 스탑가도 따라 올라가(롱 기준), 반대로 돌아서면 스탑가에서 청산되는 동적 손절 주문이에요. 수익을 보호하면서 추세를 끝까지 따라갈 때 유용해요. 콜백 비율(예: 1%)로 스탑 이격 거리를 설정해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>시간 조건 설정 (GTC / GTD / IOC / FOK)</h3>
+      <p>GTC(취소 전까지 유효), GTD(지정 날짜까지), IOC(즉시 체결 가능 부분만, 나머지 취소), FOK(전량 즉시 체결 또는 전량 취소) 중 선택해요. 일반적으로 GTC가 기본이고, 대량 주문이나 단기 전략에서 IOC·FOK를 사용해요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ Stop Limit은 급락 시 체결되지 않을 수 있어요</strong>
+  <p>Stop Limit 주문은 스탑 가격에 도달하면 지정가 주문이 생성되지만, 시장이 너무 빠르게 움직이면 지정가 아래로 갭다운돼 체결이 안 될 수 있어요. 급락 시 확실한 손절이 필요하다면 Stop Market 주문이 더 안전해요. 다만 슬리피지가 발생한다는 점을 감안하세요.</p>
+</div>
+
+<h2>선물 주문 유형 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>주문 유형</th><th>체결 확실성</th><th>수수료</th><th>주요 용도</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>시장가</td><td>높음</td><td>Taker (0.05%)</td><td>즉시 진입·청산</td></tr>
+      <tr><td>지정가</td><td>조건부</td><td>Maker (0.02%)</td><td>목표가 진입</td></tr>
+      <tr><td>스탑 마켓</td><td>높음</td><td>Taker</td><td>급락 손절</td></tr>
+      <tr><td>스탑 리밋</td><td>조건부</td><td>Maker</td><td>정밀 손절</td></tr>
+      <tr><td>트레일링 스탑</td><td>조건부</td><td>Taker</td><td>추세 수익 보호</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 진입은 지정가, 손절은 스탑 마켓을 조합해요</strong>
+  <p>진입 주문은 지정가(Maker 수수료, 원하는 가격에 체결)로 하고, 손절 주문은 스탑 마켓(확실한 체결)으로 조합하면 수수료와 체결 안정성을 모두 잡을 수 있어요. 이익 실현은 지정가로 미리 걸어두고, 시장이 목표가에 도달하면 자동 청산되도록 설정하는 게 가장 효율적이에요.</p>
+</div>
+
+<p>선물 TP/SL 설정이 궁금하다면 <a href="/guide/binance-futures-tp-sl-guide">바이낸스 선물 TP/SL 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

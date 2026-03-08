@@ -1,0 +1,87 @@
+---
+title: "바이낸스 옵션 거래 입문 가이드"
+slug: "binance-options-intro-guide"
+meta_title: "바이낸스 옵션 거래 방법 입문 2026"
+meta_description: "바이낸스 유럽형 옵션 거래의 기본 개념과 콜·풋 옵션 매수 방법을 안내해요. 리스크 제한 레버리지 전략으로 활용해요."
+exchange: "binance"
+category: "trading"
+keywords: ["바이낸스 옵션", "바이낸스 Options", "바이낸스 콜옵션", "바이낸스 풋옵션"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/introduction-to-binance-options-360042068132"
+source_question: "Introduction to Binance Options"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>옵션으로 리스크를 제한하면서 레버리지 효과를 낼 수 있어요</h2>
+
+<p>바이낸스 옵션은 특정 날짜에 특정 가격으로 코인을 사거나 팔 수 있는 권리를 거래하는 파생상품이에요. 콜(Call) 옵션은 상승에 베팅할 때, 풋(Put) 옵션은 하락에 베팅할 때 사용해요. 옵션 매수자는 최대 손실이 프리미엄(옵션 가격)으로 제한되고, 선물과 달리 청산이 없어요. 고급 파생상품으로 개념 이해 후 소액부터 시작하세요.</p>
+
+<h2>바이낸스 옵션 거래 단계별 방법</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>옵션 거래 접근</h3>
+      <p>바이낸스 앱/웹 [파생상품(Derivatives)] → [옵션(Options)]으로 이동해요. BTC, ETH 유럽형 옵션을 거래할 수 있어요. 처음 접근 시 위험 고지서에 동의하고 선물 계좌가 개설되어 있어야 해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>콜/풋, 만기일, 행사가 선택</h3>
+      <p>상승 예상 → [콜(Call)], 하락 예상 → [풋(Put)]을 선택해요. 만기일(1일~분기)과 행사가(Strike Price)를 선택해요. 내가격(ITM), 등가격(ATM), 외가격(OTM) 중 리스크와 프리미엄 비용을 고려해 행사가를 선택해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>프리미엄 확인 및 주문</h3>
+      <p>선택한 옵션의 프리미엄(가격), 내재 변동성(IV), 델타·감마·세타(그릭스)를 확인해요. 수량(계약 수)을 입력하고 [매수(Buy)]를 누르면 선물 지갑에서 프리미엄이 차감돼요. 이 프리미엄이 최대 손실액이에요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>포지션 모니터링</h3>
+      <p>[포지션(Positions)]에서 현재 옵션 포지션의 현재 가치, 손익(PnL), 잔여 시간을 확인해요. 옵션 가치는 기초자산 가격 변동, 시간 감소(Theta), 내재 변동성 변화에 따라 변해요. 만기 전 매도로 조기 청산도 가능해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>만기 처리</h3>
+      <p>유럽형 옵션은 만기일에만 행사 가능해요. 만기 시 내가격(ITM) 상태면 수익이 선물 지갑으로 자동 정산돼요. 외가격(OTM) 상태면 프리미엄 전액 손실로 만료돼요. 만기 전 포지션을 매도해 잔여 시간 가치를 회수하는 것도 좋은 전략이에요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ 옵션 매도(Selling)는 무제한 손실이 발생할 수 있어요</strong>
+  <p>옵션 매수자(Buyer)는 최대 손실이 프리미엄으로 제한되지만, 옵션 매도자(Seller)는 이론적으로 무제한 손실이 발생할 수 있어요. 바이낸스 옵션은 매도 포지션도 가능하지만, 초보자는 반드시 매수(Buy)만 거래하는 것을 강력히 권장해요.</p>
+</div>
+
+<h2>콜 vs 풋 옵션 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>구분</th><th>콜(Call) 옵션</th><th>풋(Put) 옵션</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>방향 예측</td><td>상승</td><td>하락</td></tr>
+      <tr><td>수익 조건</td><td>만기 시 현재가 > 행사가</td><td>만기 시 현재가 < 행사가</td></tr>
+      <tr><td>최대 손실</td><td>프리미엄</td><td>프리미엄</td></tr>
+      <tr><td>최대 수익</td><td>이론상 무제한</td><td>행사가까지</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 중요한 이벤트 전 단기 옵션으로 방향성 베팅을 해요</strong>
+  <p>FOMC 발표, BTC ETF 결정 등 큰 이벤트 전날 단기(1~3일) ATM 옵션을 소액으로 사두면, 방향이 맞았을 때 큰 수익을 낼 수 있어요. 반면 틀리더라도 손실은 프리미엄으로 제한돼요. 옵션은 "틀려도 정해진 금액만 잃는" 비대칭 리스크가 가장 큰 장점이에요.</p>
+</div>
+
+<p>선물 거래 입문이 궁금하다면 <a href="/guide/binance-futures-intro-guide">바이낸스 선물 거래 입문 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

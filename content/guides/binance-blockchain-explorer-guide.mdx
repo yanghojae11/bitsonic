@@ -1,0 +1,87 @@
+---
+title: "바이낸스에서 블록체인 익스플로러로 거래 확인하는 방법"
+slug: "binance-blockchain-explorer-guide"
+meta_title: "바이낸스 블록체인 익스플로러 거래 확인 방법 2026"
+meta_description: "바이낸스 출금 후 블록체인 익스플로러(Etherscan, BscScan 등)로 트랜잭션을 추적하고 확인하는 방법을 안내해요."
+exchange: "binance"
+category: "withdrawal"
+keywords: ["바이낸스 블록체인 익스플로러", "바이낸스 트랜잭션 조회", "바이낸스 Txid 확인", "바이낸스 Etherscan"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/how-to-track-transactions-using-blockchain-explorer-360049124991"
+source_question: "How to Track Transactions Using Blockchain Explorer"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>TX ID로 출금 후 거래를 실시간 추적할 수 있어요</h2>
+
+<p>바이낸스에서 출금하면 TX ID(트랜잭션 해시)가 발급돼요. 이 TX ID를 블록체인 익스플로러에 입력하면 거래 상태(대기·진행·완료), 확인 횟수, 받는 주소, 수수료를 실시간으로 확인할 수 있어요. 입금이 늦어질 때 TX ID를 통해 블록체인에서 직접 확인하면 문제를 파악하는 데 도움이 돼요.</p>
+
+<h2>블록체인 익스플로러 사용 단계별 방법</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>TX ID(트랜잭션 해시) 확인</h3>
+      <p>바이낸스 앱 → [지갑] → [출금 내역]에서 해당 출금을 탭해요. 트랜잭션 해시(TXID)가 표시되면 복사해요. TXID는 보통 0x로 시작하는 64자리 문자열이에요(Ethereum 기준). 처리 중 상태에서는 TXID가 아직 없을 수 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>익스플로러 선택</h3>
+      <p>출금한 네트워크에 맞는 익스플로러를 사용해요. Ethereum(ERC-20): etherscan.io, BNB Chain(BEP-20): bscscan.com, Tron(TRC-20): tronscan.org, Bitcoin: blockchain.com, Polygon: polygonscan.com. 바이낸스 앱에서 TXID 옆의 [익스플로러 보기] 링크를 탭하면 바로 이동해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>거래 상태 확인</h3>
+      <p>익스플로러 검색창에 TXID를 붙여넣기하면 거래 상세 정보가 표시돼요. Status: Success(완료), Pending(대기), Failed(실패)를 확인해요. Block Confirmations(블록 확인 횟수)가 거래소에서 요구하는 횟수(보통 ETH는 12, BTC는 3)에 도달해야 입금이 반영돼요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>수신 주소 확인</h3>
+      <p>거래 상세에서 [To] 필드에 내가 입금할 거래소의 지갑 주소가 맞는지 확인해요. 잘못된 주소로 전송됐다면 블록체인에서 이미 완료된 거래이므로 복구가 불가능해요. 출금 전 항상 주소를 두 번 확인하는 것이 중요해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>확인 완료 후 미입금 시 대처</h3>
+      <p>익스플로러에서 Success이고 충분한 블록 확인이 됐는데 거래소에 미입금이면, 바이낸스 고객센터에 TXID를 제출해 도움을 요청해요. 또는 받는 거래소에 TXID를 제출하면 수동 처리를 받을 수 있어요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ 블록체인에서 Failed(실패) 상태면 출금이 안 된 거예요</strong>
+  <p>익스플로러에서 Status: Failed로 표시되면 거래가 블록체인에서 실패한 것이에요. 이 경우 코인은 이미 지갑으로 돌아왔거나 수수료만 차감된 상태일 수 있어요. 바이낸스에 Failed TXID를 제출해 정확한 상태를 확인하고 처리받으세요.</p>
+</div>
+
+<h2>네트워크별 블록체인 익스플로러</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>네트워크</th><th>익스플로러</th><th>주요 토큰</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Ethereum</td><td>etherscan.io</td><td>ETH, ERC-20 토큰</td></tr>
+      <tr><td>BNB Chain</td><td>bscscan.com</td><td>BNB, BEP-20 토큰</td></tr>
+      <tr><td>Tron</td><td>tronscan.org</td><td>TRX, TRC-20(USDT)</td></tr>
+      <tr><td>Bitcoin</td><td>blockchain.com</td><td>BTC</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — TRC-20 네트워크는 수수료가 저렴하고 빠르게 확인돼요</strong>
+  <p>USDT를 전송할 때 TRC-20(Tron 네트워크)을 선택하면 수수료가 거의 없고 트랜잭션 확인이 몇 초 내에 완료돼요. ERC-20은 이더리움 가스비가 비싸서 소액 전송 시 비효율적이에요. 단, 받는 쪽에서도 TRC-20을 지원하는지 먼저 확인하세요.</p>
+</div>
+
+<p>바이낸스 출금 방법이 궁금하다면 <a href="/guide/binance-crypto-withdrawal-guide">바이낸스 코인 출금 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

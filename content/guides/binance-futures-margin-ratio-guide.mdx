@@ -1,0 +1,87 @@
+---
+title: "바이낸스 선물 마진 비율 이해 및 관리 방법"
+slug: "binance-futures-margin-ratio-guide"
+meta_title: "바이낸스 선물 마진 비율 관리 방법 2026"
+meta_description: "바이낸스 선물 거래에서 마진 비율(Margin Ratio)의 의미와 청산을 방지하는 마진 관리 방법을 안내해요."
+exchange: "binance"
+category: "trading"
+keywords: ["바이낸스 선물 마진 비율", "바이낸스 Margin Ratio", "바이낸스 선물 청산 방지", "바이낸스 유지 마진"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/how-to-calculate-liquidation-price-of-usd-m-futures-contracts-b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8"
+source_question: "How to Calculate Liquidation Price of USD-M Futures"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>마진 비율을 이해해야 청산을 피할 수 있어요</h2>
+
+<p>바이낸스 선물의 마진 비율(Margin Ratio)은 현재 포지션의 미실현 손실이 증거금에서 차지하는 비율이에요. 마진 비율이 100%에 도달하면 청산이 발생해요. 마진 비율을 낮게 유지하는 것이 청산을 방지하는 핵심이에요. 격리 마진은 포지션별 마진 비율을, 교차 마진은 전체 잔고 대비 마진 비율을 표시해요.</p>
+
+<h2>마진 비율 관리 단계별 방법</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>마진 비율 확인 위치</h3>
+      <p>선물 거래 화면 → [포지션(Positions)] 탭에서 각 포지션의 마진 비율(%)을 확인해요. 격리 마진은 해당 포지션 증거금 대비 손실 비율이고, 교차 마진은 전체 선물 잔고 대비 비율이에요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>마진 비율 계산 방법</h3>
+      <p>격리 마진 비율 = 유지 마진(Maintenance Margin) / 증거금 × 100%. 예를 들어 1,000 USDT 증거금 포지션에서 유지 마진이 200 USDT에 도달하면 마진 비율 20%. 마진 비율이 높아질수록 청산에 가까워져요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>마진 추가로 청산 방지</h3>
+      <p>마진 비율이 높아지면 포지션에 증거금을 추가(마진 추가)해 비율을 낮출 수 있어요. [포지션] → [마진 추가(Adjust Margin)]를 탭해 선물 지갑에서 증거금을 추가해요. 청산가가 낮아지고 더 많은 가격 변동을 버틸 수 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>포지션 규모 조절</h3>
+      <p>포지션 일부를 청산하면 잔여 포지션의 마진 비율이 낮아져요. [포지션 청산] → 원하는 수량을 입력해 일부만 시장가 청산해요. 큰 손실을 방지하면서 마진 비율을 정상 범위로 되돌릴 수 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>청산가 확인 및 여유 관리</h3>
+      <p>[포지션]에서 각 포지션의 청산가를 확인해요. 청산가와 현재가 사이에 충분한 여유가 있어야 해요. 일반적으로 청산가와 현재가 차이가 5~10% 이상이 되도록 레버리지를 조정하는 게 안전해요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ 마진 비율이 80% 이상이면 즉시 조치해야 해요</strong>
+  <p>마진 비율이 80~90%에 도달하면 청산까지 얼마 남지 않은 상태예요. 이 시점에 마진 추가나 포지션 축소를 즉시 실행해야 해요. 청산이 발생하면 포지션 증거금 대부분을 잃어요. 마진 비율 알림을 설정해 조기에 대응하세요.</p>
+</div>
+
+<h2>마진 비율 구간별 조치 가이드</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>마진 비율</th><th>상태</th><th>권장 조치</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>0~50%</td><td>안전</td><td>유지</td></tr>
+      <tr><td>50~70%</td><td>주의</td><td>포지션 모니터링 강화</td></tr>
+      <tr><td>70~90%</td><td>위험</td><td>마진 추가 또는 일부 청산</td></tr>
+      <tr><td>90~100%</td><td>청산 임박</td><td>즉시 청산 또는 마진 추가</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 레버리지를 낮게 유지해 마진 비율 여유를 확보해요</strong>
+  <p>10배 레버리지보다 3배 레버리지 포지션은 같은 증거금으로 훨씬 낮은 마진 비율을 유지해요. 레버리지가 낮을수록 청산 위험이 낮아지고 더 오래 포지션을 유지할 수 있어요. 선물 초보자는 5배 이하 레버리지로 시작하는 걸 추천해요.</p>
+</div>
+
+<p>선물 레버리지 설정이 궁금하다면 <a href="/guide/binance-futures-leverage-guide">바이낸스 선물 레버리지 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

@@ -1,0 +1,87 @@
+---
+title: "바이낸스 선물 보험 펀드란 무엇인가요?"
+slug: "binance-futures-insurance-fund-guide"
+meta_title: "바이낸스 선물 보험 펀드 Insurance Fund 설명 2026"
+meta_description: "바이낸스 선물 거래의 보험 펀드(Insurance Fund)와 자동 청산(ADL) 시스템이 무엇인지 안내해요."
+exchange: "binance"
+category: "trading"
+keywords: ["바이낸스 보험 펀드", "바이낸스 Insurance Fund", "바이낸스 ADL", "바이낸스 선물 청산 시스템"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/what-is-the-insurance-fund-in-binance-futures-360033525271"
+source_question: "What is the Insurance Fund in Binance Futures"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>강제 청산 시 손실을 보전하는 안전장치예요</h2>
+
+<p>바이낸스 선물 보험 펀드(Insurance Fund)는 강제 청산이 발생할 때 트레이더의 잔여 증거금보다 청산 손실이 클 경우 부족분을 메워주는 준비금이에요. 보험 펀드 덕분에 한 트레이더의 손실이 다른 트레이더에게 바로 전가되는 것을 막아줘요. 보험 펀드가 부족할 경우 자동 디레버리징(ADL) 시스템이 작동해요.</p>
+
+<h2>보험 펀드 및 ADL 이해 단계별 정리</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>보험 펀드 역할</h3>
+      <p>강제 청산가보다 불리한 가격에 청산이 완료됐을 때 부족한 자금을 보험 펀드에서 충당해요. 청산가보다 유리한 가격에 청산되면 남은 차익이 보험 펀드에 적립돼요. 누적된 보험 펀드는 바이낸스 선물 화면에서 실시간으로 확인할 수 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>자동 디레버리징(ADL) 시스템</h3>
+      <p>보험 펀드가 부족한 극단적 상황에서는 ADL(Auto-Deleveraging) 시스템이 작동해요. 가장 높은 레버리지와 수익률을 가진 반대 포지션 보유자의 포지션을 강제로 청산해 손실을 충당해요. ADL 위험도는 거래 화면의 ADL 표시기(세로 막대)로 확인할 수 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>ADL 위험도 확인</h3>
+      <p>[포지션] 탭에서 각 포지션 옆의 ADL 표시기(1~5칸)를 확인해요. 5칸(빨강) 상태면 ADL 대상이 될 위험이 높아요. 레버리지를 낮추거나 수익을 실현해 ADL 위험을 줄일 수 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>청산 엔진 작동 방식</h3>
+      <p>포지션 마진 비율이 유지 마진(Maintenance Margin) 이하로 떨어지면 청산 엔진이 작동해요. 청산 엔진은 청산가에 반대 주문을 내 포지션을 시장에서 처리해요. 청산이 즉시 완료되지 않을 경우 남은 포지션이 보험 펀드로 넘어가요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>보험 펀드 현황 조회</h3>
+      <p>바이낸스 선물 화면 → [데이터(Data)] 또는 바이낸스 공식 사이트의 선물 섹션에서 BTC 선물·USDT 선물별 보험 펀드 현재 규모와 과거 추이를 확인할 수 있어요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ ADL은 예고 없이 내 수익 포지션을 청산할 수 있어요</strong>
+  <p>ADL 대상이 되면 내가 수익을 보고 있는 포지션이 시장가로 강제 청산돼요. ADL은 피할 수 없는 시스템이지만, 레버리지를 낮게 유지하고 포지션 사이즈를 과도하게 키우지 않으면 ADL 위험도를 낮출 수 있어요. 고레버리지 고수익 포지션일수록 ADL 위험이 높아요.</p>
+</div>
+
+<h2>보험 펀드 vs ADL 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>구분</th><th>보험 펀드</th><th>ADL</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>작동 조건</td><td>청산 손실 발생</td><td>보험 펀드 부족</td></tr>
+      <tr><td>내 포지션 영향</td><td>없음</td><td>강제 청산 가능</td></tr>
+      <tr><td>발생 빈도</td><td>일상적</td><td>극단적 변동성 시</td></tr>
+      <tr><td>확인 방법</td><td>선물 페이지</td><td>ADL 표시기</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — ADL 표시기가 4~5칸이면 레버리지를 줄여요</strong>
+  <p>ADL 표시기가 4~5칸(빨강)이라면 해당 포지션의 레버리지를 낮추거나 포지션 일부를 청산해 ADL 위험도를 줄이세요. 특히 급락/급등 가능성이 있는 이벤트 전에는 고레버리지 포지션을 정리하는 것이 안전해요.</p>
+</div>
+
+<p>선물 청산과 스탑로스 차이가 궁금하다면 <a href="/guide/binance-liquidation-stop-loss-guide">바이낸스 청산 스탑로스 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

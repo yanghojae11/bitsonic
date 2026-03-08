@@ -1,0 +1,87 @@
+---
+title: "바이낸스 선물 교차 마진 모드 설정 및 활용 방법"
+slug: "binance-futures-cross-margin-guide"
+meta_title: "바이낸스 선물 교차 마진 Cross Margin 설정 2026"
+meta_description: "바이낸스 선물 교차 마진 모드의 특징과 격리 마진과의 차이, 설정 방법을 안내해요."
+exchange: "binance"
+category: "trading"
+keywords: ["바이낸스 교차 마진", "바이낸스 Cross Margin", "바이낸스 선물 마진 모드", "바이낸스 크로스 마진"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/what-is-cross-margin-mode-in-futures-trading-360038460591"
+source_question: "What is Cross Margin Mode in Futures Trading"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>전체 선물 잔고를 공유해 청산 저항력을 높이는 방식이에요</h2>
+
+<p>바이낸스 선물 교차 마진(Cross Margin) 모드는 선물 지갑 전체 잔고를 모든 포지션의 증거금으로 공유하는 방식이에요. 한 포지션이 손실을 볼 때 다른 포지션의 증거금이 자동으로 보완해줘 청산이 잘 발생하지 않아요. 반면 한 포지션의 큰 손실이 전체 잔고를 소진시킬 수 있어요.</p>
+
+<h2>교차 마진 설정 단계별 방법</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>마진 모드 설정 위치</h3>
+      <p>바이낸스 선물 거래 화면 → 거래쌍 이름 옆의 [교차(Cross)] 또는 [격리(Isolated)] 버튼을 탭해요. 팝업에서 [교차 마진(Cross)]을 선택해요. 포지션이 없을 때만 전환 가능해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>교차 마진 특징</h3>
+      <p>전체 선물 지갑 잔고가 증거금으로 사용돼요. BTC 포지션 손실이 커져도 USDT 잔고가 여유 있으면 자동으로 청산을 방어해줘요. 반대로 포지션 손실이 전체 잔고를 초과하면 계좌 전체가 청산돼요. 청산가가 격리 마진보다 훨씬 낮은 편이에요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>언제 교차 마진을 사용하나요</h3>
+      <p>헤징 포지션(롱+숏 동시 보유), 여러 포지션을 동시에 운용할 때, 잔고가 충분해 청산 위험이 낮을 때 교차 마진이 유리해요. 한 방향에 집중 베팅하거나 소액으로 거래할 때는 격리 마진이 더 안전해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>교차 마진에서 레버리지 설정</h3>
+      <p>교차 마진에서도 레버리지를 1~125배 범위에서 설정해요. 레버리지가 높을수록 청산가는 진입가에 가까워지지만, 교차 마진이라 전체 잔고가 방어해줘요. 레버리지를 낮게(10배 이하) 유지하면 안전해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>실시간 마진 비율 모니터링</h3>
+      <p>[선물 지갑] → [교차 마진 비율(Cross Margin Ratio)]에서 전체 교차 포지션의 종합 마진 비율을 확인해요. 마진 비율이 100% 이하로 내려가면 청산 위험이 생겨요. 여유 잔고를 충분히 유지하고 과도한 포지션은 줄이세요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ 교차 마진에서 한 포지션 파산 시 전체 잔고를 잃을 수 있어요</strong>
+  <p>교차 마진은 청산 저항력이 높지만, 포지션이 매우 불리하게 진행되면 선물 지갑 전체가 소진될 수 있어요. 특히 고레버리지 교차 마진 포지션에서 큰 손실이 나면 다른 모든 포지션도 함께 청산돼요. 새로운 포지션은 항상 격리 마진으로 먼저 테스트하는 것이 안전해요.</p>
+</div>
+
+<h2>교차 마진 vs 격리 마진 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>항목</th><th>교차 마진 (Cross)</th><th>격리 마진 (Isolated)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>증거금 범위</td><td>전체 선물 잔고</td><td>해당 포지션만</td></tr>
+      <tr><td>청산 방어력</td><td>높음</td><td>낮음</td></tr>
+      <tr><td>최대 손실</td><td>전체 잔고</td><td>설정한 증거금만</td></tr>
+      <tr><td>추천 상황</td><td>헤징, 여러 포지션</td><td>단일 고레버리지</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 교차 마진은 선물 잔고 여유가 충분할 때만 사용해요</strong>
+  <p>선물 지갑에 포지션 증거금의 2~3배 이상의 여유 잔고가 있을 때 교차 마진을 사용하면 단기 급락에도 청산 없이 버틸 수 있어요. 여유 잔고가 적다면 격리 마진으로 손실 상한을 정해두는 게 더 안전해요.</p>
+</div>
+
+<p>선물 마진 격리·교차 개념이 궁금하다면 <a href="/guide/binance-futures-margin-guide">바이낸스 선물 마진 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

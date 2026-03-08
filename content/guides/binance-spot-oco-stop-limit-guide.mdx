@@ -1,0 +1,86 @@
+---
+title: "바이낸스 스탑 리밋 주문 완전 가이드"
+slug: "binance-spot-oco-stop-limit-guide"
+meta_title: "바이낸스 스탑 리밋 Stop Limit 주문 방법 2026"
+meta_description: "바이낸스 스팟 거래에서 스탑 리밋 주문으로 손절과 목표가 주문을 자동화하는 방법을 안내해요."
+exchange: "binance"
+category: "trading"
+keywords: ["바이낸스 스탑 리밋", "바이낸스 Stop Limit", "바이낸스 손절 주문", "바이낸스 조건부 주문"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/how-to-place-a-stop-limit-order-on-binance-360038155932"
+source_question: "How to Place a Stop-Limit Order on Binance"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>가격이 특정 수준에 도달하면 자동으로 매도 주문이 실행돼요</h2>
+
+<p>스탑 리밋 주문(Stop-Limit Order)은 두 단계로 작동해요. 먼저 [스탑 가격]에 시장가가 도달하면 [리밋 가격]으로 매수·매도 주문이 자동 등록돼요. 스팟 거래에서 손절(SL)이나 조건부 매수를 자동화하는 데 사용해요. 차트를 보지 않아도 원하는 조건에서 자동으로 주문이 활성화돼요.</p>
+
+<h2>스탑 리밋 주문 단계별 방법</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>주문 유형 선택</h3>
+      <p>스팟 거래 화면에서 주문 유형 드롭다운 → [스탑 리밋(Stop-Limit)]을 선택해요. 매수 스탑 리밋(breakout 진입용)과 매도 스탑 리밋(손절용) 모두 설정 가능해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>스탑 가격 설정</h3>
+      <p>[스탑 가격(Stop)]에 주문 활성화 트리거 가격을 입력해요. 매도 손절 시: 현재가보다 낮게 설정. 매수 브레이크아웃 시: 현재가보다 높게 설정. 이 가격에 시장가가 도달하면 리밋 주문이 자동 생성돼요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>리밋 가격 설정</h3>
+      <p>[리밋 가격(Limit)]에 실제 체결을 원하는 가격을 입력해요. 매도 손절 시: 스탑보다 약간 낮게(예: 스탑 48,000 → 리밋 47,800). 여유를 두는 이유는 스탑 도달 후 가격이 빠르게 하락해도 체결 기회를 주기 위해서예요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>수량 입력 및 주문 제출</h3>
+      <p>매수·매도할 수량을 입력하고 [매도 스탑 리밋(Sell Stop-Limit)] 또는 [매수 스탑 리밋]을 탭해요. 주문이 등록되고 [오픈 주문]에 대기 상태로 표시돼요. 스탑 가격에 도달하면 리밋 주문으로 전환돼요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>주문 취소 및 수정</h3>
+      <p>[오픈 주문]에서 스탑 리밋 주문을 탭해 취소하거나 가격을 수정할 수 있어요. 아직 스탑 가격에 도달하지 않은 상태에서만 수정 가능해요. 스탑이 발동된 후 리밋 주문으로 전환되면 일반 지정가 주문처럼 관리해요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ 갭다운 시 리밋 가격 아래로 체결이 안 될 수 있어요</strong>
+  <p>시장이 급락해 스탑 가격을 통과하고 리밋 가격 아래로 바로 떨어지면 리밋 주문이 생성되더라도 체결이 안 될 수 있어요. 이 경우 손절을 원하는 포지션이 청산되지 않고 계속 손실이 커질 수 있어요. 확실한 손절을 원한다면 스탑 리밋 대신 스탑 마켓 주문을 사용하세요.</p>
+</div>
+
+<h2>스탑 리밋 활용 상황 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>상황</th><th>스탑 설정</th><th>리밋 설정</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>손절 (매도)</td><td>손절 트리거 가격</td><td>스탑보다 1~2% 낮게</td></tr>
+      <tr><td>브레이크아웃 (매수)</td><td>저항선 돌파 가격</td><td>스탑보다 1~2% 높게</td></tr>
+      <tr><td>이익 보호 (트레일)</td><td>최고점의 -X%</td><td>스탑보다 약간 낮게</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 리밋 가격을 스탑보다 2~3% 낮게 설정해 체결율을 높여요</strong>
+  <p>스탑과 리밋이 너무 가까우면 급락 시 체결이 안 될 수 있어요. 리밋을 스탑보다 2~3% 낮게(또는 넓게) 설정하면 가격이 빠르게 움직여도 체결 가능성이 높아져요. 단, 그만큼 손절가가 더 불리해지는 트레이드오프가 있어요.</p>
+</div>
+
+<p>OCO 주문으로 TP/SL을 동시에 설정하는 방법이 궁금하다면 <a href="/guide/binance-oco-order-guide">바이낸스 OCO 주문 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

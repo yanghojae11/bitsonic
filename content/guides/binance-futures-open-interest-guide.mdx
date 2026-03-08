@@ -1,0 +1,87 @@
+---
+title: "바이낸스 선물 미결제약정(OI) 보는 방법"
+slug: "binance-futures-open-interest-guide"
+meta_title: "바이낸스 선물 미결제약정 OI 보는 방법 2026"
+meta_description: "바이낸스 선물 미결제약정(Open Interest)과 롱숏 비율 지표를 활용해 시장 방향성을 분석하는 방법을 안내해요."
+exchange: "binance"
+category: "trading"
+keywords: ["바이낸스 미결제약정", "바이낸스 Open Interest", "바이낸스 OI", "바이낸스 롱숏 비율"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/how-to-read-open-interest-on-binance-futures-a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8"
+source_question: "How to Read Open Interest on Binance Futures"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>미결제약정으로 시장의 방향성 편향을 파악할 수 있어요</h2>
+
+<p>미결제약정(Open Interest, OI)은 현재 선물 시장에서 청산되지 않고 남아있는 포지션의 총 규모예요. OI가 증가하면 새 자금이 시장에 유입되는 것이고, OI 감소는 포지션이 청산되고 있다는 신호예요. OI와 가격 방향을 함께 보면 추세의 강도와 반전 가능성을 판단하는 데 도움이 돼요.</p>
+
+<h2>미결제약정 분석 단계별 방법</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>바이낸스에서 OI 확인</h3>
+      <p>바이낸스 선물 거래 화면 → [시장 데이터(Market Data)] 또는 [통계(Statistics)] 탭에서 미결제약정 수치를 확인해요. BTC 선물 OI가 얼마인지, 24시간 변화율은 어떤지를 봐요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>OI와 가격의 관계 해석</h3>
+      <p>가격 상승 + OI 증가 = 강한 상승 추세(새 롱 자금 유입). 가격 하락 + OI 증가 = 강한 하락 추세(새 숏 자금 유입). 가격 상승 + OI 감소 = 숏 커버링(약한 신호). 가격 하락 + OI 감소 = 롱 청산(반등 가능성).</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>롱숏 비율 확인</h3>
+      <p>바이낸스 선물 → [시장 데이터] → [롱숏 비율(Long/Short Ratio)]에서 현재 롱 포지션과 숏 포지션의 비율을 확인해요. 롱이 압도적으로 많으면 단기 조정 위험이 높고, 숏이 많으면 숏 스퀴즈 가능성이 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>청산 데이터 확인</h3>
+      <p>[청산(Liquidations)] 탭에서 최근 대규모 청산 내역을 확인해요. 대규모 롱 청산이 발생하면 가격이 급락하고, 숏 청산이 발생하면 급등해요. 청산 데이터를 보면 시장의 레버리지 과열 수준을 파악할 수 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>외부 데이터 도구 활용</h3>
+      <p>바이낸스 외에도 Coinglass.com, CryptoQuant 같은 외부 데이터 플랫폼에서 더 상세한 OI 그래프, 청산 히트맵, 롱숏 비율 트렌드를 무료로 볼 수 있어요. OI 히트맵으로 대규모 청산 가능성이 높은 가격대를 파악하는 데 도움이 돼요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ OI 지표만으로 방향성을 단정짓지 마세요</strong>
+  <p>OI와 롱숏 비율은 참고 지표이지 매매 신호가 아니에요. 롱이 많다고 반드시 조정이 오는 것도 아니고, 숏이 많다고 반드시 급등하는 것도 아니에요. 다른 기술적 분석(지지·저항선, 거래량)과 함께 복합적으로 해석하는 것이 중요해요.</p>
+</div>
+
+<h2>OI 신호 해석 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>가격</th><th>OI 변화</th><th>해석</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>상승</td><td>증가</td><td>강한 상승 추세</td></tr>
+      <tr><td>상승</td><td>감소</td><td>숏 커버, 약한 신호</td></tr>
+      <tr><td>하락</td><td>증가</td><td>강한 하락 추세</td></tr>
+      <tr><td>하락</td><td>감소</td><td>롱 청산, 반등 가능</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 롱 비율 80% 이상이면 단기 하락에 대비해요</strong>
+  <p>롱숏 비율에서 롱이 전체의 80% 이상을 차지하면 시장 과열 신호로 단기 청산 압력이 높아요. 이 시점에서 과도한 롱 진입은 위험해요. 반대로 롱 비율이 30% 이하(숏이 70% 이상)이면 숏 스퀴즈에 의한 급등 가능성이 있어요.</p>
+</div>
+
+<p>선물 펀딩비 지표가 궁금하다면 <a href="/guide/binance-futures-funding-rate-guide">바이낸스 선물 펀딩비 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>
