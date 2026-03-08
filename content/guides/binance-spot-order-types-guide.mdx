@@ -1,0 +1,88 @@
+---
+title: "바이낸스 스팟 주문 유형 총정리"
+slug: "binance-spot-order-types-guide"
+meta_title: "바이낸스 스팟 주문 유형 총정리 가이드 2026"
+meta_description: "바이낸스 스팟 거래에서 사용할 수 있는 주문 유형(시장가, 지정가, 스탑리밋, OCO 등)을 한 번에 정리했어요."
+exchange: "binance"
+category: "trading"
+keywords: ["바이낸스 주문 유형", "바이낸스 스팟 주문", "바이낸스 시장가 지정가", "바이낸스 주문 방법"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/360000397791"
+source_question: "Different Order Types in Spot Trading"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>바이낸스 스팟 거래, 주문 유형부터 이해해야 해요</h2>
+
+<p>바이낸스 스팟 거래에서는 다양한 주문 유형을 제공해요. 각 주문 유형은 다른 상황에서 활용되며, 올바른 주문 유형을 선택하면 원하는 가격에 더 효과적으로 거래할 수 있어요. 처음에는 시장가와 지정가만 이해해도 충분해요.</p>
+
+<h2>주요 주문 유형별 설명</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>시장가 주문 (Market Order)</h3>
+      <p>현재 시장에서 가능한 최선의 가격으로 즉시 체결되는 주문이에요. 가격을 지정하지 않고 수량만 입력하면 돼요. 빠른 체결이 필요할 때 사용하지만, 급격한 가격 변동 시 예상보다 나쁜 가격에 체결될 수 있어요(슬리피지).</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>지정가 주문 (Limit Order)</h3>
+      <p>원하는 가격을 직접 지정하는 주문이에요. 매수라면 시장가 이하, 매도라면 시장가 이상으로 지정해야 체결 가능성이 있어요. 가격이 지정가에 도달하지 않으면 체결되지 않고 대기해요. 원하는 가격에 사고팔 때 적합해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>스탑리밋 주문 (Stop-Limit Order)</h3>
+      <p>스탑(Stop) 가격에 도달하면 지정가(Limit) 주문이 자동으로 발동되는 주문이에요. 손실을 제한하는 손절매(Stop Loss)나, 특정 가격 돌파 시 자동 매수에 활용해요. 스탑 가격과 지정가 두 가지를 설정해야 해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>OCO 주문 (One-Cancels-the-Other)</h3>
+      <p>두 개의 주문을 동시에 걸어두고 하나가 체결되면 나머지가 자동 취소되는 주문이에요. 예: 현재 가격 50,000달러 BTC를 보유 중일 때 55,000달러에 이익실현 지정가 + 45,000달러에 손절 스탑리밋을 동시에 설정. 하나가 체결되면 나머지는 자동 취소돼요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>추적 손절 주문 (Trailing Stop Order)</h3>
+      <p>가격이 유리한 방향으로 움직일 때 자동으로 따라가고, 반전 시 지정한 % 또는 금액만큼 되돌아오면 자동 체결되는 주문이에요. 이익을 극대화하면서 동시에 손실을 제한할 때 유용해요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ 지정가 주문은 체결 보장이 안 돼요</strong>
+  <p>지정가 주문은 설정한 가격에 도달하지 않으면 영원히 대기 상태로 남아요. 급격한 가격 변동 때 지정가가 시장에서 벗어나면 체결되지 않아요. 빠른 체결이 필요한 상황에서는 시장가 주문이 더 적합해요.</p>
+</div>
+
+<h2>주문 유형 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>주문 유형</th><th>가격 지정</th><th>체결 속도</th><th>적합한 상황</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>시장가</td><td>불필요</td><td>즉시</td><td>빠른 체결이 필요할 때</td></tr>
+      <tr><td>지정가</td><td>필수</td><td>조건부</td><td>원하는 가격에 거래할 때</td></tr>
+      <tr><td>스탑리밋</td><td>2가지 필수</td><td>조건부</td><td>손절 또는 돌파 매수</td></tr>
+      <tr><td>OCO</td><td>2가지 필수</td><td>조건부</td><td>이익실현 + 손절 동시 설정</td></tr>
+      <tr><td>추적 손절</td><td>% 또는 금액</td><td>조건부</td><td>이익 극대화 + 손실 제한</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 초보자는 지정가 주문부터 시작하세요</strong>
+  <p>처음 거래를 시작한다면 시장가와 지정가 두 가지만 먼저 익혀보세요. 시장가는 즉시 체결이 보장되고, 지정가는 원하는 가격에 사고팔 수 있어요. 스탑리밋과 OCO는 거래 경험이 쌓인 후 활용하면 더 효과적이에요.</p>
+</div>
+
+<p>시장가·지정가 주문 상세 방법은 <a href="/guide/binance-market-limit-order-guide">바이낸스 시장가·지정가 주문 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

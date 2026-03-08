@@ -1,0 +1,85 @@
+---
+title: "바이낸스 OCO 주문 사용 방법"
+slug: "binance-oco-order-guide"
+meta_title: "바이낸스 OCO 주문 One-Cancels-the-Other 방법 2026"
+meta_description: "바이낸스 OCO(One-Cancels-the-Other) 주문으로 이익실현과 손절매를 동시에 설정하는 방법을 안내해요."
+exchange: "binance"
+category: "trading"
+keywords: ["바이낸스 OCO 주문", "바이낸스 One-Cancels-the-Other", "바이낸스 동시 주문", "바이낸스 이익실현 손절 동시"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/360000359451"
+source_question: "What Is an OCO (One-Cancels-the-Other) Order and How to Use It?"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>OCO 주문으로 이익실현과 손절을 동시에 설정해요</h2>
+
+<p>OCO(One-Cancels-the-Other) 주문은 두 개의 주문을 동시에 등록하되, 하나가 체결되면 나머지가 자동으로 취소되는 주문 방식이에요. 코인을 보유하면서 동시에 "목표 가격에서 이익실현" + "하락 시 손절"을 자동으로 관리할 수 있어요. 24시간 모니터링 없이 리스크를 관리하는 데 매우 유용해요.</p>
+
+<h2>OCO 주문 단계별 방법</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>스팟 거래 화면에서 OCO 선택</h3>
+      <p>바이낸스 스팟 거래 화면의 주문 패널에서 [OCO] 탭을 선택해요. 주문 유형 드롭다운 또는 [더 보기]에서 찾을 수 있어요. OCO는 보유 중인 코인을 매도할 때 주로 사용해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>이익실현 지정가(Limit Price) 설정</h3>
+      <p>코인이 상승했을 때 이익을 실현할 목표 가격을 입력해요. 예: 현재 BTC 50,000달러 보유 중이고, 55,000달러에 매도해 이익실현하고 싶다면 지정가를 55,000달러로 설정.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>손절 스탑(Stop Price) 및 지정가 설정</h3>
+      <p>코인이 하락했을 때 손실을 막을 손절 가격을 설정해요. 스탑 가격(트리거)과 지정가(체결 가격)를 함께 입력해요. 예: 스탑 47,000달러, 지정가 46,500달러.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>수량 입력 및 주문 등록</h3>
+      <p>매도할 수량을 입력하고 [매도(Sell)] 버튼을 눌러요. 두 개의 주문이 동시에 등록되고, [미체결 주문]에서 OCO로 묶인 두 주문이 함께 표시돼요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>자동 취소 확인</h3>
+      <p>BTC가 55,000달러에 도달해 이익실현 주문이 체결되면, 손절 주문이 자동으로 취소돼요. 반대로 BTC가 47,000달러까지 하락해 손절이 체결되면, 이익실현 주문이 자동 취소돼요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ OCO 취소 시 두 주문이 모두 취소돼요</strong>
+  <p>OCO 주문에서 하나의 주문만 취소하려 해도, 묶인 주문 특성상 두 주문이 모두 취소될 수 있어요. 전략을 변경하고 싶다면 OCO 전체를 취소하고 새로 설정하는 게 안전해요.</p>
+</div>
+
+<h2>OCO 주문 예시 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>상황</th><th>이익실현(지정가)</th><th>손절(스탑)</th><th>결과</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>BTC 보유 50,000달러</td><td>55,000달러</td><td>47,000달러</td><td>둘 중 하나 체결 시 나머지 취소</td></tr>
+      <tr><td>ETH 보유 3,000달러</td><td>3,500달러</td><td>2,700달러</td><td>목표 달성 또는 손절 자동 처리</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — OCO는 코인 보유 중 자리를 비울 때 특히 유용해요</strong>
+  <p>잠을 자거나 일을 하느라 실시간 모니터링이 어려울 때 OCO를 설정해두면, 목표 가격 달성 시 자동으로 이익을 실현하고 급락 시에는 자동으로 손절이 돼요. 암호화폐는 24시간 거래되므로 OCO 같은 조건부 주문을 활용하는 게 리스크 관리에 매우 효과적이에요.</p>
+</div>
+
+<p>스탑리밋 주문이 궁금하다면 <a href="/guide/binance-stop-limit-order-guide">바이낸스 스탑리밋 주문 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

@@ -1,0 +1,86 @@
+---
+title: "바이낸스 스탑리밋 주문 사용 방법"
+slug: "binance-stop-limit-order-guide"
+meta_title: "바이낸스 스탑리밋 Stop-Limit 주문 방법 2026"
+meta_description: "바이낸스 스탑리밋(Stop-Limit) 주문의 개념과 설정 방법을 단계별로 안내해요. 손절매와 자동 매수에 활용할 수 있어요."
+exchange: "binance"
+category: "trading"
+keywords: ["바이낸스 스탑리밋", "바이낸스 Stop-Limit", "바이낸스 손절매", "바이낸스 스탑 주문"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/360000358611"
+source_question: "What is The Stop-Limit Function and How to Use It?"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>스탑리밋 주문으로 자동 손절 및 조건부 매수를 설정해요</h2>
+
+<p>스탑리밋(Stop-Limit) 주문은 두 단계 조건을 설정하는 고급 주문 방식이에요. '스탑(Stop) 가격'에 도달하면 '지정가(Limit) 주문'이 자동으로 발동돼요. 가격이 특정 수준에 도달할 때만 거래를 실행하고 싶을 때, 특히 손절매(Stop Loss) 설정에 자주 사용돼요.</p>
+
+<h2>스탑리밋 주문 단계별 방법</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>스팟 거래 화면에서 [Stop-Limit] 선택</h3>
+      <p>바이낸스 스팟 거래 화면의 주문 패널에서 [스탑리밋(Stop-Limit)] 탭을 선택해요. 기본 탭(시장가, 지정가) 옆 [더 보기] 또는 드롭다운에서 찾을 수 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>스탑(Stop) 가격 설정</h3>
+      <p>스탑 가격은 지정가 주문이 발동되는 트리거 가격이에요. 예: BTC 손절을 위해 현재가 50,000달러에서 스탑을 47,000달러로 설정하면, 가격이 47,000달러에 도달할 때 지정가 주문이 활성화돼요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>지정가(Limit) 설정</h3>
+      <p>스탑 가격이 트리거됐을 때 실제 체결될 가격이에요. 매도 손절의 경우 스탑 가격보다 약간 낮게 설정해야 체결 가능성이 높아요. 예: 스탑 47,000달러, 지정가 46,800달러로 설정.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>수량 입력 및 주문 확인</h3>
+      <p>매도(또는 매수) 수량을 입력하고 [매도(Sell)] 버튼을 눌러요. 주문이 등록되면 [미체결 주문(Open Orders)]에서 스탑 조건과 함께 표시돼요. 스탑 가격에 도달하기 전까지는 지정가 주문이 활성화되지 않아요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>주문 모니터링 및 취소</h3>
+      <p>[미체결 주문] 탭에서 스탑리밋 주문을 확인할 수 있어요. 전략이 바뀌면 [취소]를 눌러 언제든지 주문을 취소할 수 있어요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ 급락 시 지정가 미체결 위험이 있어요</strong>
+  <p>시장이 급락할 때 스탑 가격이 트리거됐지만, 설정한 지정가보다 가격이 훨씬 아래로 떨어지면 지정가 주문이 체결되지 않을 수 있어요. 이 경우 손절 목적으로 설정했는데 실제로 체결이 안 될 수 있어요. 지정가를 스탑 가격보다 충분히 낮게(매도) 또는 높게(매수) 설정해야 체결 가능성이 높아져요.</p>
+</div>
+
+<h2>스탑리밋 활용 사례 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>활용 목적</th><th>스탑 설정</th><th>지정가 설정</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>손절매 (매도)</td><td>손실 허용 하한선</td><td>스탑보다 약간 낮게</td></tr>
+      <tr><td>돌파 매수</td><td>저항선 돌파 가격</td><td>스탑보다 약간 높게</td></tr>
+      <tr><td>이익실현 (매도)</td><td>목표 가격</td><td>스탑과 동일하거나 낮게</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 스탑과 지정가 사이에 여유를 두세요</strong>
+  <p>스탑 가격과 지정가 사이에 약 0.5~2% 정도의 여유를 두면 체결 가능성이 높아져요. 스탑과 지정가를 동일하게 설정하면 급격한 시장 변동 시 체결이 안 될 수 있어요. 손절 목적이라면 체결 확실성을 높이는 게 중요해요.</p>
+</div>
+
+<p>OCO 주문으로 이익실현과 손절을 동시에 설정하는 방법은 <a href="/guide/binance-oco-order-guide">바이낸스 OCO 주문 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>
