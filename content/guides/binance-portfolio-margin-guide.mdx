@@ -1,0 +1,88 @@
+---
+title: "바이낸스 포트폴리오 마진 모드 소개"
+slug: "binance-portfolio-margin-guide"
+meta_title: "바이낸스 포트폴리오 마진 모드 안내 2026"
+meta_description: "바이낸스 포트폴리오 마진(Portfolio Margin) 모드가 무엇인지, 일반 마진·선물과 어떻게 다른지 기초 개념을 안내해요."
+exchange: "binance"
+category: "trading"
+keywords: ["바이낸스 포트폴리오 마진", "바이낸스 Portfolio Margin", "바이낸스 통합 마진", "바이낸스 PM 모드"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/introduction-to-binance-portfolio-margin-eb2edd949e4d4f5686a66ecc5cee1c58"
+source_question: "Introduction to Binance Portfolio Margin"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>스팟·선물·마진을 하나의 증거금으로 통합 관리해요</h2>
+
+<p>바이낸스 포트폴리오 마진(PM) 모드는 스팟, 마진, 선물 등 여러 상품의 포지션을 하나의 증거금 풀로 통합 관리하는 고급 마진 기능이에요. 스팟 보유 자산이 자동으로 담보로 인정돼 별도의 자금 이체 없이 선물 포지션을 열 수 있고, 포지션 간 자동 상쇄로 총 증거금 요건이 줄어들어요. 전문 트레이더를 위한 기능이에요.</p>
+
+<h2>포트폴리오 마진 핵심 개념 단계별 안내</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>통합 증거금 개념</h3>
+      <p>일반 모드: 스팟·마진·선물 계좌가 분리. 포트폴리오 마진: 스팟 보유 자산(BTC, ETH, USDT 등)이 자동으로 선물 증거금으로 인정돼요. BTC를 팔지 않고도 BTC를 담보로 선물 포지션을 열 수 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>헤징 증거금 절감</h3>
+      <p>BTC 롱 스팟 + BTC 숏 선물을 동시에 보유하면 두 포지션이 서로 상쇄돼 필요 증거금이 크게 줄어요. 일반 교차 마진보다 자본 효율성이 높아 더 큰 포지션을 운영할 수 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>PM 모드 개설 조건</h3>
+      <p>포트폴리오 마진은 최소 계좌 자산 요건(보통 15,000 USDT 이상)과 경험 요건이 있어요. [선물] → [포트폴리오 마진] → [전환 신청]에서 조건을 확인하고 신청해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>지원 상품</h3>
+      <p>USDT-M 영구 선물, 코인-M 선물, 마진 대출 등을 하나의 계좌에서 운영해요. 스팟 보유 BTC, ETH, BNB, USDT 등이 담보로 자동 인정돼요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>PM vs 일반 모드 전환</h3>
+      <p>PM 모드에서 일반 모드로 전환하려면 모든 포지션을 청산하고 대출을 상환해야 해요. PM은 복잡도가 높아 충분한 선물·마진 거래 경험 후 사용하는 걸 권장해요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ 포트폴리오 마진은 고급 기능으로 초보자에게 적합하지 않아요</strong>
+  <p>PM 모드는 자본 효율을 극대화하지만, 포지션 간 관계와 증거금 계산이 복잡해요. 잘못 사용하면 생각보다 빠르게 청산이 발생할 수 있어요. 스팟·선물·마진 거래 모두에 충분한 경험을 쌓은 후 소액으로 먼저 테스트해보세요.</p>
+</div>
+
+<h2>일반 모드 vs 포트폴리오 마진 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>항목</th><th>일반 모드</th><th>포트폴리오 마진</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>계좌 분리</td><td>스팟·마진·선물 분리</td><td>통합</td></tr>
+      <tr><td>자금 이체</td><td>계좌 간 이체 필요</td><td>자동 담보 인정</td></tr>
+      <tr><td>헤징 효율</td><td>낮음</td><td>높음</td></tr>
+      <tr><td>최소 자산</td><td>없음</td><td>15,000 USDT+</td></tr>
+      <tr><td>추천 대상</td><td>일반 투자자</td><td>전문 트레이더</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — PM 모드는 기관 투자자나 고빈도 트레이더에게 최적화돼 있어요</strong>
+  <p>포트폴리오 마진의 진가는 여러 포지션을 동시에 관리하면서 자본 효율을 극대화할 때 발휘돼요. 개인 투자자도 PM을 사용할 수 있지만, 단순한 DCA나 장기 투자에는 일반 스팟 계좌로 충분해요. 복잡한 헤징 전략이 필요한 경우에만 PM을 고려하세요.</p>
+</div>
+
+<p>마진 거래 기초가 궁금하다면 <a href="/guide/binance-margin-trading-intro">바이낸스 마진 거래 입문 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

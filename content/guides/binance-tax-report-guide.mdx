@@ -1,0 +1,86 @@
+---
+title: "바이낸스 세금 리포트 생성 및 활용 방법"
+slug: "binance-tax-report-guide"
+meta_title: "바이낸스 세금 리포트 생성 방법 2026"
+meta_description: "바이낸스에서 세금 신고용 리포트를 생성하고, Koinly 등 세금 계산 서비스와 연동하는 방법을 안내해요."
+exchange: "binance"
+category: "account"
+keywords: ["바이낸스 세금", "바이낸스 Tax Report", "바이낸스 세금 신고", "바이낸스 Koinly"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/how-to-generate-tax-reports-on-binance-5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b"
+source_question: "How to Generate Tax Reports on Binance"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>바이낸스 거래 내역을 세금 신고용으로 내보낼 수 있어요</h2>
+
+<p>암호화폐 거래로 발생한 이익은 국가별로 양도소득세 또는 기타 소득세 신고 대상이 될 수 있어요. 바이낸스는 거래 내역 CSV 내보내기와 Tax Report API를 통해 세금 계산에 필요한 데이터를 제공해요. Koinly, CoinTracker, Accointing 같은 전문 세금 계산 서비스와 연동하면 자동으로 손익을 계산해줘요.</p>
+
+<h2>세금 리포트 생성 단계별 방법</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>거래 내역 CSV 내보내기</h3>
+      <p>바이낸스 웹 [주문] → [거래 내역(Trade History)] → [내보내기(Export)]에서 원하는 기간을 설정하고 CSV 파일을 다운로드해요. 스팟 거래, 입출금, Earn 이자, Convert 내역을 각각 별도로 다운로드해야 해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>Tax Report API 연동</h3>
+      <p>[API 관리] → [세금 리포트용 API 키 생성(Read-Only)] → Koinly, CoinTracker 등에서 API 키를 입력해 바이낸스 거래 내역을 자동으로 가져와요. API 연동 시 실시간으로 새 거래가 자동 반영돼요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>Koinly 등 세금 계산 서비스 활용</h3>
+      <p>Koinly.io 같은 서비스에 CSV 또는 API로 거래 내역을 업로드하면 FIFO·LIFO 방식 등으로 자동 손익 계산을 해줘요. 국가별 세금 신고 양식에 맞는 리포트도 제공해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>한국 암호화폐 세금 현황</h3>
+      <p>한국은 2025년부터 암호화폐 양도소득세(250만 원 공제 후 22%)가 시행될 예정이에요. 바이낸스 해외 거래소 사용자도 국내 신고 의무가 있으므로 매년 거래 내역을 정리해두는 것이 중요해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>내역 보관 기간</h3>
+      <p>바이낸스는 거래 내역을 최대 5년치까지 보관해요. 세금 신고에 필요한 연도 내역은 미리 CSV로 다운로드해서 개인적으로 보관하는 게 안전해요. 장기 보관은 클라우드 암호화 폴더에 저장하는 방법을 추천해요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ 세금은 국가·거주지별로 다르므로 전문가와 상담하세요</strong>
+  <p>암호화폐 세금은 국가마다 다르고 한국도 규정이 자주 변경되고 있어요. 이 가이드는 일반적인 절차 안내이며, 실제 세금 신고는 세무사나 공인 회계사와 상담하는 것을 권장해요. 특히 해외 거래소 사용 시 해외금융계좌 신고 의무도 별도로 확인하세요.</p>
+</div>
+
+<h2>세금 리포트 방법 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>방법</th><th>장점</th><th>단점</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>CSV 수동 정리</td><td>무료, 완전한 통제</td><td>시간 소요, 오류 가능성</td></tr>
+      <tr><td>API + 세금 서비스</td><td>자동화, 정확</td><td>유료 서비스 비용</td></tr>
+      <tr><td>세무사 위탁</td><td>전문 검토</td><td>비용 높음</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 분기마다 CSV를 미리 저장해두세요</strong>
+  <p>연말에 1년치를 한꺼번에 정리하면 3개월 단위로 4번 다운로드해야 하고 실수가 생길 수 있어요. 분기마다 거래 내역을 CSV로 저장해두는 습관이 세금 신고 시즌을 편하게 만들어줘요. Koinly 등 서비스는 무료 플랜으로 기본 기능을 제공해요.</p>
+</div>
+
+<p>거래 내역 다운로드 방법이 궁금하다면 <a href="/guide/binance-generate-transaction-history">바이낸스 거래 내역 다운로드 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

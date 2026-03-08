@@ -1,0 +1,87 @@
+---
+title: "바이낸스 선물 TP/SL(이익실현·손절) 설정 방법"
+slug: "binance-futures-tp-sl-guide"
+meta_title: "바이낸스 선물 TP SL 이익실현 손절 설정 2026"
+meta_description: "바이낸스 선물 거래에서 TP(Take Profit)와 SL(Stop Loss)을 설정해 수익을 자동으로 확정하거나 손실을 제한하는 방법을 안내해요."
+exchange: "binance"
+category: "trading"
+keywords: ["바이낸스 TP SL", "바이낸스 이익실현", "바이낸스 손절", "바이낸스 Take Profit Stop Loss"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/how-to-set-take-profit-stop-loss-orders-in-binance-futures-360042304292"
+source_question: "How to Set Take Profit and Stop Loss Orders in Binance Futures"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>포지션 오픈과 동시에 TP와 SL을 설정할 수 있어요</h2>
+
+<p>바이낸스 선물에서 TP(Take Profit, 이익실현)와 SL(Stop Loss, 손절)은 포지션을 자동으로 청산하는 조건부 주문이에요. TP는 목표 이익이 달성됐을 때 자동 매도, SL은 손실이 일정 수준에 도달하면 자동 손절해요. 감정적 결정 없이 계획대로 거래를 관리할 수 있어요.</p>
+
+<h2>TP/SL 설정 단계별 방법</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>포지션 진입 시 TP/SL 동시 설정</h3>
+      <p>선물 주문 입력창에서 수량과 레버리지를 설정한 뒤 [TP/SL] 토글을 활성화해요. TP 가격(목표 청산가)과 SL 가격(손절 청산가)을 입력한 뒤 주문을 실행해요. 포지션이 열리면 TP·SL이 자동으로 연결돼 작동해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>열린 포지션에 TP/SL 추가</h3>
+      <p>[포지션(Positions)] 탭에서 해당 포지션 우측 [...] 또는 [TP/SL] 버튼을 눌러요. 이미 열린 포지션에도 나중에 TP·SL을 추가하거나 수정할 수 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>가격 기준 vs 수익률 기준 설정</h3>
+      <p>TP/SL은 특정 가격(Price)으로 설정하거나 수익률(%ROI)로 설정할 수 있어요. 예: "수익률 +20% 달성 시 TP 청산" 또는 "가격 48,000달러 하락 시 SL 청산". 본인이 이해하기 쉬운 방식으로 설정하세요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>SL 체결 방식 선택</h3>
+      <p>SL은 [마켓(Market, 시장가)] 또는 [리밋(Limit, 지정가)] 방식으로 설정할 수 있어요. 시장가 SL은 조건 도달 즉시 체결되고, 지정가 SL은 슬리피지 없이 원하는 가격에 체결되지만 급락 시 미체결 위험이 있어요. 급락 시를 대비한다면 시장가 SL이 더 안전해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>TP/SL 수정 및 취소</h3>
+      <p>[포지션] → [TP/SL] 버튼으로 언제든 수정할 수 있어요. 시장 상황이 변하면 SL을 진입가 이상으로 올려 손실을 0으로 만드는 "브레이크이븐(Break-even)" 전략도 활용할 수 있어요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ SL이 청산가격보다 안전한 위치에 있어야 해요</strong>
+  <p>SL 가격이 청산가격보다 불리한 위치에 설정되면 SL 실행 전에 강제 청산이 발생할 수 있어요. SL은 반드시 청산가격과 진입가 사이, 그리고 청산가격에서 충분한 여유를 두고 설정하세요. 청산가격은 포지션 화면에서 확인할 수 있어요.</p>
+</div>
+
+<h2>TP vs SL 설정 방식 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>항목</th><th>TP (이익실현)</th><th>SL (손절)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>역할</td><td>목표 수익 달성 시 청산</td><td>최대 손실 초과 시 청산</td></tr>
+      <tr><td>설정 방향 (롱)</td><td>진입가보다 위</td><td>진입가보다 아래</td></tr>
+      <tr><td>체결 방식</td><td>시장가 또는 지정가</td><td>시장가 권장</td></tr>
+      <tr><td>필수 여부</td><td>선택</td><td>강력 권장</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 리스크·리워드 비율 2:1 이상을 목표로 설정해요</strong>
+  <p>TP 수익 목표는 SL 손실 한도의 2배 이상으로 설정하는 게 장기적으로 유리해요. 예: SL -100달러, TP +200달러. 이 비율이면 승률이 40%여도 장기적으로 수익이 나요. 무작위로 TP·SL을 설정하지 말고, 차트 지지·저항선을 기준으로 논리적으로 설정하세요.</p>
+</div>
+
+<p>청산과 스탑로스 관계가 궁금하다면 <a href="/guide/binance-liquidation-stop-loss-guide">바이낸스 청산·스탑로스 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

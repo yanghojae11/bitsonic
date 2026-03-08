@@ -1,0 +1,86 @@
+---
+title: "바이낸스 서브 계정 생성 및 관리 방법"
+slug: "binance-sub-account-guide"
+meta_title: "바이낸스 서브 계정 생성 관리 방법 2026"
+meta_description: "바이낸스 서브 계정(Sub-Account)을 만들어 자금을 분리 관리하거나 API 전략을 분리 운용하는 방법을 안내해요."
+exchange: "binance"
+category: "account"
+keywords: ["바이낸스 서브 계정", "바이낸스 Sub Account", "바이낸스 하위 계정", "바이낸스 계정 분리"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/binance-sub-account-functions-360038422832"
+source_question: "Binance Sub-Account Functions"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>메인 계정 아래에 여러 하위 계정을 만들 수 있어요</h2>
+
+<p>바이낸스 서브 계정(Sub-Account)은 메인 계정에 연결된 하위 계정이에요. 전략별 자금 분리, 봇 운용 분리, 팀 멤버별 계정 관리 등에 활용돼요. 서브 계정은 메인 계정과 완전히 분리된 자산을 보유하고, 내부 이체로 메인-서브 간 자금을 주고받을 수 있어요. 각 서브 계정별로 API 키를 발급할 수 있어요.</p>
+
+<h2>서브 계정 생성 및 관리 단계별 방법</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>서브 계정 메뉴 접근</h3>
+      <p>바이낸스 웹에서 프로필 아이콘 → [서브 계정(Sub-Accounts)]으로 이동해요. 또는 [계정(Account)] → [서브 계정 관리]를 선택해요. 메인 계정의 KYC 등급에 따라 서브 계정 수 한도가 달라져요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>서브 계정 생성</h3>
+      <p>[서브 계정 만들기(Create Sub-Account)]를 클릭해요. 서브 계정 이메일(실제 이메일 또는 바이낸스에서 생성한 가상 이메일)을 입력해요. 서브 계정용 별도 이메일로 로그인하면 해당 계정 잔고와 내역을 독립적으로 관리해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>메인 ↔ 서브 계정 자금 이체</h3>
+      <p>[서브 계정] → [자금 이체(Transfer)]에서 메인 계정과 서브 계정 간에 코인을 이체할 수 있어요. 내부 이체는 수수료 없이 즉시 처리돼요. 스팟, 마진, 선물 지갑 간 이체도 가능해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>서브 계정 API 키 발급</h3>
+      <p>서브 계정 목록에서 해당 계정의 [API 관리]에서 별도 API 키를 발급해요. 봇 A는 서브 계정 1 API, 봇 B는 서브 계정 2 API로 분리하면 전략별 성과 추적과 리스크 관리가 쉬워져요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>서브 계정 전체 자산 확인</h3>
+      <p>[서브 계정] → [자산 개요(Asset Overview)]에서 메인 계정과 모든 서브 계정의 총 자산을 한 화면에서 확인할 수 있어요. 각 서브 계정별 거래 내역도 독립적으로 조회 가능해요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ 서브 계정 KYC는 메인 계정과 별도로 필요할 수 있어요</strong>
+  <p>서브 계정의 출금·고급 기능 이용을 위해 별도 KYC 인증이 필요할 수 있어요. 또한 서브 계정도 바이낸스 이용약관을 동일하게 준수해야 해요. 규정을 위반하면 메인 계정까지 영향을 받을 수 있어요.</p>
+</div>
+
+<h2>서브 계정 활용 방식 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>활용 목적</th><th>서브 계정 구성</th><th>장점</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>전략 분리</td><td>DCA용, 단기매매용</td><td>성과 독립 추적</td></tr>
+      <tr><td>봇 분리</td><td>봇 A, 봇 B 별도</td><td>API 키 분리 관리</td></tr>
+      <tr><td>리스크 분리</td><td>보수형, 공격형</td><td>손실 범위 제한</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 봇 운용 전략별로 서브 계정을 분리해 성과를 추적해요</strong>
+  <p>그리드 봇, DCA 봇, 수동 거래를 모두 같은 계좌에서 운용하면 어떤 전략이 효과적인지 알기 어려워요. 서브 계정으로 분리하면 전략별 수익률을 독립적으로 계산할 수 있어 전략 최적화가 훨씬 쉬워져요.</p>
+</div>
+
+<p>API 키 발급이 궁금하다면 <a href="/guide/binance-api-key-guide">바이낸스 API 키 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>
