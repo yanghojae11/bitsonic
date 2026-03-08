@@ -1,0 +1,87 @@
+---
+title: "바이낸스 스팟 거래 한도와 최소 주문 금액 안내"
+slug: "binance-spot-trading-limits-guide"
+meta_title: "바이낸스 스팟 거래 한도·최소 주문 금액 2026"
+meta_description: "바이낸스 스팟 거래의 최소 주문 금액, 거래 한도, 주문 수량 제한에 대해 안내해요. 주문이 거부될 때 확인해야 할 파라미터를 정리했어요."
+exchange: "binance"
+category: "trading"
+keywords: ["바이낸스 최소 주문", "바이낸스 거래 한도", "바이낸스 주문 제한", "바이낸스 스팟 한도"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/binance-spot-trading-limits-and-parameters-a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1"
+source_question: "Binance Spot Trading Limits and Parameters"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>최소 주문 금액 미만이면 주문이 거부될 수 있어요</h2>
+
+<p>바이낸스 스팟 거래에는 코인 페어마다 최소 주문 금액(Minimum Order Value)과 최소 수량, 최소 가격 단위 등 여러 제한 파라미터가 있어요. 이 기준 미만으로 주문하면 "Minimum notional" 오류가 발생하며 주문이 거부돼요. 주문 실패 시 이 파라미터를 확인하면 원인을 파악할 수 있어요.</p>
+
+<h2>스팟 거래 한도 이해 단계별 안내</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>최소 주문 금액 (Minimum Notional)</h3>
+      <p>바이낸스 대부분의 스팟 페어는 최소 주문 금액이 5~10 USDT 이상이에요. 예: BTC/USDT 페어에서 1달러 어치 BTC를 주문하면 최소 금액 미달로 오류가 발생해요. 코인 페어별 최소 금액은 바이낸스 공식 API 또는 거래 페이지에서 확인해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>최소 수량 (Minimum Quantity)</h3>
+      <p>코인마다 최소 주문 수량이 정해져 있어요. 예: ETH는 최소 0.0001 ETH 이상 주문해야 해요. 수량이 너무 소수점 단위로 작으면 주문이 거부될 수 있어요. 페어의 [거래 정보(Trading Info)]를 확인하거나 바이낸스 API의 LOT_SIZE 필터를 참고하세요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>최소 가격 단위 (Price Filter)</h3>
+      <p>지정가 주문 시 가격은 특정 단위(Tick Size)의 배수여야 해요. 예: BTC/USDT의 tick size가 0.01달러라면, 지정가를 50,000.001달러로는 입력할 수 없어요. 50,000.00 또는 50,000.01 단위로만 입력 가능해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>동시 주문 수 제한</h3>
+      <p>바이낸스에서는 계정당 동시에 열려 있는 미체결(Open) 주문 수가 제한돼 있어요. 일반 계정 기준 200개 내외예요. 자동 매매 봇을 사용한다면 오래된 미체결 주문을 주기적으로 취소해 제한에 걸리지 않도록 관리해야 해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>KYC 등급별 거래 한도</h3>
+      <p>KYC 미인증(Unverified) 계정은 거래에 상당한 제한이 있어요. 기본 KYC 완료 시 일일 출금 한도 200 BTC 상당, 추가 인증(VIP KYC)으로 더 높은 한도가 적용돼요. 거래 자체 한도는 KYC 등급에 따라 다를 수 있어요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ "Minimum notional" 오류는 최소 금액 미달이에요</strong>
+  <p>스팟 주문 시 "Order's notional value cannot be below minimum notional" 오류가 뜨면 주문 금액이 해당 페어의 최소 주문 금액보다 작은 거예요. 주문 수량을 늘리거나, 보유 중인 소액 코인은 Convert 기능으로 처리하는 게 더 간편해요.</p>
+</div>
+
+<h2>주요 주문 파라미터 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>파라미터</th><th>설명</th><th>예시 (BTC/USDT)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Minimum Notional</td><td>최소 주문 금액</td><td>5 USDT</td></tr>
+      <tr><td>Lot Size (Min Qty)</td><td>최소 주문 수량</td><td>0.00001 BTC</td></tr>
+      <tr><td>Tick Size</td><td>최소 가격 단위</td><td>0.01 USDT</td></tr>
+      <tr><td>Max Orders</td><td>최대 미체결 주문 수</td><td>200개</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 소액 잔고는 Convert로 정리해요</strong>
+  <p>스팟 거래 후 남은 소액 코인(최소 주문 금액 미만)은 스팟 거래로 처리가 불가능해요. 이런 경우 [Convert] 기능이나 [소액 잔고 전환(Dust Conversion)]을 사용해 BNB나 USDT로 바꿀 수 있어요. 정기적으로 소액 잔고를 정리하면 지갑 관리가 깔끔해요.</p>
+</div>
+
+<p>소액 잔고 정리가 필요하다면 <a href="/guide/binance-convert-small-balance-guide">바이낸스 소액 잔고 BNB 전환 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

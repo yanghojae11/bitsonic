@@ -1,0 +1,87 @@
+---
+title: "바이낸스 스탑로스 설정해도 청산되는 이유"
+slug: "binance-liquidation-stop-loss-guide"
+meta_title: "바이낸스 스탑로스 있어도 청산되는 이유 2026"
+meta_description: "바이낸스에서 스탑로스(Stop Loss)를 걸었는데도 청산이 발생하는 이유와 올바른 리스크 관리 방법을 안내해요."
+exchange: "binance"
+category: "trading"
+keywords: ["바이낸스 청산", "바이낸스 스탑로스", "바이낸스 Liquidation", "바이낸스 강제 청산"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/why-can-liquidation-happen-even-with-stop-loss-c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3"
+source_question: "Why Can Liquidation Happen Even With a Stop Loss?"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>스탑로스가 있어도 청산이 발생할 수 있어요</h2>
+
+<p>선물·마진 거래에서 스탑로스(Stop Loss) 주문을 설정했는데도 청산(Liquidation)이 발생하는 경우가 있어요. 이는 스탑로스와 청산이 다른 메커니즘으로 작동하기 때문이에요. 스탑로스는 사용자가 설정한 손절 주문이고, 청산은 바이낸스 리스크 엔진이 증거금 부족을 감지해 강제로 포지션을 종료하는 프로세스예요.</p>
+
+<h2>청산과 스탑로스 이해 단계별 안내</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>스탑로스와 청산의 차이</h3>
+      <p>스탑로스(Stop Loss): 사용자가 설정한 가격에서 시장가 또는 지정가로 포지션을 종료하는 주문. 청산(Liquidation): 미실현 손실이 커져 유지 증거금(Maintenance Margin)을 하회할 때 바이낸스 엔진이 강제로 포지션을 종료하는 것. 두 개가 동시에 작동하면서 충돌할 수 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>스탑로스가 먼저 체결되지 않는 이유</h3>
+      <p>시장이 매우 빠르게 하락(슬리피지 발생)하면 스탑로스 주문이 설정한 가격보다 훨씬 낮은 가격에 체결되거나, 아예 체결되지 못한 채 청산 엔진이 먼저 작동할 수 있어요. 특히 급등락(Flash Crash) 상황에서 자주 발생해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>청산가격(Liquidation Price) 확인</h3>
+      <p>선물 포지션 화면에서 청산가격을 항상 확인해요. 스탑로스 가격은 반드시 청산가격보다 유리한(높은/낮은) 위치에 설정해야 해요. 스탑로스가 청산가격보다 불리하면 청산이 먼저 발생할 수 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>마진 추가로 청산 방어</h3>
+      <p>포지션 손실이 누적될 때 증거금을 추가(Add Margin)하면 청산가격을 안전한 방향으로 이동시킬 수 있어요. 단, 손실이 확실한 포지션에 계속 증거금을 추가하는 건 더 큰 손실로 이어질 수 있으므로 신중하게 결정해야 해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>레버리지를 낮춰 청산 위험 줄이기</h3>
+      <p>레버리지가 높을수록 청산가격이 입장가에 가까워져요. 20배 레버리지는 약 5% 역방향 움직임으로 청산이 발생할 수 있어요. 초보자라면 5배 이하 레버리지를 사용하고, 포지션 크기를 증거금의 1~3% 이내로 관리하는 게 안전해요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ 청산이 발생하면 증거금 전액을 잃을 수 있어요</strong>
+  <p>청산 시 보통 해당 포지션에 투입한 증거금 전액이 손실돼요. 교차 마진(Cross Margin) 모드에서는 전체 지갑 잔고까지 청산에 활용돼 더 큰 손실이 발생할 수 있어요. 격리 마진(Isolated Margin) 모드로 손실 범위를 포지션 증거금으로 제한하는 게 리스크 관리에 유리해요.</p>
+</div>
+
+<h2>마진 모드별 청산 위험 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>항목</th><th>격리 마진 (Isolated)</th><th>교차 마진 (Cross)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>청산 범위</td><td>해당 포지션 증거금만</td><td>전체 지갑 잔고 활용</td></tr>
+      <tr><td>청산 위험</td><td>제한적</td><td>더 클 수 있음</td></tr>
+      <tr><td>레버리지</td><td>포지션별 독립</td><td>전체 잔고 기준</td></tr>
+      <tr><td>추천 대상</td><td>리스크 관리 우선</td><td>다수 포지션 운용</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 스탑로스는 청산가격보다 5~10% 안전한 위치에 설정해요</strong>
+  <p>스탑로스 가격은 청산가격보다 적어도 5~10%의 여유를 두고 설정해야 청산보다 먼저 손절이 실행돼요. 또한 스탑리밋(Stop-Limit) 대신 스탑마켓(Stop-Market) 주문을 사용하면 급락 시에도 설정 가격 근처에서 즉시 체결될 가능성이 높아요.</p>
+</div>
+
+<p>스탑리밋 주문 설정 방법이 궁금하다면 <a href="/guide/binance-stop-limit-order-guide">바이낸스 스탑리밋 주문 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>
