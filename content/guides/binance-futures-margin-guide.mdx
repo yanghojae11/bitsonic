@@ -1,0 +1,88 @@
+---
+title: "바이낸스 선물 격리 마진 vs 교차 마진 차이"
+slug: "binance-futures-margin-guide"
+meta_title: "바이낸스 선물 격리 마진 교차 마진 차이 2026"
+meta_description: "바이낸스 선물 거래에서 격리 마진(Isolated)과 교차 마진(Cross)의 차이와 언제 어떤 걸 선택해야 하는지 안내해요."
+exchange: "binance"
+category: "trading"
+keywords: ["바이낸스 격리 마진", "바이낸스 교차 마진", "바이낸스 Isolated Margin", "바이낸스 Cross Margin"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/what-is-cross-margin-and-isolated-margin-in-binance-futures-360037649451"
+source_question: "What is Cross Margin and Isolated Margin in Binance Futures?"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>마진 모드에 따라 청산 시 손실 범위가 달라져요</h2>
+
+<p>바이낸스 선물에서 마진 모드는 포지션 운용 방식을 결정해요. 격리 마진(Isolated Margin)은 포지션마다 독립된 증거금을 사용해 손실이 해당 포지션 증거금에만 제한돼요. 교차 마진(Cross Margin)은 선물 지갑 전체 잔고를 증거금으로 사용해 청산 방어력이 높지만 손실도 커질 수 있어요.</p>
+
+<h2>마진 모드 이해 단계별 안내</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>격리 마진(Isolated) 작동 방식</h3>
+      <p>각 포지션에 지정된 증거금만 사용해요. 청산이 발생해도 다른 포지션이나 잔고에 영향이 없어요. 예: 격리 마진으로 100달러를 투자하면, 최대 손실이 100달러로 제한돼요. 리스크를 정확히 제한하고 싶을 때 적합해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>교차 마진(Cross) 작동 방식</h3>
+      <p>선물 지갑의 전체 가용 잔고가 자동으로 증거금에 활용돼요. 손실이 커져도 전체 잔고가 버퍼 역할을 해 청산이 늦게 발생해요. 대신 청산 시 전체 지갑 잔고를 잃을 수 있어요. 여러 포지션을 동시에 관리할 때 편리해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>마진 모드 전환 방법</h3>
+      <p>선물 거래 화면 상단 [격리(Isolated)] 또는 [교차(Cross)] 버튼을 클릭해 전환할 수 있어요. 열린 포지션이 있을 때는 전환이 불가능해요. 포지션 청산 후 다음 포지션 진입 전에 변경해야 해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>격리 마진에서 증거금 추가/제거</h3>
+      <p>격리 마진 포지션에서 [증거금 조정(Adjust Margin)]으로 증거금을 추가해 청산가격을 안전한 방향으로 이동시킬 수 있어요. 반대로 이익 실현 없이 증거금을 회수해 다른 용도로 활용할 수도 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>어떤 모드를 선택해야 할까요?</h3>
+      <p>초보자: 격리 마진 추천 (손실 상한 명확). 중급 이상 (여러 포지션 동시 운용): 교차 마진 고려. 단일 고위험 포지션: 격리 마진. 헤징 전략: 교차 마진 유리. 선물 첫 시작이라면 격리 마진에서 시작하는 게 안전해요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ 교차 마진에서 청산 발생 시 전체 잔고를 잃을 수 있어요</strong>
+  <p>교차 마진은 지갑 전체 잔고를 버퍼로 사용하므로 여러 포지션이 동시에 손실 방향으로 움직이면 지갑 전체가 청산될 위험이 있어요. 교차 마진 사용 시에는 지갑에 꼭 필요한 금액 이상 과도하게 예치하지 않는 게 중요해요.</p>
+</div>
+
+<h2>격리 vs 교차 마진 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>항목</th><th>격리 마진</th><th>교차 마진</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>최대 손실</td><td>포지션 증거금</td><td>지갑 전체 잔고</td></tr>
+      <tr><td>청산 방어력</td><td>낮음</td><td>높음</td></tr>
+      <tr><td>리스크 관리</td><td>명확하고 쉬움</td><td>복잡</td></tr>
+      <tr><td>다중 포지션</td><td>각각 독립</td><td>서로 영향</td></tr>
+      <tr><td>추천 상황</td><td>단일 고위험 포지션</td><td>헤징, 다중 포지션</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 처음에는 격리 마진, 소액으로 시작하세요</strong>
+  <p>선물 거래를 처음 시작한다면 격리 마진 모드에서 전체 자금의 1~2%만 포지션에 투입하세요. 설령 청산이 발생해도 전체 자금에 영향이 없어요. 거래에 익숙해진 후에 교차 마진과 헤징 전략을 공부하는 순서를 추천해요.</p>
+</div>
+
+<p>선물 거래 PnL 계산이 궁금하다면 <a href="/guide/binance-futures-pnl-guide">바이낸스 선물 PnL 계산 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

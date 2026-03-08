@@ -1,0 +1,86 @@
+---
+title: "바이낸스 API 키 생성 및 관리 방법"
+slug: "binance-api-key-guide"
+meta_title: "바이낸스 API 키 생성 관리 방법 2026"
+meta_description: "바이낸스 API 키를 생성해 자동 매매 봇이나 포트폴리오 트래커에 연결하는 방법을 안내해요. 보안 설정과 IP 제한 방법도 정리했어요."
+exchange: "binance"
+category: "account"
+keywords: ["바이낸스 API", "바이낸스 API 키", "바이낸스 자동 매매 API", "바이낸스 API 생성"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/how-to-create-api-keys-on-binance-360002502072"
+source_question: "How to Create API Keys on Binance"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>API 키로 자동 매매 봇이나 외부 앱을 연결할 수 있어요</h2>
+
+<p>바이낸스 API 키는 서드파티 앱(자동 매매 봇, 포트폴리오 트래커 등)이 내 바이낸스 계정에 접근할 수 있도록 허용하는 인증 수단이에요. API 키는 읽기 전용, 거래 허용, 출금 허용 등 권한을 세밀하게 설정할 수 있어요. 출금 권한은 반드시 필요한 경우에만 부여해야 해요.</p>
+
+<h2>API 키 생성 단계별 방법</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>API 관리 메뉴 진입</h3>
+      <p>바이낸스 웹에서 프로필 아이콘 → [API 관리(API Management)]로 이동해요. [API 만들기(Create API)]를 클릭해요. 이름(Label)을 입력하고 2FA 인증을 완료해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>API 키·시크릿 키 저장</h3>
+      <p>생성 직후 API Key와 Secret Key가 표시돼요. Secret Key는 이 화면에서만 확인 가능하며 이후 다시 볼 수 없어요. 두 키를 안전한 곳에 즉시 복사·저장하세요. 분실 시 API를 삭제하고 새로 만들어야 해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>권한 설정</h3>
+      <p>[읽기(Read)]: 잔고·거래 내역 조회만 가능. [거래 활성화(Enable Trading)]: 주문 실행 가능. [출금 활성화(Enable Withdrawal)]: 출금 가능. 포트폴리오 트래커라면 읽기 전용만 허용하세요. 자동 매매 봇은 거래 권한만 허용하고 출금 권한은 부여하지 마세요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>IP 주소 제한 설정</h3>
+      <p>[IP 제한(Restrict access to trusted IPs only)]에 허용할 서버 IP를 입력하면 해당 IP에서만 API 요청이 가능해요. 자동 매매 봇 서버 IP를 등록해두면 다른 곳에서 API 키를 탈취해도 사용할 수 없어요. 보안 강화를 위해 꼭 설정하는 것을 권장해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>API 키 삭제 및 재발급</h3>
+      <p>API 키가 노출됐거나 더 이상 사용하지 않으면 즉시 [삭제(Delete)]해요. API 키 분실이나 보안 침해 의심 시 즉시 삭제하고 새로 만들어요. 정기적으로 미사용 API 키를 정리하는 것이 보안에 좋아요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ API 시크릿 키는 절대 외부에 공유하지 마세요</strong>
+  <p>API Secret Key는 한 번만 표시되며, 외부에 유출되면 해커가 내 계정에서 거래하거나 (출금 권한이 있다면) 자금을 탈취할 수 있어요. 서드파티 서비스에 API를 연결할 때는 출금 권한 없이 거래 권한만 부여하고, IP 제한을 반드시 설정하세요.</p>
+</div>
+
+<h2>API 권한 유형별 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>권한</th><th>가능한 작업</th><th>추천 사용처</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>읽기 전용 (Read)</td><td>잔고, 내역 조회</td><td>포트폴리오 앱</td></tr>
+      <tr><td>거래 (Trading)</td><td>주문 생성·취소</td><td>자동 매매 봇</td></tr>
+      <tr><td>출금 (Withdrawal)</td><td>코인 출금</td><td>꼭 필요한 경우만</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — API 용도별로 여러 개를 발급해 권한을 분리해요</strong>
+  <p>포트폴리오 트래킹용 API, 봇 A용 API, 봇 B용 API를 각각 발급해 권한을 최소화하세요. 하나의 API 키가 노출돼도 다른 API에 영향이 없어요. 각 API 키에 Label을 명확하게 붙여두면 관리가 쉬워요.</p>
+</div>
+
+<p>바이낸스 계정 보안 설정이 궁금하다면 <a href="/guide/binance-beginners-guide">바이낸스 입문 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

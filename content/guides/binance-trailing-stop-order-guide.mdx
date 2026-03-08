@@ -1,0 +1,87 @@
+---
+title: "바이낸스 트레일링 스탑 주문 사용 방법"
+slug: "binance-trailing-stop-order-guide"
+meta_title: "바이낸스 트레일링 스탑 Trailing Stop 주문 방법 2026"
+meta_description: "바이낸스 트레일링 스탑(Trailing Stop) 주문으로 수익을 보호하면서 추세를 따라가는 방법을 안내해요."
+exchange: "binance"
+category: "trading"
+keywords: ["바이낸스 트레일링 스탑", "바이낸스 Trailing Stop", "바이낸스 추적 손절", "바이낸스 이동 손절"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/what-is-a-trailing-stop-order-360042299292"
+source_question: "What is a Trailing Stop Order?"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>가격이 오르면 손절선도 자동으로 올라가요</h2>
+
+<p>트레일링 스탑(Trailing Stop) 주문은 가격이 오를수록 손절 가격(Stop Price)도 함께 올라가고, 가격이 내리면 고점 대비 설정한 퍼센트만큼 하락했을 때 자동으로 매도하는 주문이에요. 일반 스탑로스는 고정 가격에 걸리지만, 트레일링 스탑은 추세를 따라가면서 수익을 보호해요.</p>
+
+<h2>트레일링 스탑 주문 단계별 방법</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>트레일링 스탑 주문 선택</h3>
+      <p>바이낸스 스팟 거래 화면에서 주문 유형을 [트레일링 스탑(Trailing Stop)]으로 선택해요. 매수 또는 매도 방향을 선택해요. (보통 매수 후 매도 보호 목적으로 사용해요.)</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>트레일링 비율(Callback Rate) 설정</h3>
+      <p>트레일링 비율은 고점 대비 얼마나 하락하면 손절할지 결정해요. 예: 콜백률 3% → BTC가 50,000달러 고점에서 3% 하락(48,500달러)하면 시장가 매도 주문이 실행돼요. 변동성이 큰 코인은 콜백률을 높게 설정해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>활성화 가격(Activation Price) 설정 (선택)</h3>
+      <p>활성화 가격을 설정하면 해당 가격에 도달했을 때부터 트레일링이 시작돼요. 예: BTC 현재가 50,000달러, 활성화 가격 52,000달러 → BTC가 52,000달러 도달 후부터 3% 트레일링 시작. 안 설정하면 즉시 트레일링 시작.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>주문 확인 및 모니터링</h3>
+      <p>[미체결 주문(Open Orders)]에서 트레일링 스탑 주문을 확인해요. 가격이 상승하면 트레일링 스탑 가격이 따라 올라가는 것을 볼 수 있어요. 조건 충족 시 시장가 주문으로 자동 체결돼요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>트레일링 스탑 적합한 활용 상황</h3>
+      <p>강한 상승 추세에서 보유 코인을 팔고 싶지 않지만 수익을 보호하고 싶을 때 유용해요. 예: BTC 급등 후 언제 팔아야 할지 모를 때 트레일링 스탑을 걸어두면 추세가 꺾일 때 자동으로 매도돼요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ 변동성이 강한 장세에서는 일시적 하락으로 조기 청산될 수 있어요</strong>
+  <p>콜백률을 너무 낮게 설정하면 잠깐의 조정에도 매도 주문이 실행돼요. BTC처럼 하루에 5~10% 변동하는 코인에서 콜백률 1%를 설정하면 불필요하게 일찍 팔릴 수 있어요. 코인 평균 일일 변동폭을 참고해 콜백률을 설정하세요.</p>
+</div>
+
+<h2>트레일링 스탑 vs 일반 스탑로스 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>항목</th><th>트레일링 스탑</th><th>일반 스탑로스</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>손절 가격</td><td>고점 따라 자동 상승</td><td>고정 가격</td></tr>
+      <tr><td>수익 보호</td><td>자동으로 최신화</td><td>수동으로 수정 필요</td></tr>
+      <tr><td>조기 청산 위험</td><td>변동성 클 때 있음</td><td>낮음</td></tr>
+      <tr><td>추세 추종</td><td>적합</td><td>부적합</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 수익이 충분히 쌓인 후 트레일링 스탑을 활성화해요</strong>
+  <p>활성화 가격을 진입가보다 10~20% 높게 설정하면 충분한 수익이 쌓인 후에만 트레일링이 시작돼요. 이렇게 하면 초기 변동성에 의한 조기 청산을 피하면서, 강한 추세 후반에 수익을 최대한 지키는 전략이 가능해요.</p>
+</div>
+
+<p>OCO 주문 방법이 궁금하다면 <a href="/guide/binance-oco-order-guide">바이낸스 OCO 주문 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

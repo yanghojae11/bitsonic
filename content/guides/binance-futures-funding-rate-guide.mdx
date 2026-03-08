@@ -1,0 +1,86 @@
+---
+title: "바이낸스 선물 펀딩비(Funding Rate) 완전 정리"
+slug: "binance-futures-funding-rate-guide"
+meta_title: "바이낸스 선물 펀딩비 Funding Rate 가이드 2026"
+meta_description: "바이낸스 영구 선물 거래의 펀딩비(Funding Rate)가 무엇인지, 어떻게 계산되고 언제 지불하는지 안내해요."
+exchange: "binance"
+category: "trading"
+keywords: ["바이낸스 펀딩비", "바이낸스 Funding Rate", "바이낸스 선물 펀딩", "바이낸스 영구 선물"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/what-is-funding-rates-in-perpetual-futures-contracts-360033525031"
+source_question: "What is Funding Rates in Perpetual Futures Contracts?"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>영구 선물을 보유하면 펀딩비가 주기적으로 정산돼요</h2>
+
+<p>펀딩비(Funding Rate)는 바이낸스 영구 선물(Perpetual Futures) 가격이 현물 가격에서 너무 벗어나지 않도록 조정하는 메커니즘이에요. 롱 포지션과 숏 포지션 보유자 사이에서 일정 주기(보통 8시간)마다 자동으로 결제돼요. 거래소가 아닌 포지션 보유자 간에 직접 교환되는 구조예요.</p>
+
+<h2>펀딩비 작동 방식 단계별 안내</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>펀딩비 지급 주기</h3>
+      <p>바이낸스 USDT-M 영구 선물은 매일 00:00 · 08:00 · 16:00 UTC에 펀딩비가 정산돼요. 정산 시점에 포지션을 보유하고 있으면 자동으로 차감 또는 지급돼요. 단, 포지션을 정산 전에 청산하면 해당 회차의 펀딩비는 발생하지 않아요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>펀딩비 방향 이해</h3>
+      <p>펀딩비 양수(+): 선물 가격 > 현물 가격 → 롱 포지션이 숏 포지션에게 지불. 펀딩비 음수(-): 선물 가격 < 현물 가격 → 숏 포지션이 롱 포지션에게 지불. 펀딩비 수치가 클수록 장기 보유 시 비용이 커요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>펀딩비 금액 계산</h3>
+      <p>펀딩비 금액 = 포지션 가치 × 펀딩비율. 예: BTC 포지션 10,000달러, 펀딩비 0.01% → 1달러 지불 or 수령. 레버리지가 높을수록 포지션 가치가 크므로 같은 증거금이라도 더 많은 펀딩비가 발생해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>현재 펀딩비 확인 방법</h3>
+      <p>바이낸스 선물 거래 화면 상단에 현재 펀딩비율과 다음 정산까지 남은 시간이 표시돼요. 또는 [파생상품] → [선물 데이터] → [펀딩비 내역]에서 코인별 펀딩비 히스토리를 확인할 수 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>펀딩비 전략적 활용</h3>
+      <p>펀딩비가 높을 때 숏 포지션을 보유하면 펀딩비를 수령할 수 있어요. '펀딩비 수확(Funding Arbitrage)' 전략으로 선물 숏 + 현물 롱을 동시에 보유해 중립적으로 펀딩비만 받는 방법도 있어요(헤지 전략).</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ 높은 레버리지에서는 펀딩비가 누적 손실로 이어질 수 있어요</strong>
+  <p>펀딩비가 0.1%라도 레버리지 20배 포지션이면 실제 증거금 대비 2% 비용이 하루 3회(8시간마다) 발생해요. 하루 총 6% 증거금 손실이에요. 장기 포지션 보유 시 펀딩비 누적 비용을 반드시 고려해야 해요.</p>
+</div>
+
+<h2>펀딩비 방향별 영향 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>상황</th><th>롱 포지션</th><th>숏 포지션</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>펀딩비 양수 (+)</td><td>지불 (비용 발생)</td><td>수령 (수익 발생)</td></tr>
+      <tr><td>펀딩비 음수 (-)</td><td>수령 (수익 발생)</td><td>지불 (비용 발생)</td></tr>
+      <tr><td>펀딩비 0</td><td>없음</td><td>없음</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 펀딩비 정산 직전에 진입하면 수령 가능해요</strong>
+  <p>펀딩비가 높은 음수(-)일 때 정산 시점 직전에 롱 포지션을 열면 펀딩비를 수령할 수 있어요. 단, 이 방식은 시장 움직임에 의한 손실 위험도 있으므로 단독 전략보다는 현물 헤지와 함께 사용하는 게 안전해요.</p>
+</div>
+
+<p>선물 거래 기초가 궁금하다면 <a href="/guide/binance-futures-intro-guide">바이낸스 선물 거래 입문 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>
