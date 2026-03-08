@@ -1,0 +1,89 @@
+---
+title: "바이낸스 코인 거래 상태 블록체인에서 확인하는 방법"
+slug: "binance-check-transaction-status"
+meta_title: "바이낸스 블록체인 거래 상태 확인 방법 2026"
+meta_description: "바이낸스 입출금 트랜잭션의 블록체인 처리 상태를 익스플로러에서 확인하는 방법을 안내해요."
+exchange: "binance"
+category: "deposit"
+keywords: ["바이낸스 거래 상태 확인", "바이낸스 블록체인 조회", "바이낸스 TxID 확인", "바이낸스 트랜잭션 추적"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/a6f58adc6f5640f8af08aa70a55760f7"
+source_question: "How to Check Cryptocurrency Transaction Status on Blockchain?"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>입출금 후 코인이 어디에 있는지 직접 확인할 수 있어요</h2>
+
+<p>블록체인의 모든 거래는 공개적으로 기록되기 때문에, 트랜잭션 ID(TxID)만 있으면 누구나 거래 상태를 실시간으로 확인할 수 있어요. 입출금이 지연되거나 미반영됐을 때 블록체인 익스플로러를 통해 현재 상태를 직접 확인하면 원인을 빠르게 파악할 수 있어요.</p>
+
+<h2>블록체인 거래 상태 확인 단계</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>TxID 찾기</h3>
+      <p>바이낸스 [지갑] → [입출금 내역]에서 해당 거래를 클릭하면 TxID(트랜잭션 해시)를 확인할 수 있어요. 또는 보내는 측 거래소나 지갑의 거래 내역에서 TxID를 찾아요. TxID는 보통 0x로 시작하거나 긴 영문자·숫자 조합이에요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>해당 코인의 블록체인 익스플로러 접속</h3>
+      <p>코인에 따라 사용하는 익스플로러가 달라요. BTC는 Blockchain.com 또는 Blockchair, ETH와 ERC-20 토큰은 Etherscan.io, BNB Chain은 BscScan.com, Tron(TRC-20)은 Tronscan.org를 사용해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>TxID 검색</h3>
+      <p>블록체인 익스플로러의 검색창에 TxID를 붙여넣고 검색해요. 해당 트랜잭션의 상세 정보가 표시돼요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>거래 상태 확인</h3>
+      <p>'성공(Success)', '확인됨(Confirmed)' 상태라면 블록체인 처리가 완료된 거예요. '보류 중(Pending)'이라면 아직 처리 중이에요. 전송된 주소, 금액, 네트워크 수수료도 함께 확인할 수 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>확인 횟수(Confirmations) 확인</h3>
+      <p>많은 거래소는 일정 횟수의 블록 확인이 완료돼야 입금을 인정해요. 현재 확인 횟수가 표시되니, 바이낸스 요구 확인 횟수에 도달했는지 확인해요. 완료되면 자동으로 잔고에 반영돼요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ 익스플로러에서 다른 주소로 표시된다면 잘못 보낸 거예요</strong>
+  <p>블록체인 익스플로러에서 전송된 주소가 바이낸스 입금 주소와 다르다면, 잘못된 주소로 보낸 거예요. 이 경우 복구가 매우 어렵거나 불가능해요. 앞으로 출금 전 주소를 꼭 두 번 확인하는 습관을 들여요.</p>
+</div>
+
+<h2>주요 블록체인 익스플로러 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>코인/네트워크</th><th>블록체인 익스플로러</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>BTC (비트코인)</td><td>Blockchain.com, Blockchair.com</td></tr>
+      <tr><td>ETH / ERC-20</td><td>Etherscan.io</td></tr>
+      <tr><td>BNB Chain / BEP-20</td><td>BscScan.com</td></tr>
+      <tr><td>Tron / TRC-20</td><td>Tronscan.org</td></tr>
+      <tr><td>Solana</td><td>Solscan.io</td></tr>
+      <tr><td>XRP (리플)</td><td>XRPScan.com, Bithomp.com</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 바이낸스 입출금 내역에서 바로 익스플로러로 이동할 수 있어요</strong>
+  <p>바이낸스 앱이나 웹사이트의 입출금 내역에서 해당 거래를 클릭하면, TxID 옆에 블록체인 익스플로러 링크가 제공돼요. 이 링크를 클릭하면 자동으로 해당 트랜잭션 페이지로 이동해요. 별도로 익스플로러를 찾아갈 필요가 없어 편리해요.</p>
+</div>
+
+<p>트랜잭션 ID(TxID)를 찾는 방법이 궁금하다면 <a href="/guide/binance-find-transaction-id-txid">바이낸스 TxID 찾는 방법</a>을 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

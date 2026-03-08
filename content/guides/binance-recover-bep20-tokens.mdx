@@ -1,0 +1,87 @@
+---
+title: "바이낸스에서 잘못 보낸 BEP-20 토큰 복구 방법"
+slug: "binance-recover-bep20-tokens"
+meta_title: "바이낸스 BEP-20 토큰 복구 방법 2026"
+meta_description: "BNB Chain(BEP-20)을 지원하지 않는 지갑으로 잘못 보낸 토큰을 복구하는 방법을 안내해요."
+exchange: "binance"
+category: "deposit"
+keywords: ["바이낸스 BEP-20 복구", "잘못 보낸 BEP-20 토큰", "BSC 토큰 복구", "BNB Chain 잘못 입금 복구"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/245ba7468b58409cb7ef88536a889529"
+source_question: "How to Recover My BEP-20 Tokens from Non BSC-Compatible Wallets"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>BEP-20 토큰을 다른 네트워크 지갑으로 보냈다면</h2>
+
+<p>BEP-20(BNB Chain) 토큰을 이더리움(ERC-20) 전용 지갑이나 다른 네트워크로 보낸 경우, 해당 지갑이 BNB Chain을 지원하지 않아도 동일한 개인 키(Private Key) 또는 시드 구문(Seed Phrase)으로 복구가 가능한 경우가 많아요. BEP-20 주소가 이더리움 주소와 동일한 형식을 사용하기 때문이에요.</p>
+
+<h2>BEP-20 토큰 복구 단계</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>전송된 주소가 본인 지갑인지 확인</h3>
+      <p>BscScan.com에서 전송된 주소를 검색해 토큰이 실제로 도달했는지 확인해요. 해당 주소가 본인이 소유한 개인 지갑이라면 복구가 가능해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>MetaMask에 BNB Chain 네트워크 추가</h3>
+      <p>MetaMask 또는 다른 EVM 호환 지갑에 BNB Smart Chain 네트워크를 추가해요. MetaMask → [네트워크 추가] → [BNB Smart Chain] 선택 또는 수동으로 RPC URL(https://bsc-dataseed.binance.org/), 체인 ID(56)를 입력해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>BNB Chain 네트워크에서 잔고 확인</h3>
+      <p>MetaMask에서 BNB Smart Chain으로 네트워크를 전환하면, 이더리움 주소와 동일한 주소로 BNB Chain의 잔고를 볼 수 있어요. 전송된 BEP-20 토큰이 보이면 복구가 가능한 상태예요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>BEP-20 토큰 추가</h3>
+      <p>잔고가 보이지 않는다면 [토큰 가져오기(Import Token)]에서 해당 BEP-20 토큰의 컨트랙트 주소를 입력해 추가해요. 컨트랙트 주소는 BscScan.com에서 코인 이름으로 검색해 확인할 수 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>복구된 토큰 출금</h3>
+      <p>BEP-20 토큰이 보이면 바이낸스나 다른 지갑으로 출금해요. BNB Chain 네트워크에서 출금 시에는 가스비(BNB)가 필요하니, BNB가 조금 있어야 해요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ 시드 구문을 다른 사람에게 절대 공개하지 마세요</strong>
+  <p>복구 과정에서 개인 키나 시드 구문(12~24개 단어)을 사용해야 할 수 있어요. 이 정보는 절대 다른 사람에게 공유하면 안 돼요. "복구를 도와준다"며 시드 구문을 요청하는 사람은 모두 사기꾼이에요. 복구는 항상 본인이 직접 신뢰할 수 있는 환경에서 진행해요.</p>
+</div>
+
+<h2>복구 가능 여부 판단 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>전송 상황</th><th>복구 가능성</th><th>방법</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>본인 소유 EVM 지갑 (MetaMask 등)</td><td>높음</td><td>BNB Chain 네트워크 추가 후 확인</td></tr>
+      <tr><td>바이낸스 내 잘못된 네트워크</td><td>중간</td><td>바이낸스 자가 복구 또는 고객지원</td></tr>
+      <tr><td>타인 소유 지갑</td><td>낮음</td><td>상대방에게 직접 반환 요청</td></tr>
+      <tr><td>거래소 지원 안 되는 네트워크</td><td>조건부</td><td>거래소 고객지원 문의</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — BNB Chain 네트워크 가스비용 BNB가 없다면</strong>
+  <p>BNB Chain에서 토큰을 이동하려면 가스비로 소량의 BNB가 필요해요. BNB가 전혀 없다면, 바이낸스에서 소량의 BNB를 해당 지갑의 BNB Chain 주소로 전송한 후 토큰을 이동해요. BNB Chain의 가스비는 매우 저렴해서 아주 소량의 BNB로도 충분해요.</p>
+</div>
+
+<p>BEP-20 출금 방법이 궁금하다면 <a href="/guide/binance-bep20-withdrawal-guide">바이낸스 BEP-20 출금 가이드</a>를 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

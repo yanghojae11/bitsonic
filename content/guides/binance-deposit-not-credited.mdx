@@ -1,0 +1,87 @@
+---
+title: "바이낸스 입금이 반영되지 않을 때 해결 방법"
+slug: "binance-deposit-not-credited"
+meta_title: "바이낸스 입금 미반영 해결 방법 2026"
+meta_description: "바이낸스에 코인을 입금했는데 잔고에 반영되지 않는다면 이 가이드를 확인하세요. 원인과 해결 방법을 단계별로 안내해요."
+exchange: "binance"
+category: "deposit"
+keywords: ["바이낸스 입금 안됨", "바이낸스 입금 미반영", "바이낸스 입금 지연", "바이낸스 입금 확인"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/115003736451"
+source_question: "Why Hasn't My Deposit Been Credited?"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>입금을 보냈는데 안 보인다면 순서대로 확인해요</h2>
+
+<p>보낸 코인이 바이낸스 잔고에 반영되지 않는다면, 몇 가지 원인을 순서대로 점검해보면 대부분 해결돼요. 네트워크 지연, 확인 횟수 미달, 월렛 점검 등이 일반적인 원인이에요. 섣불리 중복 입금을 시도하기 전에 먼저 상태를 확인해야 해요.</p>
+
+<h2>입금 미반영 원인 점검 단계</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>바이낸스 입금 내역 확인</h3>
+      <p>[지갑] → [입출금 내역(Deposit History)]에서 해당 입금의 상태를 확인해요. '처리 중(Processing)' 상태라면 블록체인 확인을 기다리는 중이에요. 목록에 없다면 아직 블록체인 처리가 완료되지 않은 거예요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>블록체인 익스플로러에서 TxID 조회</h3>
+      <p>보내는 측(거래소 또는 지갑)에서 트랜잭션 ID(TxID)를 확인해 블록체인 익스플로러에서 조회해요. 트랜잭션이 확인(Confirmed) 상태인지, 바이낸스 주소로 정확히 전송됐는지 확인해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>네트워크 확인 횟수(Confirmation) 대기</h3>
+      <p>바이낸스는 코인마다 최소 확인 횟수를 요구해요. BTC는 1회, ETH는 12회, XRP는 1회 등 코인마다 달라요. 블록체인 익스플로러에서 현재 확인 횟수를 확인하고, 최소 확인 횟수에 도달하면 자동으로 반영돼요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>월렛 점검(Maintenance) 여부 확인</h3>
+      <p>특정 코인의 월렛이 점검 중이라면 입금 처리가 지연돼요. 바이낸스 공식 공지나 해당 코인의 입금 화면에서 점검 여부를 확인해요. 점검이 완료되면 대기 중인 입금이 자동으로 반영돼요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>바이낸스 고객지원에 문의</h3>
+      <p>위 사항을 모두 확인했는데도 입금이 반영되지 않는다면 바이낸스 고객지원에 문의해요. TxID, 전송 금액, 코인명, 네트워크, 전송 시각을 준비해 라이브 채팅으로 문의하면 빠르게 도움받을 수 있어요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ 잘못된 네트워크나 주소로 보낸 경우는 복구가 어려워요</strong>
+  <p>블록체인 조회에서 다른 주소로 전송됐거나 지원하지 않는 네트워크를 사용했다면, 복구가 매우 어렵거나 불가능해요. 바이낸스 고객지원에 즉시 연락해 상황을 설명하고, 가능한 복구 옵션을 문의하세요. 잘못된 네트워크 입금 복구는 수수료가 발생할 수 있어요.</p>
+</div>
+
+<h2>입금 지연 원인별 예상 대기 시간 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>원인</th><th>예상 대기 시간</th><th>대처 방법</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>네트워크 확인 중</td><td>수 분 ~ 수 시간</td><td>TxID로 블록체인 조회 후 대기</td></tr>
+      <tr><td>네트워크 혼잡</td><td>수 시간 ~ 수 일</td><td>블록체인 익스플로러에서 상태 모니터링</td></tr>
+      <tr><td>월렛 점검</td><td>점검 완료 시까지</td><td>바이낸스 공지 확인</td></tr>
+      <tr><td>보안 검토</td><td>수 분 ~ 수 시간</td><td>고객지원 문의</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 네트워크 혼잡 시에는 기다리는 게 최선이에요</strong>
+  <p>비트코인이나 이더리움 네트워크가 혼잡할 때는 처리 시간이 길어져요. 이 경우 가스비(수수료)를 높게 설정하면 빠르게 처리되지만, 이미 보낸 거래는 되돌릴 수 없어요. 다음번 입금에는 네트워크 혼잡도를 확인하고 한산한 시간대를 이용하면 빠른 처리가 가능해요.</p>
+</div>
+
+<p>잘못된 주소나 네트워크로 입금했다면 <a href="/guide/binance-deposit-wrong-tag-memo">바이낸스 태그/메모 없이 입금한 경우 해결 방법</a>을 참고하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>

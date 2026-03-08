@@ -1,0 +1,87 @@
+---
+title: "바이낸스 출금 후 코인이 도착하지 않을 때 해결 방법"
+slug: "binance-withdrawal-not-arrived"
+meta_title: "바이낸스 출금 미도착 해결 방법 2026"
+meta_description: "바이낸스에서 출금했는데 코인이 도착하지 않는다면 이 가이드를 확인하세요. 원인과 해결 방법을 단계별로 안내해요."
+exchange: "binance"
+category: "withdrawal"
+keywords: ["바이낸스 출금 미도착", "바이낸스 출금 안됨", "바이낸스 출금 지연", "바이낸스 출금 확인 방법"]
+youtube_urls: []
+source_url: "https://www.binance.com/en/support/faq/115003743192"
+source_question: "Why Hasn't My Withdrawal Arrived?"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-08"
+---
+
+<h2>출금 후 코인이 안 보인다면 먼저 확인해야 할 것들</h2>
+
+<p>바이낸스에서 출금 완료 표시가 됐는데 받는 지갑에 코인이 없다면 당황스러울 수 있어요. 대부분은 네트워크 혼잡으로 인한 처리 지연이거나, 받는 지갑에서 확인해야 할 문제예요. 순서대로 점검해보면 대부분 해결돼요.</p>
+
+<h2>출금 미도착 원인 점검 단계</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>바이낸스 출금 상태 확인</h3>
+      <p>[지갑] → [거래 내역(Transaction History)] 또는 [입출금 내역]에서 해당 출금의 상태를 확인해요. '처리 중(Processing)' 상태라면 아직 바이낸스 내부에서 처리 중이에요. '완료(Completed)' 상태면 블록체인으로 전송된 거예요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>트랜잭션 ID(TxID)로 블록체인 조회</h3>
+      <p>출금 상태가 '완료'라면 TxID(트랜잭션 해시)를 복사해 블록체인 익스플로러에서 조회해요. BTC는 Blockchain.com, ETH와 ERC-20은 Etherscan.io, BNB Chain은 BscScan.com에서 확인해요. 트랜잭션이 확인(Confirmed) 상태인지 확인해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>받는 지갑에서 네트워크 확인</h3>
+      <p>트랜잭션은 완료됐는데 받는 지갑에서 보이지 않는다면, 받는 지갑이 해당 네트워크를 올바르게 지원하는지 확인해요. 예: USDT를 BEP-20으로 보냈는데 받는 지갑이 BNB Chain을 지원하지 않으면 안 보여요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>받는 거래소·지갑의 확인 횟수 확인</h3>
+      <p>일부 거래소는 일정 횟수의 블록체인 확인(Confirmation)이 완료돼야 입금을 인정해요. 예를 들어 BTC는 최소 1~6번, ETH는 12번 이상 확인이 필요한 곳도 있어요. 시간이 좀 더 걸릴 수 있어요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>네트워크 혼잡 여부 확인</h3>
+      <p>비트코인이나 이더리움 네트워크가 혼잡할 때는 처리 시간이 수 시간에서 수 일까지 늘어날 수 있어요. 블록체인 익스플로러에서 '보류 중(Pending)' 상태라면 네트워크 처리를 기다려야 해요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ 잘못된 주소나 네트워크로 보낸 경우</strong>
+  <p>블록체인 조회에서 트랜잭션이 다른 주소로 전송된 게 확인된다면, 잘못된 주소로 보낸 거예요. 이 경우 복구가 매우 어렵거나 불가능해요. 받는 주소와 네트워크를 항상 이중으로 확인하는 습관이 중요해요.</p>
+</div>
+
+<h2>출금 상태별 대처 방법 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>상태</th><th>의미</th><th>대처 방법</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>처리 중 (Processing)</td><td>바이낸스 내부 처리 중</td><td>잠시 기다리기</td></tr>
+      <tr><td>완료 (Completed)</td><td>블록체인 전송 완료</td><td>TxID로 블록체인 조회</td></tr>
+      <tr><td>실패 (Failed)</td><td>출금 실패</td><td>잔고 자동 반환 확인</td></tr>
+      <tr><td>취소됨 (Cancelled)</td><td>인증 실패 또는 수동 취소</td><td>재출금 시도</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 처리 중 상태는 최대 30분까지 기다려 보세요</strong>
+  <p>바이낸스는 출금 시 내부 보안 검토를 진행해요. 특히 대용량 출금이나 새 주소 출금은 처리에 시간이 더 걸릴 수 있어요. 30분 이상 '처리 중' 상태가 지속된다면 바이낸스 고객지원에 TxID와 함께 문의해요.</p>
+</div>
+
+<p>출금 방법이 궁금하다면 <a href="/guide/binance-crypto-withdrawal-guide">바이낸스 코인 출금 방법 가이드</a>를 참고하세요. 잘못된 주소로 보낸 경우는 <a href="/guide/binance-withdrawal-wrong-address">바이낸스 잘못된 주소 출금 대처 방법</a>을 확인하세요. 더 많은 바이낸스 가이드는 <a href="/exchange/binance">바이낸스 전체 가이드 보기</a>에서 확인하세요.</p>
