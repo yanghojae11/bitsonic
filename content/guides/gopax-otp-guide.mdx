@@ -1,0 +1,87 @@
+---
+title: "고팍스 OTP 설정 방법 — 2단계 인증으로 계정 보안 강화"
+slug: "gopax-otp-guide"
+meta_title: "고팍스 OTP 설정 2단계 인증 방법 2026"
+meta_description: "고팍스 OTP(2단계 인증) 설정 방법을 단계별로 안내해요. Google Authenticator 연동, OTP 분실 시 해제 방법도 포함돼 있어요."
+exchange: "gopax"
+category: "security"
+keywords: ["고팍스 OTP", "고팍스 2단계 인증", "고팍스 보안 설정", "GOPAX OTP 설정"]
+youtube_urls: []
+source_url: "https://www.gopax.co.kr/faq"
+source_question: "고팍스 OTP 설정 방법"
+ai_model: "claude-sonnet-4-6"
+ai_prompt_version: "v3.0-manual"
+published_at: "2026-03-09"
+---
+
+<h2>OTP 설정으로 계정 보안을 크게 높일 수 있어요</h2>
+
+<p>고팍스 OTP(One-Time Password, 일회용 비밀번호)는 로그인과 출금 시 추가 인증을 요구하는 2단계 인증이에요. Google Authenticator 등 OTP 앱과 연동해 30초마다 새로운 6자리 코드가 생성되므로, 비밀번호가 유출되어도 계정을 보호할 수 있어요.</p>
+
+<h2>고팍스 OTP 설정 단계별 방법</h2>
+
+<div class="step-cards">
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>OTP 앱 설치</h3>
+      <p>스마트폰에 Google Authenticator(구글 인증기) 앱을 설치해요. 앱스토어 또는 플레이스토어에서 무료로 다운로드할 수 있어요. Microsoft Authenticator 등 TOTP 방식의 다른 앱도 사용 가능해요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>고팍스 OTP 설정 메뉴 이동</h3>
+      <p>고팍스 앱 [마이페이지] → [보안 설정] → [OTP 인증]으로 이동해요. [OTP 설정 시작] 또는 [활성화]를 탭하면 QR 코드와 비밀키가 표시돼요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>OTP 앱에 계정 등록</h3>
+      <p>Google Authenticator 앱에서 [+] → [QR 코드 스캔]을 탭해 고팍스 QR 코드를 스캔해요. 또는 [키 직접 입력]으로 비밀키를 수동 입력해도 돼요. 등록 후 앱에 고팍스 OTP 코드가 생성돼요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>OTP 코드 입력 및 활성화</h3>
+      <p>Google Authenticator에 표시된 6자리 코드를 고팍스 OTP 설정 화면에 입력해요. 코드는 30초마다 바뀌므로 시간 내에 입력해야 해요. 코드가 올바르면 OTP가 활성화돼요.</p>
+    </div>
+  </div>
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>백업 코드 저장</h3>
+      <p>OTP 설정 완료 후 제공되는 백업 코드를 반드시 안전한 곳에 저장해요. 스마트폰 분실·기기 교체 시 이 백업 코드로 OTP를 복구할 수 있어요. 디지털보다 종이에 메모해 안전한 장소에 보관하는 것을 추천해요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert-box alert-warning">
+  <strong>⚠️ OTP 앱 삭제 또는 기기 분실 시 로그인이 불가해요</strong>
+  <p>OTP가 설정된 상태에서 스마트폰을 분실하거나 OTP 앱을 삭제하면 고팍스 로그인이 불가해요. 이 경우 설정 시 저장한 백업 코드를 사용하거나, 고팍스 고객센터에 신분증 등 본인 확인 서류를 제출해 OTP 해제를 요청해야 해요. OTP 분실은 복구 절차가 복잡하므로 백업 코드를 꼭 보관하세요.</p>
+</div>
+
+<h2>OTP vs 이메일 인증 비교</h2>
+
+<div class="compare-table">
+  <table>
+    <thead>
+      <tr><th>항목</th><th>OTP 인증</th><th>이메일 인증</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>보안 강도</td><td>높음 (30초마다 변경)</td><td>보통</td></tr>
+      <tr><td>인터넷 필요</td><td>불필요 (오프라인 가능)</td><td>필요</td></tr>
+      <tr><td>분실 위험</td><td>기기 분실 시 위험</td><td>이메일 탈취 시 위험</td></tr>
+      <tr><td>권장 여부</td><td>강력 권장</td><td>기본 제공</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="alert-box alert-tip">
+  <strong>💡 꿀팁 — 기기 교체 전 OTP를 새 기기로 이전하세요</strong>
+  <p>스마트폰을 교체할 때 OTP 앱의 계정 이전 기능을 사용해 새 기기로 먼저 이전한 뒤 기존 기기를 초기화하세요. Google Authenticator는 [계정 이전] 기능을 지원해요. 새 기기로 이전 후 정상적으로 OTP 코드가 생성되는지 확인한 뒤 기존 기기를 교체하세요.</p>
+</div>
+
+<p>보안 설정 전반이 궁금하다면 <a href="/guide/gopax-security-guide">고팍스 보안 설정 가이드</a>를 참고하세요. 더 많은 고팍스 가이드는 <a href="/exchange/gopax">고팍스 전체 가이드 보기</a>에서 확인하세요.</p>
